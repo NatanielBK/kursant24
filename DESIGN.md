@@ -12,16 +12,18 @@ To strona dwóch konkretnych ludzi, którzy robią program dla szkół jazdy i s
 2. **Hero to pytanie z życia szkoły** („Kursant odwołał jazdę o 12:30. Kto ją weźmie?”) i obok demo, które na nie odpowiada.
 3. **Demo „Odwołana jazda”** (`OdwolanaJazda.astro`, `src/scripts/odwolana.ts`). Cztery kroki: wiadomość w czacie, wybór trzech osób z listy oczekujących, propozycja u kursanta (Przyjmij albo Odrzuć), pełny grafik. Reguły z kodu osk-app. Bez JS to zwykła lista czterech kroków.
 4. **Zrzut z numerkami** (`Shot.astro`) zamiast ramek urządzeń: pulpit właściciela i ekran instruktora z opisem punkt po punkcie obok.
-5. **Prawdziwe papiery** (`Kartki.astro`): karta zajęć, harmonogram rat, potwierdzenie wpłaty, raport szkoły jako kartki A4 z dopiskami ołówkiem.
+5. **Prawdziwe papiery** (`Kartki.astro`): karta zajęć, harmonogram rat, potwierdzenie wpłaty, raport szkoły. Na telefonie i tablecie powiększony wycinek kartki (rubryki da się przeczytać) i link „Zobacz całą kartkę”, od 960 px cztery całe kartki A4. Opis zwykłym tekstem pod kartką.
 6. **List od twórców** zamiast ciemnego pasa CTA. Szeryfowy krój tylko tutaj.
 7. **„Czego kursant24 jeszcze nie robi”** z datą stanu, na /dla-szkol/.
-8. **Dzień w szkole jako grafik godzin** na /dla-szkol/ (7:30 pulpit, 12:15 odwołana jazda, 21:40 pytanie w czacie) i **wydruk dla wspólnika** (`@media print`, przycisk tylko z JS, odpowiedzi FAQ otwierają się do druku).
+8. **Dzień w szkole jako grafik godzin** na /dla-szkol/ (7:30 pulpit, 12:15 odwołana jazda, 21:40 pytanie w czacie) i **przycisk dla wspólnika**: na komputerze drukuje (`@media print`, odpowiedzi FAQ otwierają się do druku), na telefonie „Wyślij wspólnikowi” otwiera systemowe udostępnianie linku. Przycisk tylko z JS.
+9. **Formularz pilotażu bez serwera.** Z JS składa gotową wiadomość i daje dwa przyciski: SMS do Nataniela albo e-mail. Nic nie otwiera się samo. Bez JS formularz otwiera pocztę (`mailto:`). Liczba kursantów nie jest zaznaczona z góry, „Co dalej” stoi przed formularzem.
 
 ## Typografia, kolor, kształt
 
 - **Tekst i nagłówki:** Atkinson Hyperlegible Next. Wyraźne I, l, 1 i 0, cyfry tabelaryczne w godzinach. Tekst 18 px na telefonie.
 - **List:** Brygada 1918 (polska antykwa, OFL), tylko w tej sekcji.
-- **Dopiski:** krój `olowek`, tylko jako notatki przy zrzutach i kartkach.
+- **Ołówek:** krój `olowek` tylko w numerkach na zrzutach (i w „404”). Zdań nim nie piszemy: odręczne dopiski były trudne do przeczytania i wyglądały na ozdobnik.
+- **Wielkość:** tekst co najmniej 16 px, także podpisy i znaczniki. Zrzut telefonu na telefonie w skali 1:1 (do 390 px), na komputerze 296 px.
 - **Kolor:** biel, płaski niebieski znaku L (`#0b4fd8`), granatowy tekst. Czerwony znaczy „odwołane albo brakuje”, zielony „potwierdzone”, tak jak w aplikacji. Bez gradientów, poświat, kolorowych cieni i kremowego tła.
 - **Kształt:** rogi 4 px, linie 1 px jak w tabeli, kartki A4 z twardym płaskim cieniem.
 - **Układ:** do lewej, asymetrycznie (szeroka kolumna i wąski margines na komputerze). Na telefonie jedna kolumna, około 6 ekranów na stronę.
@@ -29,7 +31,7 @@ To strona dwóch konkretnych ludzi, którzy robią program dla szkół jazdy i s
 ## Zasady, których pilnujemy
 
 - Zero ruchu przy przewijaniu i zero przypinania. W CSS nie ma ani jednej animacji czy `transition`: hover i fokus zmieniają się od razu, więc `prefers-reduced-motion` nie ma czego wyłączać.
-- Każda funkcja JS ma wersję bez JS: demo jako lista, „Menu” jako link do nawigacji w stopce, formularze przez `mailto:` z walidacją przeglądarki, druk tylko z JS.
+- Każda funkcja JS ma wersję bez JS: demo jako lista, „Menu” jako link do nawigacji w stopce, formularze przez `mailto:` z walidacją przeglądarki, druk i udostępnianie tylko z JS.
 - Bez wymyślonych liczb, opinii, logotypów i cen. Zrzuty i kartki mają podpis „dane przykładowe”.
 - Teksty krótkimi zdaniami, bez myślników „—” i „–”, bez form rodzajowych wobec czytelnika.
 
