@@ -12,11 +12,12 @@ To strona dwóch konkretnych ludzi, którzy robią program dla szkół jazdy i s
 2. **Hero to pytanie z życia szkoły** („Kursant odwołał jazdę o 12:30. Kto ją weźmie?”) i obok demo, które na nie odpowiada.
 3. **Demo „Odwołana jazda”** (`OdwolanaJazda.astro`, `src/scripts/odwolana.ts`). Cztery kroki: wiadomość w czacie, wybór trzech osób z listy oczekujących, propozycja u kursanta (Przyjmij albo Odrzuć), pełny grafik. Reguły z kodu osk-app. Bez JS to zwykła lista czterech kroków.
 4. **Zrzut z numerkami** (`Shot.astro`) zamiast ramek urządzeń: pulpit właściciela i ekran instruktora z opisem punkt po punkcie obok.
-5. **Prawdziwe papiery** (`Kartki.astro`): karta zajęć, harmonogram rat, potwierdzenie wpłaty, raport szkoły. Na telefonie i tablecie powiększony wycinek kartki (rubryki da się przeczytać) i link „Zobacz całą kartkę”, od 960 px cztery całe kartki A4. Opis zwykłym tekstem pod kartką.
+5. **Prawdziwe papiery** (`Kartki.astro`): karta zajęć, harmonogram rat, potwierdzenie wpłaty, raport szkoły. Na telefonie i tablecie powiększony wycinek kartki (rubryki da się przeczytać) i link „Zobacz całą kartkę”, od 960 px cztery całe kartki A4. Opis zwykłym tekstem pod kartką. Wycinek ustawiają `x`, `y` (lewy górny róg w procentach kartki) w tablicy `kartki` w `src/pages/index.astro`. Okno ma 48% szerokości kartki, więc kolumny muszą się zmieścić w tym pasie bez ucinania.
 6. **List od twórców** zamiast ciemnego pasa CTA. Szeryfowy krój tylko tutaj.
 7. **„Czego kursant24 jeszcze nie robi”** z datą stanu, na /dla-szkol/.
 8. **Dzień w szkole jako grafik godzin** na /dla-szkol/ (7:30 pulpit, 12:15 odwołana jazda, 21:40 pytanie w czacie) i **przycisk dla wspólnika**: na komputerze drukuje (`@media print`, odpowiedzi FAQ otwierają się do druku), na telefonie „Wyślij wspólnikowi” otwiera systemowe udostępnianie linku. Przycisk tylko z JS.
 9. **Formularz pilotażu bez serwera.** Z JS składa gotową wiadomość i daje dwa przyciski: SMS do Nataniela albo e-mail. Nic nie otwiera się samo. Bez JS formularz otwiera pocztę (`mailto:`). Liczba kursantów nie jest zaznaczona z góry, „Co dalej” stoi przed formularzem.
+10. **Stopka nie powtarza kontaktów na stronach, które je już pokazują.** Na /pilotaz/ i /cennik/ (wizytówki z telefonami są na stronie) stopka podaje tylko imiona twórców (`stopkaKontakty={false}` w `Base.astro`). Link do zdawalnosc.pl stoi poza listą stron serwisu i pokazuje adres, dokąd prowadzi. Wszystkie linki otwierają się w tej samej karcie.
 
 ## Typografia, kolor, kształt
 
