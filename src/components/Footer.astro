@@ -1,6 +1,10 @@
 ---
 import { footer, nav, cta, site, credits, tel } from '../data/content';
 import Logo from './Logo.astro';
+// kontakty={false} na stronach, które same pokazują telefony twórców (/pilotaz/, /cennik/):
+// stopka podaje wtedy tylko imiona, bez trzeciego powtórzenia numerów i adresów.
+interface Props { kontakty?: boolean }
+const { kontakty = true } = Astro.props;
 const [a, b] = credits.items;
 ---
 <footer class="site-footer">
@@ -15,17 +19,21 @@ const [a, b] = credits.items;
           <li><a href="/">Strona główna</a></li>
           {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
           <li><a href={cta.href}>{cta.label}</a></li>
-          <li><a href="https://zdawalnosc.pl">Zdawalność szkół jazdy</a></li>
         </ul>
+        <p class="site-footer__ext">Zdawalność szkół jazdy: <a href="https://zdawalnosc.pl">zdawalnosc.pl</a></p>
       </nav>
     </div>
     <div class="site-footer__credits">
       <h2>{credits.label}: {credits.org}</h2>
-      <ul>
-        <li>{a.name}, tel. <a href={tel(a.phone)}>{a.phone}</a>, <a href={`mailto:${a.email}`}>{a.email}</a></li>
-        <li>{b.name}, tel. <a href={tel(b.phone)}>{b.phone}</a>, <a href={`mailto:${b.email}`}>{b.email}</a></li>
-        <li>Wspólny adres: <a href={`mailto:${site.email}`}>{site.email}</a></li>
-      </ul>
+      {kontakty ? (
+        <ul>
+          <li>{a.name}, tel. <a href={tel(a.phone)}>{a.phone}</a>, <a href={`mailto:${a.email}`}>{a.email}</a></li>
+          <li>{b.name}, tel. <a href={tel(b.phone)}>{b.phone}</a>, <a href={`mailto:${b.email}`}>{b.email}</a></li>
+          <li>Wspólny adres: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      ) : (
+        <p>{a.name} i {b.name}</p>
+      )}
     </div>
     <p class="site-footer__meta">{footer.copy}</p>
   </div>
