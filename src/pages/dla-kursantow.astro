@@ -1,115 +1,65 @@
 ---
-import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Btn from '../components/Btn.astro';
 import Shot from '../components/Shot.astro';
 import Faq from '../components/Faq.astro';
-import { dlaKursantow as p } from '../data/dla-kursantow';
-import { shots } from '../data/zrzuty';
-import '../styles/dla-kursantow.css';
+import { faqKursanci, site } from '../data/content';
 
-// Telefon "Dziś" jest LCP tej strony: preload.
-const heroShot = await getImage({ src: shots['start-tel'], format: 'webp', quality: 82, width: 390 });
+const sms = 'Dzień dobry, czy szkoła mogłaby używać kursant24? Grafik jazd, czat i postęp godzin w telefonie. Więcej: https://kursant24.pl/dla-szkol/';
 ---
-<Base title={p.title} description={p.description}>
-  <Fragment slot="head">
-    <link rel="preload" as="image" href={heroShot.src} fetchpriority="high" />
-  </Fragment>
+<Base
+  title="Dla kursantów"
+  description="Jak zacząć z kursant24, gdy Twoja szkoła jazdy z niego korzysta: kod od szkoły, własne hasło, jazdy, postęp godzin i czat ze szkołą. Dla kursanta za darmo."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Szkoła dała Ci kod. Co dalej?</h1>
+      <p class="lead">Za aplikację płaci szkoła jazdy. Ty widzisz swoje jazdy, ile godzin masz za sobą i piszesz ze szkołą w czacie.</p>
+    </div>
+  </header>
 
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero__grid">
-      <div class="hero__copy enter">
-        <p class="eyebrow eyebrow--light">{p.eyebrow}</p>
-        <h1 id="hero-h" class="h-xl">{p.h1}</h1>
-        <p class="lead">{p.lead}</p>
-        <div class="btn-row">
-          <Btn href="/pilotaz/">Umów prezentację</Btn>
-          <Btn href="#kroki" variant="ghost">Jak zacząć</Btn>
-        </div>
-      </div>
-      <div class="k-phone enter enter--delay">
-        <div class="k-phone__main">
-          <Shot name="start-tel" alt="Ekran startowy kursanta w kursant24: najbliższa jazda i postęp godzin." frame="phone" eager />
-        </div>
-        <div class="k-phone__second">
-          <Shot name="potwierdz-tel" alt="Potwierdzenie jazdy jednym przyciskiem." frame="phone" />
-        </div>
-        <ul class="k-phone__chips">
-          {p.chips.map((c, i) => <li class:list={['chip', `k-chip--${i + 1}`]}>{c}</li>)}
+  <section class="sec sec--tight" aria-labelledby="start">
+    <div class="wrap">
+      <h2 class="sec__title" id="start">Trzy kroki na start</h2>
+      <ol class="steps sec__body">
+        <li><div><h3>Bierzesz kod ze szkoły</h3><p>Osiem znaków, na kartce albo jako kod QR. Działa przez 7 dni.</p></div></li>
+        <li><div><h3>Wpisujesz go w kursant24</h3><p>Na stronie logowania albo przez zeskanowanie QR telefonem.</p></div></li>
+        <li><div><h3>Ustawiasz własne hasło</h3><p>Tym hasłem logujesz się potem i potwierdzasz jazdy na karcie zajęć.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--grey" aria-labelledby="widzisz">
+    <div class="wrap">
+      <h2 class="sec__title" id="widzisz">Co widzisz w telefonie</h2>
+      <div class="anno sec__body">
+        <Shot
+          name="start-tel"
+          alt="Ekran startowy kursanta w kursant24: najbliższe zajęcia i postęp godzin. Dane przykładowe."
+          caption="Ekran kursanta, dane przykładowe z konta demo."
+        />
+        <ul class="lines">
+          <li><div><b>Najbliższe jazdy i wykłady.</b> Z instruktorem, autem i miejscem startu.</div></li>
+          <li><div><b>Ile godzin z 30 masz za sobą.</b> Bez dopytywania w biurze.</div></li>
+          <li><div><b>Propozycje terminów w czacie.</b> Klikasz Przyjmij albo Odrzuć.</div></li>
+          <li><div><b>Przypomnienia w aplikacji.</b> Dzień przed jazdą, dwa dni przed egzaminem i trzy dni przed ratą. SMS-ów nie wysyłamy, więc zaglądaj pod dzwonek.</div></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="section" id="galeria" aria-labelledby="galeria-h">
-    <div class="wrap">
-      <header class="section__head">
-        <p class="eyebrow">{p.gallery.eyebrow}</p>
-        <h2 id="galeria-h" class="h-l">{p.gallery.h2}</h2>
-      </header>
-      <div class="phone-scroll" tabindex="0" role="region" aria-label="Zrzuty ekranów aplikacji, przewijane poziomo">
-        {p.gallery.items.map((it) => (
-          <article class="phone-card">
-            <Shot
-              name={it.name}
-              alt={`${it.title}: ${it.text}`}
-              frame="phone"
-              sizes="(max-width: 767px) 60vw, 220px"
-            />
-            <h3>{it.title}</h3>
-            <p>{it.text}</p>
-          </article>
-        ))}
+  <section class="sec" aria-labelledby="pytania">
+    <div class="wrap cols">
+      <div>
+        <h2 class="sec__title" id="pytania">Pytania kursantów</h2>
+        <Faq class="sec__body" items={faqKursanci} />
       </div>
-    </div>
-  </section>
-
-  <section class="section section--bg" id="kroki" aria-labelledby="kroki-h">
-    <div class="wrap">
-      <header class="section__head">
-        <p class="eyebrow">Jak zacząć</p>
-        <h2 id="kroki-h" class="h-l">Trzy kroki, zero zakładania konta</h2>
-      </header>
-      <div class="kroki-layout">
-        <ol class="steps-list">
-          {p.steps.map((s) => (
-            <li class="step-item">
-              <span class="step-item__n" aria-hidden="true">{s.n}</span>
-              <div><h3>{s.title}</h3><p>{s.text}</p></div>
-            </li>
-          ))}
-        </ol>
-        <div class="kroki-shot">
-          <Shot name="kod-tel" alt="Ekran logowania kodem aktywacyjnym ze szkoły, bez zakładania konta." frame="phone" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tight" aria-labelledby="zdawalnosc-h">
-    <div class="wrap">
-      <div class="cta-card zdawalnosc-card">
-        <div>
-          <p class="eyebrow">{p.zdawalnosc.eyebrow}</p>
-          <h2 id="zdawalnosc-h" class="h-m">{p.zdawalnosc.h2}</h2>
-          <p>{p.zdawalnosc.text}</p>
-        </div>
-        <a class="btn btn--ghost" href={p.zdawalnosc.href} target="_blank" rel="noopener">{p.zdawalnosc.cta}</a>
-      </div>
-    </div>
-  </section>
-
-  <Faq id="pytania" eyebrow="Pytania kursantów" h2="Gdy coś nie działa" items={p.faq} />
-
-  <section class="cta-band" aria-labelledby="ctaband-h">
-    <div class="wrap cta-band__inner">
-      <p class="eyebrow eyebrow--light">Twojej szkoły tu nie ma?</p>
-      <h2 id="ctaband-h" class="h-l">Pokaż ją swojej szkole.</h2>
-      <p>kursant24 włącza szkoła jazdy. Zapytaj swoją szkołę, czy już go zna, albo niech umówi prezentację.</p>
-      <div class="btn-row">
-        <Btn href="/pilotaz/" variant="light">Umów prezentację</Btn>
-        <Btn href="/dla-szkol/" variant="ghost">Zapytaj swoją szkołę o kursant24</Btn>
-      </div>
+      <aside class="margin" aria-labelledby="nie-ma">
+        <h3 id="nie-ma">Twojej szkoły tu nie ma?</h3>
+        <p>Wyślij jej wiadomość. Szkoła może umówić prezentację, pierwsze 30 dni są za darmo.</p>
+        <p><a class="btn btn--ghost btn--s" href={`sms:?&body=${encodeURIComponent(sms)}`}>Napisz SMS do szkoły</a></p>
+        <p><a href={`mailto:?subject=${encodeURIComponent('kursant24 dla naszej szkoły')}&body=${encodeURIComponent(sms)}`}>albo e-mail</a></p>
+        <p class="small">Pytania o aplikację: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </aside>
     </div>
   </section>
 </Base>
