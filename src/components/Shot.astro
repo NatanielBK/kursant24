@@ -13,7 +13,7 @@ interface Props {
   eager?: boolean;
   class?: string;
 }
-const { name, alt, caption, marks = [], sizes = '(max-width: 719px) 80vw, 296px', eager = false, class: cls } = Astro.props;
+const { name, alt, caption, marks = [], sizes = '(max-width: 719px) 100vw, 296px', eager = false, class: cls } = Astro.props;
 const src = shots[name];
 if (!src) throw new Error(`Brak zrzutu: ${name}`);
 const widths = [...new Set([300, src.width])].filter((w) => w <= src.width);
