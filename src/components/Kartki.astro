@@ -1,0 +1,33 @@
+---
+// Kartki A4 wygenerowane przez aplikację (konto demo). Miniatura prowadzi do pełnego obrazu.
+// Notatka ołówkiem objaśnia jedną rzecz, której nie widać od razu.
+import { Image, getImage } from 'astro:assets';
+import { shots } from '../data/zrzuty';
+interface Kartka { name: string; title: string; text: string; pen?: string; alt: string }
+interface Props { items: Kartka[]; class?: string }
+const { items, class: cls } = Astro.props;
+const full = await Promise.all(
+  items.map(async (k) => (await getImage({ src: shots[k.name], format: 'webp', width: shots[k.name].width, quality: 85 })).src),
+);
+---
+<ul class:list={['sheets', cls]}>
+  {items.map((k, i) => (
+    <li class="sheet">
+      <a href={full[i]}>
+        <Image
+          src={shots[k.name]}
+          alt={k.alt}
+          widths={[240, 480]}
+          sizes="(max-width: 959px) 44vw, 250px"
+          format="webp"
+          quality={80}
+          loading="lazy"
+          decoding="async"
+        />
+        <h3>{k.title}</h3>
+      </a>
+      <p>{k.text}</p>
+      {k.pen && <p class="pen">{k.pen}</p>}
+    </li>
+  ))}
+</ul>
