@@ -380,7 +380,7 @@ html.menu-open { overflow: hidden; }
 .letter p + p { margin-top: 0.8em; }
 @media (min-width: 640px) { .letter { font-size: 1.25rem; line-height: 1.6; } }
 .letter__sign { margin-top: 1.75rem; display: grid; gap: 1rem; font-family: var(--f-sans); font-size: 1.0625rem; }
-.letter__sign p { margin: 0; }
+.letter .letter__sign p { margin: 0; }
 .letter__sign b { display: block; font-size: 1.125rem; }
 .letter__sign a { font-weight: 700; }
 .letter__cta { margin-top: 1.75rem; font-family: var(--f-sans); }
