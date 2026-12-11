@@ -3,6 +3,9 @@ const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
 const panel = document.querySelector<HTMLElement>('[data-menu]');
 
 if (openBtn && panel) {
+  // Bez JS w nagłówku jest link „Menu” do nawigacji w stopce. Z JS podmieniamy go na przycisk.
+  document.querySelector<HTMLElement>('[data-menu-nojs]')?.remove();
+  openBtn.hidden = false;
   const closeBtn = panel.querySelector<HTMLButtonElement>('[data-menu-close]')!;
   const html = document.documentElement;
   const focusables = () => [...panel.querySelectorAll<HTMLElement>('a, button')];

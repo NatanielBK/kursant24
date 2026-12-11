@@ -23,7 +23,8 @@ const nataniel = credits.items[0];
     <a class="btn btn--ghost btn--s site-header__call" href={tel(nataniel.phone)} aria-label={`Zadzwoń do Nataniela Bujaka, ${nataniel.phone}`}>
       <IkonaTel />Zadzwoń
     </a>
-    <button class="btn btn--ghost btn--s site-header__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu</button>
+    <a class="btn btn--ghost btn--s site-header__burger" href="#nawigacja" data-menu-nojs>Menu</a>
+    <button class="btn btn--ghost btn--s site-header__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open hidden>Menu</button>
   </div>
 </header>
 <div class="mobile-menu" id="menu" hidden data-menu>

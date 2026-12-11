@@ -10,7 +10,7 @@ const [a, b] = credits.items;
         <a href="/" aria-label="kursant24, strona główna"><Logo /></a>
         <p>{footer.line} {footer.status}</p>
       </div>
-      <nav class="site-footer__nav" aria-label="Stopka">
+      <nav class="site-footer__nav" id="nawigacja" aria-label="Stopka">
         <ul>
           <li><a href="/">Strona główna</a></li>
           {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
