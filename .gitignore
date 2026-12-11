@@ -1,6 +1,7 @@
 # build output
 dist/
 dist-preview/
+dist-v8/
 .lh/
 # generated types
 .astro/

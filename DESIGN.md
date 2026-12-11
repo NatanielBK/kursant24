@@ -1,40 +1,38 @@
-# kursant24, strona marketingowa (strona-v5): DESIGN
+# kursant24 v8: DESIGN
 
-Dokument opisuje faktyczne decyzje wizualne v5. Zastępuje poprzednią wersję (koncepcja „zeszyt w kratkę”, GSAP/Lenis, sticky stage), która została odrzucona razem z całym ruchem scroll-triggered.
+Zastępuje opis v5 i v7 (premium SaaS, ciemny hero, szkło, bento, karuzele). Pełny research i audyt v7 leżą poza repo: `agent-dashboard/agent-workspace/otton/kursant-v8/` (`AUDYT-v7.md`, `RESEARCH.md`, `KONCEPCJA.md`).
 
-## Powód przebudowy
+## Kierunek
 
-Poprzednia koncepcja opierała całe „wow” na scrollowanym ruchu (pinning, sticky stage, GSAP ScrollTrigger). Nowe twarde ograniczenie: zero scroll-triggered animacji, pinningu, parallaxy, GSAP. „Wow” ma wynikać z jakości wizualnej (typografia, światło, realne zrzuty UI), nie z ruchu. Dopuszczony jest tylko CSS: hover/focus, jedno łagodne wejście hero przy starcie strony (≤600 ms), pełne wsparcie `prefers-reduced-motion`.
+To strona dwóch konkretnych ludzi, którzy robią program dla szkół jazdy i sami odbierają telefon. Zamiast obietnic pokazujemy prawdziwe rzeczy z aplikacji: wtorek w szkole, odwołaną jazdę, kartę zajęć, potwierdzenie wpłaty. Każda ma podpis „dane przykładowe”. Wygląd bierze się z papierów i tablic szkoły jazdy (grafik w tabeli, kartka A4, znak L), a nie z katalogu SaaS.
 
-## Kierunek: premium SaaS (Linear / Stripe / Vercel / Raycast), w kolorach marki
+## Co jest na stronie
 
-- **Paleta:** niebiesko-biała, czerwień tylko jako mały akcent („kolor tablicy L”) — kropka przed eyebrow, podkreślenie aktywnego linku w nawigacji, czasem ikona ostrzeżenia. Nigdy jako duża powierzchnia.
-- **Header:** trwały, ciemny, szklany (`backdrop-filter: blur` + `color-mix` na granat) na każdej stronie i w każdym miejscu scrolla — nie tylko nad hero. Rozwiązanie bez JS: unika stanu zależnego od scrolla (co naruszałoby zasadę zero scroll-triggered), a jednocześnie daje efekt znany z Linear/Vercel (ciemny pasek nawigacji nad jaśniejszą treścią).
-- **Hero:** ciemny granat z teksturą szumu (SVG `feTurbulence` w `::before`, `mix-blend-mode: overlay`) i poświatą (radial-gradient). Kompozycja urządzeń: laptop + telefon nachodzące na siebie (prawdziwe zrzuty `src/assets/zrzuty`, nie płaska grafika), z 3 unoszącymi się „chipami” pokazującymi realne stany UI („Jazda potwierdzona”, „Zwolnione okienko → przyjęte”, „Postęp 18/30 h”). Na desktopie urządzenia i chipy pozycjonowane bezwzględnie (procentowe inset); na telefonie (<900px) układ liniowy z zachodzeniem przez ujemny margines, żeby uniknąć crop/nakładania się tekstu.
-- **Sekcja funkcji:** siatka bento (CSS grid, `nth-child`-owe rozpiętości, `grid-auto-flow: dense` od 1100px) z fragmentami prawdziwych zrzutów w każdym kaflu (crop przez `object-fit`/`object-position`), gradientowa ramka (`background: … padding-box, … border-box`), hover = uniesienie (`translateY(-4px)`), bez podążania za kursorem (brief dawał wybór uniesienie/kursor, wybrano prostszą opcję bez JS).
-- **Role (właściciel / instruktor / kursant):** karty z własnym zrzutem u góry (`role-card--media`), krój 180px (laptop) / 260px (telefon — podbite po przeglądzie, żeby było widać treść ekranu, nie sam nagłówek aplikacji).
-- **CTA band:** ciemna granatowa plansza z tą samą teksturą szumu co hero, duży nagłówek, jasny przycisk.
-- **Typografia:** Inter (self-hosted, już w repo) w dużej, ciasnej skali (`h-xl`/`h-l`/`h-m`), bez zmiany kroju.
+1. **Telefon z imieniem zawsze na widoku.** Na telefonie w nagłówku jest „Zadzwoń” obok „Menu”. W hero numer Nataniela jako przycisk i numer Bartłomieja pod spodem. Na /pilotaz/ obie osoby stoją przed formularzem.
+2. **Hero to pytanie z życia szkoły** („Kursant odwołał jazdę o 12:30. Kto ją weźmie?”) i obok demo, które na nie odpowiada.
+3. **Demo „Odwołana jazda”** (`OdwolanaJazda.astro`, `src/scripts/odwolana.ts`). Cztery kroki: wiadomość w czacie, wybór trzech osób z listy oczekujących, propozycja u kursanta (Przyjmij albo Odrzuć), pełny grafik. Reguły z kodu osk-app. Bez JS to zwykła lista czterech kroków.
+4. **Zrzut z numerkami** (`Shot.astro`) zamiast ramek urządzeń: pulpit właściciela i ekran instruktora z opisem punkt po punkcie obok.
+5. **Prawdziwe papiery** (`Kartki.astro`): karta zajęć, harmonogram rat, potwierdzenie wpłaty, raport szkoły jako kartki A4 z dopiskami ołówkiem.
+6. **List od twórców** zamiast ciemnego pasa CTA. Szeryfowy krój tylko tutaj.
+7. **„Czego kursant24 jeszcze nie robi”** z datą stanu, na /dla-szkol/.
+8. **Dzień w szkole jako grafik godzin** na /dla-szkol/ (7:30 pulpit, 12:15 odwołana jazda, 21:40 pytanie w czacie) i **wydruk dla wspólnika** (`@media print`, przycisk tylko z JS, odpowiedzi FAQ otwierają się do druku).
 
-## Mapowanie zrzutów (żeby nic się nie powtarzało 1:1 w obrębie strony)
+## Typografia, kolor, kształt
 
-- **Hero:** `grafik-pc` (laptop) + `potwierdz-tel` (telefon).
-- **Bento (funkcje):** `grafik-pc` (inny crop niż w hero — zbliżenie na listę godzin), `uloz-pc`, `czat-tel`, `powiadomienia-tel`, `dzis-tel`, `karta`.
-- **Role:** `pulpit-pc` (właściciel), `grafik-tel` (instruktor), `kod-tel` (kursant).
-- **`/dla-szkol/`:** podhero `pulpit-pc` (już istniejące), sekcja „Twój dzień” rozszerzona o `kursanci-pc` w układzie `.split` (tekst + zrzut).
-- **`/dla-kursantow/`:** podhero `start-tel`, sekcja „Jak zacząć” rozszerzona o `dostep-tel` w `.split`.
+- **Tekst i nagłówki:** Atkinson Hyperlegible Next. Wyraźne I, l, 1 i 0, cyfry tabelaryczne w godzinach. Tekst 18 px na telefonie.
+- **List:** Brygada 1918 (polska antykwa, OFL), tylko w tej sekcji.
+- **Dopiski:** krój `olowek`, tylko jako notatki przy zrzutach i kartkach.
+- **Kolor:** biel, płaski niebieski znaku L (`#0b4fd8`), granatowy tekst. Czerwony znaczy „odwołane albo brakuje”, zielony „potwierdzone”, tak jak w aplikacji. Bez gradientów, poświat, kolorowych cieni i kremowego tła.
+- **Kształt:** rogi 4 px, linie 1 px jak w tabeli, kartki A4 z twardym płaskim cieniem.
+- **Układ:** do lewej, asymetrycznie (szeroka kolumna i wąski margines na komputerze). Na telefonie jedna kolumna, około 6 ekranów na stronę.
 
-`grafik-pc` użyty dwukrotnie na stronie głównej (hero + bento) celowo, z innym kadrowaniem — jak ujęcie ustanawiające, potem zbliżenie, nie powtórzony identyczny obraz.
+## Zasady, których pilnujemy
 
-## Techniczne decyzje warte zapamiętania
+- Zero ruchu przy przewijaniu i zero przypinania. W CSS nie ma ani jednej animacji czy `transition`: hover i fokus zmieniają się od razu, więc `prefers-reduced-motion` nie ma czego wyłączać.
+- Każda funkcja JS ma wersję bez JS: demo jako lista, „Menu” jako link do nawigacji w stopce, formularze przez `mailto:` z walidacją przeglądarki, druk tylko z JS.
+- Bez wymyślonych liczb, opinii, logotypów i cen. Zrzuty i kartki mają podpis „dane przykładowe”.
+- Teksty krótkimi zdaniami, bez myślników „—” i „–”, bez form rodzajowych wobec czytelnika.
 
-- **Obraz w `<Image>` zawsze z `widths`/`sizes`, nigdy z gołym `width` równym pełnej rozdzielczości źródła** — w bento kaflach początkowo ustawiono stały `width`/`height` na rozmiar źródła (960×600 itd.), co Lighthouse wyłapał jako zbędne ~100 KB transferu (obraz renderowany w ~200 px, pobierany w 960 px). Poprawione przez dodanie `widths`+`sizes` analogicznie do `Shot.astro`.
-- **`.hero`/`.cta-band` mają `position:relative; overflow:hidden; isolation:isolate`**, żeby tekstura szumu i bezwzględnie pozycjonowane chipy nie wywoływały poziomego scrolla.
-- **Chipy w hero wymagają klasy modyfikatora** (`chip--1/2/3`), sama klasa bazowa `chip` nie pozycjonuje — realny błąd złapany dopiero przez zrzut ekranu (`getBoundingClientRect` pokazywał identyczne współrzędne dla wszystkich trzech).
-- **`.features-grid`/`.feature-card` (proste karty tekstowe, używane też na `/cennik`) celowo nie scalone z nowym `.bento`** — `/cennik` używa tych samych klas bez zrzutów; bento to osobny, addytywny system tylko dla strony głównej.
+## Co zniknęło z v7
 
-## QA
-
-- Zero poziomego scrolla przy 390/768/1440/1920 px (zmierzone automatycznie, nie tylko wizualnie).
-- Wysokość strony głównej na telefonie (390×844): ok. 5827 px ≈ 6,9 ekranu — zgodnie z limitem ok. 7 ekranów.
-- Lighthouse mobile: patrz RAPORT.md.
+Eyebrow z czerwoną kropką, ciemny hero z poświatą i szumem, szklany header, laptop z telefonem i pływającymi chipami, bento, trzy równe karty ról, gradientowe pigułki, ciemne pasy CTA, karuzele, slogany z kropką („Koniec z zeszytem.”), składnia „X, zero Y”, liczby z pulpitu demo bez podpisu, Inter.
