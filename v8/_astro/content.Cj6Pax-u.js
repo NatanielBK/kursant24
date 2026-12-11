@@ -1,0 +1,1 @@
+var e={name:`kursant24`,role:`program dla szkół jazdy`,url:`https://kursant24.pl`,email:`kontakt@kursant24.pl`,description:`kursant24 to program dla szkół jazdy: grafik jazd, kursanci z kodem od szkoły, czat z propozycją terminu, wpłaty i karta zajęć w PDF. Robią go Nataniel Bujak i Bartłomiej Ganszczyk. Pilotaż: 30 dni za darmo.`};export{e as t};
