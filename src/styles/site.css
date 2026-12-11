@@ -333,25 +333,58 @@ html.menu-open { overflow: hidden; }
 }
 
 /* KARTKI A4 z aplikacji: biały papier, twardy cień, lekko krzywo jak na biurku. */
-.sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; list-style: none; padding: 0; }
+/* Do 959 px: powiększony wycinek kartki (48% szerokości A4, proporcje 4:3), żeby rubryki
+   miały czytelną wielkość. Cała kartka po kliknięciu. Od 960 px cztery całe kartki. */
+.sheets { display: grid; gap: 2.5rem 1.5rem; list-style: none; padding: 0; }
 .sheet a { display: block; color: inherit; text-decoration: none; }
-.sheet img { width: 100%; border: 1px solid var(--c-line); background: #fff; box-shadow: var(--shadow-paper); }
-.sheet:nth-child(1) img { rotate: -0.8deg; }
-.sheet:nth-child(2) img { rotate: 0.6deg; }
-.sheet:nth-child(3) img { rotate: -0.4deg; }
-.sheet:nth-child(4) img { rotate: 0.9deg; }
-.sheet h3 { margin-top: 0.875rem; font-size: 1.0625rem; line-height: 1.25; }
-.sheet p { margin-top: 0.25rem; font-size: var(--t-xs); color: var(--c-muted); }
-.sheet .pen { margin-top: 0.375rem; font-size: 1.1875rem; color: var(--c-pen); }
-.sheet__open { text-decoration: underline; text-underline-offset: 0.2em; color: var(--c-blue); font-size: var(--t-xs); font-weight: 700; }
+.sheet__paper {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--c-line);
+  background: #fff;
+  box-shadow: var(--shadow-paper);
+}
+.sheet__paper img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% / 0.48);
+  max-width: none;
+  transform: translate(calc(var(--x, 0%) * -1), calc(var(--y, 0%) * -1));
+}
+.sheet:nth-child(1) .sheet__paper { rotate: -0.6deg; }
+.sheet:nth-child(2) .sheet__paper { rotate: 0.5deg; }
+.sheet:nth-child(3) .sheet__paper { rotate: -0.4deg; }
+.sheet:nth-child(4) .sheet__paper { rotate: 0.6deg; }
+.sheet__open {
+  display: inline-block;
+  margin-top: 0.875rem;
+  padding-block: 0.375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--c-blue);
+  font-size: var(--t-xs);
+  font-weight: 700;
+}
+.sheet h3 { margin-top: 0.5rem; font-size: 1.1875rem; line-height: 1.25; }
+.sheet p { margin-top: 0.25rem; font-size: var(--t-s); color: var(--c-muted); }
 @media (hover: hover) {
-  .sheet a:hover img { box-shadow: 7px 9px 0 rgba(13, 23, 51, 0.16); }
+  .sheet a:hover .sheet__paper { box-shadow: 7px 9px 0 rgba(13, 23, 51, 0.16); }
   .sheet a:hover .sheet__open { text-decoration-thickness: 2px; }
 }
 .sheet a:focus-visible { outline-offset: 6px; }
-.sheet a:focus-visible img { box-shadow: 7px 9px 0 rgba(13, 23, 51, 0.16); }
+.sheet a:focus-visible .sheet__paper { box-shadow: 7px 9px 0 rgba(13, 23, 51, 0.16); }
+.sheet a:focus-visible .sheet__open { text-decoration-thickness: 2px; }
+@media (min-width: 600px) {
+  .sheets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 960px) {
   .sheets { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; }
+  .sheet__paper { aspect-ratio: auto; }
+  .sheet__paper img { position: static; width: 100%; transform: none; }
+  .sheet h3 { font-size: 1.0625rem; }
 }
 
 /* CZEGO NIE ROBI: lista z krzyżykiem, bez ikon w kółkach. */
@@ -520,6 +553,6 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
   .faq details { break-inside: avoid; }
   .faq summary { min-height: 0; padding: 0.3rem 0; font-size: 11pt; }
   .faq summary::after { content: none; }
-  .anno__fig, .sheet img { box-shadow: none; }
+  .anno__fig, .sheet__paper { box-shadow: none; }
   .cols { display: block; }
 }

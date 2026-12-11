@@ -1,9 +1,10 @@
 ---
-// Kartki A4 wygenerowane przez aplikację (konto demo). Miniatura prowadzi do pełnego obrazu.
-// Notatka ołówkiem objaśnia jedną rzecz, której nie widać od razu.
+// Kartki A4 wygenerowane przez aplikację (konto demo). Na telefonie i tablecie pokazujemy
+// powiększony wycinek kartki (x, y: lewy górny róg wycinka w procentach kartki), żeby
+// dało się przeczytać rubryki. Od 960 px cała kartka. Kliknięcie otwiera pełny obraz.
 import { Image, getImage } from 'astro:assets';
 import { shots } from '../data/zrzuty';
-interface Kartka { name: string; title: string; text: string; pen?: string; alt: string }
+interface Kartka { name: string; title: string; text: string; alt: string; x: number; y: number }
 interface Props { items: Kartka[]; class?: string }
 const { items, class: cls } = Astro.props;
 const full = await Promise.all(
@@ -14,20 +15,22 @@ const full = await Promise.all(
   {items.map((k, i) => (
     <li class="sheet">
       <a href={full[i]}>
-        <Image
-          src={shots[k.name]}
-          alt={k.alt}
-          widths={[240, 480]}
-          sizes="(max-width: 959px) 44vw, 250px"
-          format="webp"
-          quality={80}
-          loading="lazy"
-          decoding="async"
-        />
-        <h3>{k.title}</h3>
+        <span class="sheet__paper" style={`--x:${k.x}%;--y:${k.y}%`}>
+          <Image
+            src={shots[k.name]}
+            alt={k.alt}
+            widths={[300, 480, 910]}
+            sizes="(max-width: 599px) 210vw, (max-width: 959px) 100vw, 250px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+        <span class="sheet__open">Zobacz całą kartkę</span>
       </a>
+      <h3>{k.title}</h3>
       <p>{k.text}</p>
-      {k.pen && <p class="pen">{k.pen}</p>}
     </li>
   ))}
 </ul>
