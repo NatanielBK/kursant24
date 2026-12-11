@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { notFound, nav, cta, credits, tel } from '../data/content';
+import { notFound, nav, cta, credits, tel, u } from '../data/content';
 const nat = credits.items[0];
 ---
 <Base title={notFound.title}>
@@ -10,7 +10,7 @@ const nat = credits.items[0];
       <h1>{notFound.h1}</h1>
       <p class="lead">{notFound.text}</p>
       <ul class="roles">
-        <li><h2><a href="/">Strona główna</a></h2><p>Odwołana jazda krok po kroku i pulpit właściciela.</p></li>
+        <li><h2><a href={u('/')}>Strona główna</a></h2><p>Odwołana jazda krok po kroku i pulpit właściciela.</p></li>
         <li><h2><a href={nav[0].href}>{nav[0].label}</a></h2><p>Dzień w szkole jazdy z kursant24.</p></li>
         <li><h2><a href={cta.href}>{cta.label}</a></h2><p>Albo zadzwoń od razu: <a href={tel(nat.phone)}>{nat.phone}</a>.</p></li>
       </ul>

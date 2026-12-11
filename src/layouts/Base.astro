@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/content';
+import { site, u, bezBase } from '../data/content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/tokens.css';
@@ -14,7 +14,7 @@ interface Props {
 }
 const { title, description = site.description, image = '/og.png', stopkaKontakty = true } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const canonical = new URL(bezBase(Astro.url.pathname), Astro.site ?? site.url).href;
 const ogImage = new URL(image, Astro.site ?? site.url).href;
 const jsonLd = [
   {
@@ -46,11 +46,11 @@ const jsonLd = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={u('/favicon.ico')} sizes="any" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <link rel="manifest" href={u('/site.webmanifest')} />
+    <link rel="sitemap" href={u('/sitemap-index.xml')} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content={site.name} />
@@ -65,8 +65,8 @@ const jsonLd = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={u('/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={u('/fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2')} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body>

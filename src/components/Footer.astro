@@ -1,5 +1,5 @@
 ---
-import { footer, nav, cta, site, credits, tel } from '../data/content';
+import { footer, nav, cta, site, credits, tel, u } from '../data/content';
 import Logo from './Logo.astro';
 // kontakty={false} na stronach, które same pokazują telefony twórców (/pilotaz/, /cennik/):
 // stopka podaje wtedy tylko imiona, bez trzeciego powtórzenia numerów i adresów.
@@ -11,12 +11,12 @@ const [a, b] = credits.items;
   <div class="wrap">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <a href="/" aria-label="kursant24, strona główna"><Logo /></a>
+        <a href={u('/')} aria-label="kursant24, strona główna"><Logo /></a>
         <p>{footer.line} {footer.status}</p>
       </div>
       <nav class="site-footer__nav" id="nawigacja" aria-label="Stopka">
         <ul>
-          <li><a href="/">Strona główna</a></li>
+          <li><a href={u('/')}>Strona główna</a></li>
           {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
           <li><a href={cta.href}>{cta.label}</a></li>
         </ul>

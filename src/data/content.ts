@@ -14,12 +14,18 @@ export const site = {
 // Data, na którą opisujemy stan aplikacji („czego jeszcze nie ma”). Zmieniać razem z treścią.
 export const stan = { iso: '2026-12-11', tekst: '11 grudnia 2026' };
 
+// Adres wewnętrzny z base (podgląd /kursant24/v10/ albo / na domenie). Zawsze podawaj ścieżkę od „/”.
+const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+export const u = (path: string) => BASE + path.replace(/^\//, '');
+// Ścieżka strony bez base, do porównań (aria-current) i canonical na kursant24.pl.
+export const bezBase = (pathname: string) => '/' + pathname.slice(BASE.length).replace(/^\//, '');
+
 export const nav = [
-  { href: '/dla-szkol/', label: 'Dla szkół' },
-  { href: '/dla-kursantow/', label: 'Dla kursantów' },
-  { href: '/cennik/', label: 'Cennik' },
+  { href: u('/dla-szkol/'), label: 'Dla szkół' },
+  { href: u('/dla-kursantow/'), label: 'Dla kursantów' },
+  { href: u('/cennik/'), label: 'Cennik' },
 ];
-export const cta = { href: '/pilotaz/', label: 'Umów prezentację' };
+export const cta = { href: u('/pilotaz/'), label: 'Umów prezentację' };
 
 // Link tel: z numeru zapisanego ze spacjami.
 export const tel = (phone: string) => `tel:+48${phone.replace(/\s/g, '')}`;

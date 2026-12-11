@@ -1,16 +1,16 @@
 ---
-import { nav, cta, credits, tel } from '../data/content';
+import { nav, cta, credits, tel, u, bezBase } from '../data/content';
 import Logo from './Logo.astro';
 import Btn from './Btn.astro';
 import People from './People.astro';
 import IkonaTel from './IkonaTel.astro';
-const path = Astro.url.pathname;
-const current = (href: string) => path.startsWith(href);
+const path = bezBase(Astro.url.pathname);
+const current = (href: string) => path.startsWith(bezBase(href));
 const nataniel = credits.items[0];
 ---
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="site-header__home" href="/" aria-label="kursant24, strona główna"><Logo /></a>
+    <a class="site-header__home" href={u('/')} aria-label="kursant24, strona główna"><Logo /></a>
     <nav class="site-header__nav" aria-label="Główna nawigacja">
       <ul>
         {nav.map((n) => (
@@ -29,12 +29,12 @@ const nataniel = credits.items[0];
 </header>
 <div class="mobile-menu" id="menu" hidden data-menu>
   <div class="mobile-menu__top">
-    <a href="/" aria-label="kursant24, strona główna"><Logo /></a>
+    <a href={u('/')} aria-label="kursant24, strona główna"><Logo /></a>
     <button class="btn btn--ghost btn--s" type="button" data-menu-close>Zamknij</button>
   </div>
   <nav aria-label="Menu">
     <ul class="mobile-menu__list">
-      <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Strona główna</a></li>
+      <li><a href={u('/')} aria-current={path === '/' ? 'page' : undefined}>Strona główna</a></li>
       {nav.map((n) => (
         <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
       ))}
