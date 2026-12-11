@@ -1,148 +1,78 @@
 ---
 import Base from '../layouts/Base.astro';
-import Btn from '../components/Btn.astro';
-import { site, credits } from '../data/content';
-import { pilotaz as p } from '../data/pilotaz';
+import People from '../components/People.astro';
+import { pilotaz, credits, site, tel } from '../data/content';
+const nat = credits.items[0];
 ---
-<Base title={p.title} description={p.description}>
-  <section class="hero" aria-labelledby="pilotaz-h">
-    <div class="wrap pilotaz__grid">
-      <div class="pilotaz__lead">
-        <p class="eyebrow enter">{p.eyebrow}</p>
-        <h1 id="pilotaz-h" class="h-xl enter enter--delay">{p.h1}</h1>
-        <p class="lead enter enter--delay">{p.lead}</p>
-        <ul class="pilotaz__promises enter enter--delay">
-          {p.promises.map((o) => <li>{o}</li>)}
-        </ul>
-        <p class="enter enter--delay">Wolisz e-mail? <a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
-      </div>
+<Base
+  title="Umów prezentację"
+  description="Umów prezentację kursant24: zadzwoń do Nataniela Bujaka albo Bartłomieja Ganszczyka albo zostaw numer. Pilotaż dla szkół jazdy, pierwsze 30 dni za darmo."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Umów prezentację</h1>
+      <p class="lead">Najszybciej przez telefon. Zadzwoń do jednego z nas, pokażemy kursant24 na żywo i odpowiemy na pytania. Pierwsze 30 dni pilotażu są za darmo.</p>
+      <People class="page-head__people" />
+    </div>
+  </header>
 
-      <div class="form-card enter enter--delay">
-        <form data-pilotaz novalidate>
-          <p class="form-demo-note" role="note">{p.demoNote}</p>
+  <section class="sec sec--grey" aria-labelledby="formularz">
+    <div class="wrap cols">
+      <div>
+        <h2 class="sec__title" id="formularz">Albo zostaw numer, oddzwonimy</h2>
+        <p class="sec__lead">Formularz przygotuje wiadomość w Twojej poczcie. Wysyłasz ją ze swojej skrzynki na adres {site.email}.</p>
+        <form class="form sec__body" data-pilotaz action={`mailto:${site.email}`} method="post" enctype="text/plain">
           <div class="field">
             <label for="f-szkola">Nazwa szkoły</label>
-            <input id="f-szkola" name="szkola" autocomplete="organization" required />
+            <input id="f-szkola" name="szkola" type="text" autocomplete="organization" required />
           </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-miasto">Miasto</label>
-              <input id="f-miasto" name="miasto" autocomplete="address-level2" required />
-            </div>
-            <div class="field">
-              <label for="f-kursanci">Kursantów w roku</label>
-              <select id="f-kursanci" name="kursanci">
-                {p.sizes.map((s) => <option>{s}</option>)}
-              </select>
-            </div>
+          <div class="field">
+            <label for="f-miasto">Miasto</label>
+            <input id="f-miasto" name="miasto" type="text" autocomplete="address-level2" required />
           </div>
           <div class="field">
             <label for="f-osoba">Imię i nazwisko</label>
-            <input id="f-osoba" name="osoba" autocomplete="name" required />
+            <input id="f-osoba" name="osoba" type="text" autocomplete="name" required />
           </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-tel">Telefon</label>
-              <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required />
-            </div>
-            <div class="field">
-              <label for="f-mail">E-mail</label>
-              <input id="f-mail" name="email" type="email" autocomplete="email" required />
-            </div>
+          <div class="field">
+            <label for="f-telefon">Telefon</label>
+            <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required />
+            <p class="field__hint">Oddzwonimy na ten numer.</p>
           </div>
-          <label class="consent">
-            <input type="checkbox" name="zgoda" required />
-            <span>{p.consent}</span>
+          <fieldset class="field">
+            <legend>Ilu kursantów macie w roku?</legend>
+            <div class="choices">
+              {pilotaz.sizes.map((s, i) => (
+                <label><input type="radio" name="kursanci" value={s} checked={i === 1} />{s}</label>
+              ))}
+            </div>
+          </fieldset>
+          <label class="check">
+            <input type="checkbox" name="zgoda" value="tak" required />
+            <span>{pilotaz.consent}</span>
           </label>
-          <p class="form-error" data-blad role="alert" hidden>Uzupełnij zaznaczone pola.</p>
-          <Btn type="submit">Wyślij zgłoszenie</Btn>
+          <p class="form__error" data-blad hidden role="alert">Uzupełnij zaznaczone pola.</p>
+          <p><button class="btn" type="submit">Przygotuj wiadomość</button></p>
         </form>
-
         <div class="done" data-gotowe hidden tabindex="-1">
-          <p class="eyebrow">Wersja demonstracyjna</p>
-          <h2 class="h-l">{p.done.h2}</h2>
+          <h2>Wiadomość jest gotowa</h2>
+          <p>Twoja poczta powinna ją otworzyć. Wyślij ją, a oddzwonimy. Jeśli nic się nie otworzyło, zadzwoń: <a href={tel(nat.phone)}>{nat.phone}</a>.</p>
           <dl data-podsumowanie></dl>
-          <p>{p.done.text}</p>
-          <p>Wolisz, żebyśmy napisali pierwsi? <a class="link" href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
       </div>
-
-      <div class="pilotaz__info enter enter--delay">
-        <div class="credits-card">
-          <p class="credits-card__org">Kontakt bezpośredni, {credits.org}</p>
-          <ul class="credits-card__list">
-            {credits.items.map((c) => (
-              <li>
-                <span class="credits-card__name">{c.name}</span>
-                <span class="credits-card__links">
-                  <a class="link" href={`tel:+48${c.phone.replace(/\s/g, '')}`}>{c.phone}</a>
-                  <a class="link" href={`mailto:${c.email}`}>{c.email}</a>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <aside class="margin" aria-labelledby="dalej">
+        <h3 id="dalej">Co dalej</h3>
+        <ol>
+          <li>Krótka rozmowa: jak dziś pracuje szkoła i ilu macie kursantów.</li>
+          <li>Prezentacja na żywo, na telefonie i na komputerze.</li>
+          <li>Przepisujemy listę kursantów z zeszytu, Excela albo innej aplikacji. Na czas pilotażu bez dodatkowych kosztów.</li>
+          <li>Ty sprawdzasz listę i rozdajesz kody. Przez 30 dni nic nie płacisz, potem decydujesz.</li>
+        </ol>
+      </aside>
     </div>
   </section>
-
-  <section class="section" aria-labelledby="po-h">
-    <div class="wrap">
-      <header class="section__head">
-        <p class="eyebrow">{p.after.eyebrow}</p>
-        <h2 id="po-h" class="h-l">{p.after.h2}</h2>
-      </header>
-      <ol class="steps-list">
-        {p.after.steps.map((s) => (
-          <li class="step-item">
-            <span class="step-item__n" aria-hidden="true">{s.n}</span>
-            <div><h3>{s.title}</h3><p>{s.text}</p></div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <script>
-    import '../scripts/pilotaz-form';
-  </script>
 </Base>
 
-<style>
-  .credits-card {
-    padding: 1.1rem 1.25rem;
-    border-radius: var(--radius);
-    background: color-mix(in srgb, var(--c-ink-deep-3) 70%, transparent);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--c-line-deep-strong);
-  }
-  .credits-card__org {
-    font-size: var(--t-xs);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--c-on-deep);
-    margin-bottom: 0.7rem;
-  }
-  .credits-card__list { display: flex; flex-direction: column; gap: 0.7rem; }
-  .credits-card__list li + li { padding-top: 0.7rem; border-top: 1px solid var(--c-line-deep); }
-  .credits-card__name { display: block; font-weight: 700; font-size: var(--t-s); color: #fff; margin-bottom: 0.15rem; }
-  .credits-card__links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; font-size: var(--t-xs); }
-  .credits-card__links .link { color: var(--c-on-deep-strong); }
-
-  /* Kolejność w DOM (lead -> formularz -> kontakt) daje telefonowi formularz od razu
-     pod opisem, bez przewijania przez kartę kontaktową. Na desktopie wracamy do układu
-     dwukolumnowego: opis i kontakt po lewej, formularz po prawej na pełną wysokość. */
-  @media (min-width: 900px) {
-    .hero { align-items: stretch; }
-    .hero .wrap.pilotaz__grid {
-      align-items: start;
-      padding-block: 2rem;
-      grid-template-areas: 'lead form' 'info form';
-      grid-template-rows: auto 1fr;
-    }
-    .pilotaz__lead { grid-area: lead; }
-    .form-card { grid-area: form; }
-    .pilotaz__info { grid-area: info; }
-  }
-</style>
+<script>
+  import '../scripts/pilotaz-form';
+</script>
