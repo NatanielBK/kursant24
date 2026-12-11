@@ -1,12 +1,11 @@
 ---
-// Logo poziome: znak (L ze smugami ruchu, bez kafelka — czytelny nawet w małym rozmiarze
-// nagłówka) + wordmark "kursant24" jako osobne SVG, żeby móc skalować je niezależnie.
-// Kolory napisu przez zmienne CSS (jasny/ciemny wariant z jednego pliku).
-import iconRaw from '../assets/logo/icon-l-smugi-biale.svg?raw';
+// Logo poziome: znak L ze smugami (wersja niebieska, na jasne tło) i napis „kursant24”.
+// Dwa osobne SVG, żeby skalować je niezależnie. Kolory napisu przez zmienne CSS.
+import iconRaw from '../assets/logo/icon-l-smugi-niebieskie.svg?raw';
 import wordRaw from '../assets/logo/kursant24-wordmark.svg?raw';
 interface Props { class?: string }
 const { class: cls } = Astro.props;
-// Sufiks na ID gradientu znaku, żeby kilka wystąpień logo na stronie (nagłówek, menu mobilne, stopka) się nie gryzło.
+// Sufiks na ID gradientów, żeby kilka logo na stronie (nagłówek, menu, stopka) się nie gryzło.
 const uid = Math.random().toString(36).slice(2, 8);
 const icon = iconRaw
   .replace(/ id="g"/, ` id="g${uid}"`)

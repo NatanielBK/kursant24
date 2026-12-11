@@ -1,35 +1,32 @@
 ---
-import { footer, nav, cta, site, credits } from '../data/content';
+import { footer, nav, cta, site, credits, tel } from '../data/content';
 import Logo from './Logo.astro';
+const [a, b] = credits.items;
 ---
 <footer class="site-footer">
-  <div class="wrap site-footer__grid">
-    <div class="site-footer__brand">
-      <a href="/" aria-label="kursant24, strona główna"><Logo class="logo--light" /></a>
-      <p>{footer.line}</p>
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a href="/" aria-label="kursant24, strona główna"><Logo /></a>
+        <p>{footer.line} {footer.status}</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Stopka">
+        <ul>
+          <li><a href="/">Strona główna</a></li>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href={cta.href}>{cta.label}</a></li>
+          <li><a href="https://zdawalnosc.pl">Zdawalność szkół jazdy</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav class="site-footer__nav" aria-label="Stopka">
+    <div class="site-footer__credits">
+      <h2>{credits.label}: {credits.org}</h2>
       <ul>
-        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-        <li><a href={cta.href}>Pilotaż</a></li>
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><a href="https://zdawalnosc.pl">Zdawalność szkół jazdy</a></li>
+        <li>{a.name}, tel. <a href={tel(a.phone)}>{a.phone}</a>, <a href={`mailto:${a.email}`}>{a.email}</a></li>
+        <li>{b.name}, tel. <a href={tel(b.phone)}>{b.phone}</a>, <a href={`mailto:${b.email}`}>{b.email}</a></li>
+        <li>Wspólny adres: <a href={`mailto:${site.email}`}>{site.email}</a></li>
       </ul>
-    </nav>
-    <div class="site-footer__meta">
-      <p>{footer.status}</p>
-      <p>{footer.copy}</p>
     </div>
-  </div>
-  <div class="wrap site-footer__credits">
-    <p class="site-footer__credits-label">{credits.label}: <strong>{credits.org}</strong></p>
-    <ul class="site-footer__credits-list">
-      {credits.items.map((c) => (
-        <li>
-          {c.name}, tel. <a href={`tel:+48${c.phone.replace(/\s/g, '')}`}>{c.phone}</a>,{' '}
-          <a href={`mailto:${c.email}`}>{c.email}</a>
-        </li>
-      ))}
-    </ul>
+    <p class="site-footer__meta">{footer.copy}</p>
   </div>
 </footer>

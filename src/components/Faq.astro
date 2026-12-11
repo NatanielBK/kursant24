@@ -1,23 +1,16 @@
 ---
-interface Item { q: string; a: string }
-interface Props { id?: string; eyebrow: string; h2: string; items: Item[] }
-const { id, eyebrow, h2, items } = Astro.props;
+// Pytania jako zwykłe <details>: działa bez JS, linie zamiast kart. Odpowiedź może mieć kilka akapitów.
+interface Item { q: string; a: string | string[] }
+interface Props { items: Item[]; class?: string }
+const { items, class: cls } = Astro.props;
 ---
-<section class="section section--bg" id={id} aria-labelledby={id ? `${id}-h` : undefined}>
-  <div class="wrap">
-    <header class="section__head">
-      <p class="eyebrow">{eyebrow}</p>
-      <h2 id={id ? `${id}-h` : undefined} class="h-l">{h2}</h2>
-    </header>
-    <div class="faq-card">
-      <div class="faq-list">
-        {items.map((it, i) => (
-          <details class="faq-item" name={`faq-${id ?? 'x'}`} open={i === 0}>
-            <summary>{it.q}</summary>
-            <p>{it.a}</p>
-          </details>
-        ))}
+<div class:list={['faq', cls]}>
+  {items.map((it, i) => (
+    <details open={i === 0}>
+      <summary>{it.q}</summary>
+      <div class="faq__a">
+        {(Array.isArray(it.a) ? it.a : [it.a]).map((p) => <p>{p}</p>)}
       </div>
-    </div>
-  </div>
-</section>
+    </details>
+  ))}
+</div>

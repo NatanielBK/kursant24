@@ -1,0 +1,18 @@
+---
+// Dwie wizytówki twórców: imię, numer jako duży przycisk, e-mail.
+import { credits, tel } from '../data/content';
+import IkonaTel from './IkonaTel.astro';
+interface Props { mail?: boolean; class?: string }
+const { mail = true, class: cls } = Astro.props;
+---
+<ul class:list={['people', cls]}>
+  {credits.items.map((c) => (
+    <li class="person">
+      <p class="person__name">{c.name}</p>
+      <a class="btn btn--ghost btn--block" href={tel(c.phone)} aria-label={`Zadzwoń: ${c.name}, ${c.phone}`}>
+        <IkonaTel />{c.phone}
+      </a>
+      {mail && <p class="person__mail"><a href={`mailto:${c.email}`}>{c.email}</a></p>}
+    </li>
+  ))}
+</ul>

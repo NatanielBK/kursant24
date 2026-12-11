@@ -1,83 +1,101 @@
-/* DESIGN TOKENS: kursant24 v5. Niebiesko-biały premium SaaS, czerwień jako drobny detal (tablica L). */
+/* TOKENY: kursant24 v8. Biel i płaski niebieski znaku L. Wygląd papierów szkoły jazdy:
+   linie jak w tabeli, rogi 4 px, bez poświat i kolorowych cieni (zob. KONCEPCJA.md). */
 
+/* Atkinson Hyperlegible Next (OFL): krój dla słabowidzących, wyraźne I l 1 0. Tekst i nagłówki. */
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-400_900-normal-ext.woff2') format('woff2');
-  font-weight: 400 900;
+  font-family: 'Atkinson Next';
+  src: url('/fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-400_900-normal.woff2') format('woff2');
-  font-weight: 400 900;
+  font-family: 'Atkinson Next';
+  src: url('/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Brygada 1918 (OFL), polska antykwa: tylko list od twórców. */
+@font-face {
+  font-family: 'Brygada 1918';
+  src: url('/fonts/brygada-1918-latin-ext-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Brygada 1918';
+  src: url('/fonts/brygada-1918-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Ołówek: tylko krótkie dopiski przy prawdziwych zrzutach. */
+@font-face {
+  font-family: 'Olowek';
+  src: url('/fonts/olowek-500_700-normal-ext.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Olowek';
+  src: url('/fonts/olowek-500_700-normal.woff2') format('woff2');
+  font-weight: 500 700;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
-  /* Kolor: role, nie odcienie. Marka: niebiesko-biała, czerwień tylko jako punktowy akcent (tablica L). */
   --c-bg: #ffffff;
-  --c-bg-2: #f3f6fd;
-  --c-fg: #0b1530;
-  --c-muted: #4f5e85;
-  --c-line: #dde6f6;
-  --c-line-strong: #b7c7e8;
+  /* Tło sekcji pomocniczych: chłodna szarość jak papier ksero, nie krem. */
+  --c-bg-2: #f2f4f8;
+  --c-fg: #0d1733;
+  --c-muted: #48536f;
+  --c-line: #cdd5e3;
+  --c-line-soft: #e4e9f1;
 
-  --c-accent: #0b4fd8;
-  --c-accent-2: #0a2a6b;
-  --c-accent-bright: #3d7dff;
-  --c-accent-soft: #e8f0fe;
+  /* Niebieski znaku L, płasko. */
+  --c-blue: #0b4fd8;
+  --c-blue-dark: #0a2a6b;
+  --c-blue-soft: #e8effd;
 
-  /* Granat głęboki: hero, pas CTA, karty na ciemnym tle. */
-  --c-ink-deep: #050b1a;
-  --c-ink-deep-2: #0a1530;
-  --c-ink-deep-3: #101d42;
-  --c-on-deep: #aebfe8;
-  --c-on-deep-strong: #eef2ff;
-  --c-line-deep: rgba(176, 197, 245, 0.18);
-  --c-line-deep-strong: rgba(201, 217, 255, 0.32);
+  /* Kolory z aplikacji, tylko z funkcją: odwołane/brakuje i potwierdzone. */
+  --c-red: #c42a20;
+  --c-red-soft: #fdecea;
+  --c-green: #13703b;
+  --c-green-soft: #e6f4ec;
 
-  --c-good: #0a7a4a;
-  /* Czerwień tablicy L: wyłącznie drobne detale (kropka, podkreślenie, obwódka stanu). */
-  --c-red: #e5342a;
-  --c-red-soft: rgba(229, 52, 42, 0.14);
+  /* Długopis do dopisków. */
+  --c-pen: #2340b8;
 
-  --f-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-sans: 'Atkinson Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-letter: 'Brygada 1918', Georgia, 'Times New Roman', serif;
+  --f-pen: 'Olowek', 'Segoe Print', 'Bradley Hand', cursive;
 
-  /* Skala płynna (375 → 1440). Mega dla hero, xl dla H1 podstron, l dla H2 sekcji. */
-  --t-mega: clamp(2.5rem, 1.65rem + 4.3vw, 4.6rem);
-  --t-xl: clamp(2.2rem, 1.6rem + 2.8vw, 3.4rem);
-  --t-l: clamp(1.45rem, 1.25rem + 1vw, 2.05rem);
-  --t-m: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
-  --t-body: 1rem;
-  --t-s: 0.9rem;
-  --t-xs: 0.8125rem;
+  /* Tekst główny 18 px (research: czytelność dla 50+). */
+  --t-h1: clamp(2.125rem, 1.55rem + 2.6vw, 3.5rem);
+  --t-h2: clamp(1.625rem, 1.35rem + 1.2vw, 2.375rem);
+  --t-h3: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --t-lead: clamp(1.1875rem, 1.12rem + 0.35vw, 1.375rem);
+  --t-body: 1.125rem;
+  --t-s: 1rem;
+  --t-xs: 0.9375rem;
 
-  --gutter: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
-  --max: 1200px;
-  --max-wide: 1360px;
-  --radius: 18px;
-  --radius-s: 12px;
-  --radius-l: 28px;
+  --gutter: clamp(1.125rem, 0.8rem + 2vw, 2.5rem);
+  --max: 1180px;
+  --radius: 4px;
 
   --z-header: 50;
   --z-menu: 60;
 
-  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --shadow-card: 0 1px 0 rgba(11, 21, 48, 0.04), 0 24px 48px -28px rgba(11, 21, 48, 0.22);
-  --shadow-deep: 0 40px 90px -30px rgba(2, 6, 20, 0.6);
-  --shadow-btn: 0 14px 30px -12px rgba(11, 79, 216, 0.55);
-}
-
-/* Telefon (<640px): --t-xs (13px) i --t-s (14.4px) są za małe na opisy kart i nawigację —
-   podbite do min. 15/16px, zgodnie z briefem. Nagłówki (--t-l, --t-xl...) już są płynne (clamp). */
-@media (max-width: 639px) {
-  :root {
-    --t-xs: 0.9375rem;
-    --t-s: 1rem;
-  }
+  /* Jedyny cień: twardy, płaski, jak kartka na biurku. */
+  --shadow-paper: 5px 6px 0 rgba(13, 23, 51, 0.1);
 }
