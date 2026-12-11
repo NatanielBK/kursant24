@@ -101,11 +101,19 @@ const dzien = [
 </Base>
 
 <script>
-  // Druk: przycisk tylko z JS. Przed drukiem otwieramy wszystkie odpowiedzi, po druku wracamy.
+  // Przycisk tylko z JS. Na telefonie (dotyk i systemowe „Udostępnij”) wysyła link wspólnikowi,
+  // na komputerze drukuje. Przed drukiem otwieramy wszystkie odpowiedzi, po druku wracamy.
   const btn = document.querySelector<HTMLButtonElement>('[data-druk]');
   if (btn) {
+    const udostepnij = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches;
+    if (udostepnij) btn.textContent = 'Wyślij wspólnikowi';
     btn.hidden = false;
-    btn.addEventListener('click', () => window.print());
+    btn.addEventListener('click', () => {
+      if (!udostepnij) { window.print(); return; }
+      navigator
+        .share({ title: document.title, text: 'Zobacz, jak wygląda dzień w szkole jazdy z kursant24.', url: location.href.split('#')[0] })
+        .catch(() => {});
+    });
   }
   let zamkniete: HTMLDetailsElement[] = [];
   window.addEventListener('beforeprint', () => {
