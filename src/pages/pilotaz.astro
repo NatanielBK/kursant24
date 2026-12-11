@@ -17,10 +17,20 @@ const nat = credits.items[0];
   </header>
 
   <section class="sec sec--grey" aria-labelledby="formularz">
-    <div class="wrap cols">
+    <div class="wrap cols cols--side-first">
+      <aside class="margin" aria-labelledby="dalej">
+        <h3 id="dalej">Co dalej</h3>
+        <ol>
+          <li>Krótka rozmowa: jak dziś pracuje szkoła i ilu macie kursantów.</li>
+          <li>Prezentacja na żywo, na telefonie i na komputerze.</li>
+          <li>Przepisujemy listę kursantów z zeszytu, Excela albo innej aplikacji. Na czas pilotażu bez dodatkowych kosztów.</li>
+          <li>Ty sprawdzasz listę i rozdajesz kody. Przez 30 dni nic nie płacisz, potem decydujesz.</li>
+        </ol>
+      </aside>
       <div>
         <h2 class="sec__title" id="formularz">Albo zostaw numer, oddzwonimy</h2>
-        <p class="sec__lead">Formularz przygotuje wiadomość w Twojej poczcie. Wysyłasz ją ze swojej skrzynki na adres {site.email}.</p>
+        <p class="sec__lead" data-pf-js hidden>Wpisz dane, a przygotujemy gotową wiadomość. Wyślesz ją SMS-em albo e-mailem, jak Ci wygodniej.</p>
+        <p class="sec__lead" data-pf-nojs>Formularz przygotuje wiadomość w Twojej poczcie. Wysyłasz ją ze swojej skrzynki na adres {site.email}.</p>
         <form class="form sec__body" data-pilotaz action={`mailto:${site.email}`} method="post" enctype="text/plain">
           <div class="field">
             <label for="f-szkola">Nazwa szkoły</label>
@@ -42,8 +52,8 @@ const nat = credits.items[0];
           <fieldset class="field">
             <legend>Ilu kursantów macie w roku?</legend>
             <div class="choices">
-              {pilotaz.sizes.map((s, i) => (
-                <label><input type="radio" name="kursanci" value={s} checked={i === 1} />{s}</label>
+              {pilotaz.sizes.map((s) => (
+                <label><input type="radio" name="kursanci" value={s} />{s}</label>
               ))}
             </div>
           </fieldset>
@@ -56,19 +66,15 @@ const nat = credits.items[0];
         </form>
         <div class="done" data-gotowe hidden tabindex="-1">
           <h2>Wiadomość jest gotowa</h2>
-          <p>Twoja poczta powinna ją otworzyć. Wyślij ją, a oddzwonimy. Jeśli nic się nie otworzyło, zadzwoń: <a href={tel(nat.phone)}>{nat.phone}</a>.</p>
+          <p>Wyślij ją jednym przyciskiem. SMS trafi do Nataniela, e-mail na adres {site.email}. Oddzwonimy na numer z wiadomości.</p>
+          <p class="done__btns">
+            <a class="btn" data-wyslij-sms href={tel(nat.phone).replace('tel:', 'sms:')}>Wyślij SMS-em</a>
+            <a class="btn btn--ghost" data-wyslij-mail href={`mailto:${site.email}`}>Wyślij e-mailem</a>
+          </p>
           <dl data-podsumowanie></dl>
+          <p>Wolisz od razu porozmawiać? Zadzwoń: <a href={tel(nat.phone)}>{nat.phone}</a>.</p>
         </div>
       </div>
-      <aside class="margin" aria-labelledby="dalej">
-        <h3 id="dalej">Co dalej</h3>
-        <ol>
-          <li>Krótka rozmowa: jak dziś pracuje szkoła i ilu macie kursantów.</li>
-          <li>Prezentacja na żywo, na telefonie i na komputerze.</li>
-          <li>Przepisujemy listę kursantów z zeszytu, Excela albo innej aplikacji. Na czas pilotażu bez dodatkowych kosztów.</li>
-          <li>Ty sprawdzasz listę i rozdajesz kody. Przez 30 dni nic nie płacisz, potem decydujesz.</li>
-        </ol>
-      </aside>
     </div>
   </section>
 </Base>

@@ -201,10 +201,14 @@ html.menu-open { overflow: hidden; }
 .margin p + p { margin-top: 0.75em; }
 .margin ol { padding-left: 1.25rem; }
 .margin ol li + li { margin-top: 0.625em; }
+/* „Co dalej” przed formularzem: na telefonie czytane najpierw, na desktopie dalej na marginesie. */
+.cols--side-first > .margin { border-top: 0; padding-top: 0; border-bottom: 1px solid var(--c-line); padding-bottom: 1.5rem; }
 .page-head__people { margin-top: 1.75rem; max-width: 46rem; }
 @media (min-width: 960px) {
   .cols { grid-template-columns: minmax(0, 1fr) 16.5rem; gap: 4rem; }
   .margin { border-top: 0; border-left: 1px solid var(--c-line); padding: 0.25rem 0 0 1.25rem; }
+  .cols--side-first > .margin { grid-column: 2; grid-row: 1; border-bottom: 0; padding-bottom: 0; }
+  .cols--side-first > :not(.margin) { grid-column: 1; grid-row: 1; }
 }
 
 /* HERO: do lewej, biały. Na desktopie obok demo odwołanej jazdy. */
@@ -512,6 +516,8 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
 .done { padding: 1.5rem; border: 1px solid var(--c-green); border-left-width: 4px; border-radius: var(--radius); background: var(--c-green-soft); max-width: 36rem; }
 .done:focus { outline: none; }
 .done h2 { font-size: 1.5rem; }
+.done > p { margin-top: 0.75rem; }
+.done__btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .done dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 1rem; margin-top: 1rem; }
 .done dt { font-weight: 700; }
 .done dd { margin: 0; overflow-wrap: anywhere; }

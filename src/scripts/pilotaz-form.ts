@@ -1,4 +1,5 @@
-// Formularz „zostaw numer”: bez serwera. Sprawdza pola, składa treść i otwiera pocztę (mailto:).
+// Formularz „zostaw numer”: bez serwera. Sprawdza pola i składa gotową wiadomość,
+// którą właściciel sam wysyła SMS-em albo e-mailem (dwa przyciski, nic nie otwiera się samo).
 // Bez JS formularz i tak działa: przeglądarka otwiera pocztę z polami w treści.
 import { site } from '../data/content';
 
@@ -6,6 +7,8 @@ const form = document.querySelector<HTMLFormElement>('[data-pilotaz]');
 const done = document.querySelector<HTMLElement>('[data-gotowe]');
 
 if (form && done) {
+  document.querySelectorAll<HTMLElement>('[data-pf-js]').forEach((el) => { el.hidden = false; });
+  document.querySelectorAll<HTMLElement>('[data-pf-nojs]').forEach((el) => { el.hidden = true; });
   form.noValidate = true; // z JS własne komunikaty, bez JS walidacja przeglądarki
   const err = form.querySelector<HTMLElement>('[data-blad]')!;
   const fields = [...form.querySelectorAll<HTMLInputElement>('input[required]')];
@@ -35,9 +38,13 @@ if (form && done) {
       const dd = document.createElement('dd'); dd.textContent = v;
       return [dt, dd];
     }));
+    // SMS: wzór „?&body=” działa na iPhonie i na Androidzie.
+    const sms = done.querySelector<HTMLAnchorElement>('[data-wyslij-sms]');
+    if (sms) sms.href = `${sms.href.split('?')[0]}?&body=${encodeURIComponent(body)}`;
+    const mail = done.querySelector<HTMLAnchorElement>('[data-wyslij-mail]');
+    if (mail) mail.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     form.hidden = true;
     done.hidden = false;
     done.focus();
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
