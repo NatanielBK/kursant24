@@ -1,224 +1,119 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
-import Faq from '../components/Faq.astro';
 import Shot from '../components/Shot.astro';
-import { dlaSzkol as p, cennikCta } from '../data/content';
-import { hero, benefits, ctaBand } from '../data/dla-szkol';
+import Faq from '../components/Faq.astro';
+import People from '../components/People.astro';
+import { cta, credits, nieRobi, faqSzkoly, stan } from '../data/content';
+const [nat, bart] = credits.items;
 
-import grafikKadr from '../assets/zrzuty/kadry/b-grafik-kadr.png';
-import ulozKadr from '../assets/zrzuty/kadry/b-uloz-kadr.png';
-import kursanciKadr from '../assets/zrzuty/kadry/b-kursanci-kadr.png';
-import kartaKadr from '../assets/zrzuty/kadry/b-karta-kadr.png';
-
-const kadry: Record<string, ImageMetadata> = {
-  grafik: grafikKadr,
-  uloz: ulozKadr,
-  kursanci: kursanciKadr,
-  karta: kartaKadr,
-};
+const dzien = [
+  { t: '7:30', who: 'Właściciel', h: 'Pulpit', p: 'Jazdy w tygodniu, zaległe wpłaty i obłożenie instruktorów. Kursant bez numeru PKK ma ostrzeżenie.' },
+  { t: '9:00', who: 'Biuro', h: 'Nowy kursant', p: 'Imię, nazwisko, telefon. Kod dla kursanta na kartce albo jako QR, ważny 7 dni.' },
+  { t: '10:00', who: 'Biuro', h: 'Grafik tygodnia', p: 'Aplikacja nie da kursantowi więcej niż 2 h jazdy dziennie.' },
+  { t: '12:15', who: 'Biuro', h: 'Odwołana jazda', p: 'Jedno kliknięcie i propozycja terminu idzie do trzech osób z listy oczekujących.', link: { href: '/#demo-tytul', label: 'Krok po kroku' } },
+  { t: '14:30', who: 'Instruktor i kursant', h: 'Obecność', p: 'Zaznaczona obecność to podpis instruktora. Kursant potwierdza jazdę hasłem.' },
+  { t: '16:00', who: 'Biuro', h: 'Wpłata gotówką', p: 'Potwierdzenie z numerem drukuje się od ręki.' },
+  { t: '21:40', who: 'Kursant', h: 'Pytanie o termin', p: 'Czeka w czacie szkoły do rana, nie na prywatnym telefonie instruktora.' },
+];
 ---
-<Base title={p.title} description={p.description}>
-
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero__grid">
-      <div class="hero__copy enter">
-        <p class="eyebrow eyebrow--light">{p.eyebrow}</p>
-        <h1 id="hero-h" class="h-xl">{p.h1}</h1>
-        <p class="lead">{p.lead}</p>
-        <div class="btn-row">
-          <Btn href="/pilotaz/">Umów prezentację</Btn>
-          <Btn href="#cennik" variant="ghost">Cennik</Btn>
-        </div>
-      </div>
-      <div class="hero-visual enter enter--delay">
-        <div class="hero-shot-pc">
-          <Shot name={hero.shotLaptop} alt={hero.altVisual} frame="laptop" eager />
-        </div>
-        <!-- Na telefonie: kafelki z pulpitu w HTML (ostre na każdym ekranie), zamiast kadru 1x. -->
-        <div class="hero-stats" role="img" aria-label={hero.altVisual}>
-          <div class="hero-stats__tile">
-            <strong>80%</strong>
-            <span><i class="hero-stats__dot hero-stats__dot--ok" aria-hidden="true"></i>zdawalność (4/5)</span>
-          </div>
-          <div class="hero-stats__tile">
-            <strong>12 800 zł</strong>
-            <span><i class="hero-stats__dot hero-stats__dot--warn" aria-hidden="true"></i>zaległe wpłaty (9)</span>
-          </div>
-        </div>
+<Base
+  title="Dla szkół jazdy"
+  description="Jak wygląda dzień w szkole jazdy z kursant24: pulpit, nowy kursant, grafik, odwołana jazda, obecność i wpłaty. Plus lista tego, czego aplikacja jeszcze nie robi."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="print-only">kursant24.pl, {nat.name} {nat.phone}, {bart.name} {bart.phone}</p>
+      <h1>Wtorek w szkole jazdy z kursant24</h1>
+      <p class="lead">Tak wygląda zwykły dzień, gdy grafik, kursanci i wpłaty są w aplikacji. Godziny są przykładowe, funkcje prawdziwe.</p>
+      <div class="page-head__actions no-print">
+        <Btn href={cta.href}>{cta.label}</Btn>
+        <button class="btn btn--ghost" type="button" data-druk hidden>Wydrukuj dla wspólnika</button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="section section--bg" aria-labelledby="dzien-h">
+  <section class="sec sec--tight" aria-label="Dzień w szkole jazdy">
     <div class="wrap">
-      <header class="section__head">
-        <p class="eyebrow">Twój dzień z kursant24</p>
-        <h2 id="dzien-h" class="h-l">Od kawy do telefonu, który nie dzwoni</h2>
-      </header>
-    </div>
-    <ol class="day-scroll" tabindex="0" aria-label="Oś dnia właściciela, przewijana w poziomie">
-      {p.day.map((d) => (
-        <li class="day-card">
-          <span class="day-card__time">{d.t}</span>
-          <h3>{d.title}</h3>
-          <p>{d.text}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="section" aria-labelledby="benefits-h">
-    <div class="wrap">
-      <header class="section__head">
-        <p class="eyebrow">{benefits.eyebrow}</p>
-        <h2 id="benefits-h" class="h-l">{benefits.h2}</h2>
-      </header>
-    </div>
-    <ul class="carousel" tabindex="0" aria-label="Zrzuty ekranów aplikacji, przewijane w poziomie">
-      {benefits.items.map((b) => (
-        <li class="carousel__item">
-          <article class="bcard">
-            <div class="bcard__media">
-              <Image src={kadry[b.kadr]} alt={b.alt} widths={[320, 480, 560]} sizes="(max-width: 699px) 78vw, (max-width: 1099px) 40vw, 260px" />
+      <ol class="day">
+        {dzien.map((d) => (
+          <li>
+            <time>{d.t}</time>
+            <div>
+              <p class="who">{d.who}</p>
+              <h2>{d.h}</h2>
+              <p>{d.p}{d.link && <> <a class="no-print" href={d.link.href}>{d.link.label}</a></>}</p>
             </div>
-            <h3>{b.title}</h3>
-            <p>{b.text}</p>
-          </article>
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
   </section>
 
-  <section class="section section--bg" id="cennik" aria-labelledby="cennik-h">
-    <div class="wrap cennik-merge">
-      <div class="cennik-merge__pricing">
-        <p class="eyebrow">{cennikCta.eyebrow}</p>
-        <h2 id="cennik-h" class="h-l">{cennikCta.h2}</h2>
-        <p class="lead">{cennikCta.text}</p>
-        <div class="btn-row">
-          <Btn href={cennikCta.primary.href}>{cennikCta.primary.label}</Btn>
-          <a class="link" href={cennikCta.secondary.href}>{cennikCta.secondary.label}</a>
-        </div>
-      </div>
-      <div class="cennik-merge__divider" aria-hidden="true"></div>
-      <div class="cennik-merge__migration">
-        <h2 class="h-m">{p.migration.h2}</h2>
-        <p>{p.migration.text}</p>
+  <section class="sec sec--grey" id="instruktor" aria-labelledby="instruktor-t">
+    <div class="wrap">
+      <h2 class="sec__title" id="instruktor-t">Instruktor ma w telefonie trzy rzeczy</h2>
+      <p class="sec__lead">Grafik, wpłaty i dokumenty zostają w biurze.</p>
+      <div class="anno sec__body">
+        <Shot
+          name="dzis-instr-tel"
+          alt="Ekran instruktora w kursant24: trzy jazdy na dziś z imieniem kursanta, autem i miejscem startu. Dane przykładowe."
+          caption="Ekran instruktora, dane przykładowe z konta demo."
+          marks={[
+            { n: 1, x: 65, y: 18 },
+            { n: 2, x: 90, y: 41 },
+            { n: 3, x: 79.5, y: 4.3 },
+          ]}
+        />
+        <ol class="anno__list">
+          <li><div><h3>Do oznaczenia</h3><p>Jazdy czekające na obecność. Można ją zaznaczyć później.</p></div></li>
+          <li><div><h3>Jazda</h3><p>Kursant, auto, miejsce startu i przycisk obecności.</p></div></li>
+          <li><div><h3>Dzwonek i czat</h3><p>Wiadomości od kursantów, nie w prywatnym SMS-ie.</p></div></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <Faq id="pytania" eyebrow="Pytania właścicieli" h2="Co jeszcze warto wiedzieć" items={p.faq} />
+  <section class="sec" id="czego-nie-ma" aria-labelledby="nie-t">
+    <div class="wrap">
+      <h2 class="sec__title" id="nie-t">Czego kursant24 jeszcze nie robi</h2>
+      <p class="sec__lead">Stan na <time datetime={stan.iso}>{stan.tekst}</time>. Lepiej, żeby to było napisane tutaj niż wyszło po tygodniu.</p>
+      <ul class="nope sec__body">
+        {nieRobi.map((n) => <li><div><b>{n.t}</b> {n.d}</div></li>)}
+      </ul>
+    </div>
+  </section>
 
-  <section class="cta-band" aria-labelledby="ctaband-h">
-    <div class="wrap cta-band__inner">
-      <p class="eyebrow eyebrow--light">{ctaBand.eyebrow}</p>
-      <h2 id="ctaband-h" class="h-l">{ctaBand.h2}</h2>
-      <p>{ctaBand.text}</p>
-      <div class="btn-row">
-        <Btn href={ctaBand.primary.href} variant="light">{ctaBand.primary.label}</Btn>
-        <a class="link" style="color:#fff" href={ctaBand.secondary.href}>{ctaBand.secondary.label}</a>
-      </div>
+  <section class="sec sec--grey" aria-labelledby="pytania">
+    <div class="wrap">
+      <h2 class="sec__title" id="pytania">Pytania, które słyszymy od szkół</h2>
+      <Faq class="sec__body" items={faqSzkoly} />
+    </div>
+  </section>
+
+  <section class="sec no-print" aria-labelledby="kontakt">
+    <div class="wrap">
+      <h2 class="sec__title" id="kontakt">Zadzwoń, zanim cokolwiek wypełnisz</h2>
+      <p class="sec__lead">Pokażemy aplikację na żywo. Potem przepisujemy Twoją listę kursantów i przez 30 dni nic nie płacisz.</p>
+      <People class="sec__body" />
     </div>
   </section>
 </Base>
 
-<style>
-  /* HERO: kafelki pulpitu w HTML na telefonie, zrzut w ramce laptopa od 640px. */
-  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; padding: 0.6rem;
-    background: #fff; border-radius: var(--radius); box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.55); }
-  .hero-stats__tile { background: var(--c-bg-2); border-radius: var(--radius-s); padding: 0.9rem 0.85rem;
-    display: flex; flex-direction: column; gap: 0.3rem; color: var(--c-fg); }
-  .hero-stats__tile strong { font-size: 1.6rem; line-height: 1; letter-spacing: -0.02em; }
-  .hero-stats__tile span { font-size: 0.8rem; color: var(--c-muted); display: flex; align-items: center; gap: 0.35rem; }
-  .hero-stats__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-  .hero-stats__dot--ok { background: #16a34a; }
-  .hero-stats__dot--warn { background: #dc2626; }
-  .hero-shot-pc { display: none; }
-  @media (min-width: 640px) {
-    .hero-stats { display: none; }
-    .hero-shot-pc { display: block; }
+<script>
+  // Druk: przycisk tylko z JS. Przed drukiem otwieramy wszystkie odpowiedzi, po druku wracamy.
+  const btn = document.querySelector<HTMLButtonElement>('[data-druk]');
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => window.print());
   }
-  /* HERO VISUAL — teraz przez wspólny <Shot frame="laptop" mobile="...">: ramka laptopa na
-     desktopie (ujednolicone ze stroną główną), czytelny kadr (dwa kafelki z liczbami) na
-     telefonie bez ramki. */
-
-  /* OŚ "Twój dzień": zwarte karty w poziomej karuzeli (scroll-snap, bez JS), z wystającą
-     kolejną kartą. Bez miniatur zrzutów — te były nieczytelne przy tak małej szerokości. */
-  .day-scroll {
-    display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory;
-    padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
-  }
-  .day-scroll::-webkit-scrollbar { display: none; }
-  .day-scroll { scrollbar-width: none; }
-  .day-card {
-    scroll-snap-align: start; flex: 0 0 72%; max-width: 260px;
-    padding: 1.1rem 1.2rem; border-radius: var(--radius-s);
-    border: 1px solid var(--c-line-strong); background: var(--c-bg); box-shadow: var(--shadow-card);
-  }
-  .day-card__time {
-    display: inline-block; font-weight: 800; color: var(--c-accent); font-size: var(--t-s);
-    padding: 0.2em 0.65em; border-radius: 999px; background: var(--c-accent-soft);
-  }
-  .day-card h3 { font-size: var(--t-s); margin: 0.6rem 0 0.3rem; }
-  .day-card p { font-size: 0.95rem; color: var(--c-muted); line-height: 1.42; }
-  @media (min-width: 860px) {
-    .day-scroll {
-      overflow-x: visible; display: grid; grid-template-columns: repeat(4, 1fr);
-      max-width: var(--max); margin-inline: auto; gap: 1.25rem; position: relative;
-    }
-    .day-scroll::before {
-      content: ''; position: absolute; top: 1.3rem; left: 5%; right: 5%; height: 2px;
-      background: var(--c-line-strong); z-index: 0;
-    }
-    .day-card { flex: initial; max-width: none; position: relative; z-index: 1; }
-  }
-
-  /* KORZYŚCI — karuzela zamiast dwóch osobnych sekcji (ciemnej + jasnej) z 4 jednakowymi
-     kartami. Jeden, spójny styl karty, każda z innym kadrem — bez powtórzeń zrzutów. */
-  .carousel {
-    display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
-    padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); list-style: none;
-  }
-  .carousel::-webkit-scrollbar { display: none; }
-  .carousel { scrollbar-width: none; }
-  .carousel__item { scroll-snap-align: start; flex: 0 0 78%; max-width: 320px; }
-  .bcard {
-    display: flex; flex-direction: column; gap: 0.9rem; height: 100%;
-    padding: 1.1rem; border-radius: var(--radius); border: 1px solid var(--c-line);
-    background: var(--c-bg); box-shadow: var(--shadow-card);
-  }
-  .bcard__media {
-    aspect-ratio: 4 / 3; border-radius: var(--radius-s); overflow: hidden;
-    background: var(--c-bg-2); display: flex; align-items: center; justify-content: center;
-  }
-  .bcard__media :global(img) { width: 100%; height: 100%; object-fit: contain; }
-  .bcard h3 { font-size: var(--t-m); }
-  .bcard p { font-size: 0.95rem; color: var(--c-muted); line-height: 1.45; }
-  @media (min-width: 700px) {
-    .carousel {
-      overflow-x: visible; display: grid; grid-template-columns: repeat(2, 1fr);
-      max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter);
-    }
-    .carousel__item { flex: initial; max-width: none; }
-  }
-  @media (min-width: 1100px) {
-    .carousel { grid-template-columns: repeat(4, 1fr); }
-  }
-
-  /* CENNIK + MIGRACJA — dwie dawne sekcje w jednej, zwarcie, bez pustki między nimi. */
-  .cennik-merge { display: flex; flex-direction: column; gap: 1.75rem; max-width: 40rem; margin-inline: auto; text-align: center; }
-  .cennik-merge__pricing .lead { margin: 0.6rem auto 1.4rem; }
-  .cennik-merge__pricing .btn-row, .cennik-merge__pricing .eyebrow { justify-content: center; }
-  .cennik-merge__divider { height: 1px; background: var(--c-line-strong); }
-  .cennik-merge__migration h2 { margin-bottom: 0.5rem; }
-  .cennik-merge__migration p { color: var(--c-muted); font-size: 0.95rem; }
-  @media (min-width: 860px) {
-    .cennik-merge { flex-direction: row; align-items: center; text-align: left; max-width: var(--max); gap: 3rem; }
-    .cennik-merge__pricing, .cennik-merge__migration { flex: 1; }
-    .cennik-merge__pricing .btn-row, .cennik-merge__pricing .eyebrow { justify-content: flex-start; }
-    .cennik-merge__divider { width: 1px; height: auto; align-self: stretch; }
-  }
-</style>
+  let zamkniete: HTMLDetailsElement[] = [];
+  window.addEventListener('beforeprint', () => {
+    zamkniete = [...document.querySelectorAll<HTMLDetailsElement>('.faq details:not([open])')];
+    zamkniete.forEach((d) => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    zamkniete.forEach((d) => { d.open = false; });
+    zamkniete = [];
+  });
+</script>
