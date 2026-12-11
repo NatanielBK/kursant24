@@ -31,7 +31,7 @@ node scripts/qa-v8.mjs <katalog> 360,390,768,1440 /,/dla-szkol/,/pilotaz/,/dla-k
 node scripts/lh-axe-v8.mjs <katalog>               # Lighthouse mobile (npx lighthouse@12.8.2) i axe przy 390 i 1440 px
 ```
 
-Przebieg 11.12.2026: Lighthouse mobile 96 do 100 / 100 / 100 / 100 na wszystkich 6 stronach, axe 0 krytycznych i 0 poważnych, zero poziomego scrolla przy 360, 390, 768 i 1440 px, zero błędów konsoli, test demo i menu 39/39.
+Przebieg 11.12.2026 (wieczór): Lighthouse mobile 97 do 100 / 100 / 100 / 100 na wszystkich 6 stronach, axe 0 naruszeń przy 390 i 1440 px, zero poziomego scrolla przy 360, 390, 768 i 1440 px, zero błędów konsoli, test demo, menu i formularza 41/41.
 
 ## Podgląd v8 na GitHub Pages
 
