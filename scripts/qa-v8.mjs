@@ -30,6 +30,8 @@ for (const w of widths) {
       await new Promise((r) => setTimeout(r, 300));
     });
     await page.waitForLoadState('networkidle');
+    // Poczekaj, aż każdy obraz się zdekoduje (inaczej na zrzucie bywają puste kartki).
+    await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
     const m = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
       sw: document.documentElement.scrollWidth,
