@@ -1,10 +1,12 @@
-/* TOKENY: kursant24 v8. Biel i płaski niebieski znaku L. Wygląd papierów szkoły jazdy:
-   linie jak w tabeli, rogi 4 px, bez poświat i kolorowych cieni (zob. KONCEPCJA.md). */
+/* TOKENY: kursant24 v9, „rozkład jazdy linii L”. Biały papier, czarny druk, żółty pas jak na
+   przystanku, niebieski znaku L jako numer linii. Linie 1 i 3 px jak na wydruku rozkładu.
+   Bez gradientów, poświat, zaokrągleń ponad 2 px (zob. KONCEPCJA.md). Fonty z src/fonts przez Vite,
+   żeby działały pod base /kursant24/v9/. */
 
-/* Atkinson Hyperlegible Next (OFL): krój dla słabowidzących, wyraźne I l 1 0. Tekst i nagłówki. */
+/* Atkinson Hyperlegible Next (OFL): tekst. Wyraźne I l 1 0. */
 @font-face {
   font-family: 'Atkinson Next';
-  src: url('/fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2') format('woff2');
+  src: url('../fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2') format('woff2');
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
@@ -12,91 +14,87 @@
 }
 @font-face {
   font-family: 'Atkinson Next';
-  src: url('/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');
+  src: url('../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Brygada 1918 (OFL), polska antykwa: tylko list od twórców. */
+/* Barlow Condensed (OFL): zwężony grotesk jak na tablicach i rozkładach. Nagłówki, godziny, etykiety. */
 @font-face {
-  font-family: 'Brygada 1918';
-  src: url('/fonts/brygada-1918-latin-ext-500-normal.woff2') format('woff2');
-  font-weight: 500;
+  font-family: 'Barlow Condensed';
+  src: url('../fonts/barlow-condensed-latin-ext-600-normal.woff2') format('woff2');
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Brygada 1918';
-  src: url('/fonts/brygada-1918-latin-500-normal.woff2') format('woff2');
-  font-weight: 500;
+  font-family: 'Barlow Condensed';
+  src: url('../fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Ołówek: tylko krótkie dopiski przy prawdziwych zrzutach. */
 @font-face {
-  font-family: 'Olowek';
-  src: url('/fonts/olowek-500_700-normal-ext.woff2') format('woff2');
-  font-weight: 500 700;
+  font-family: 'Barlow Condensed';
+  src: url('../fonts/barlow-condensed-latin-ext-700-normal.woff2') format('woff2');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Olowek';
-  src: url('/fonts/olowek-500_700-normal.woff2') format('woff2');
-  font-weight: 500 700;
+  font-family: 'Barlow Condensed';
+  src: url('../fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
-  --c-bg: #ffffff;
-  /* Tło sekcji pomocniczych: chłodna szarość jak papier ksero, nie krem. */
-  --c-bg-2: #f2f4f8;
-  --c-fg: #0d1733;
-  --c-muted: #48536f;
-  --c-line: #cdd5e3;
-  --c-line-soft: #e4e9f1;
+  --c-paper: #ffffff;
+  /* Szary jak tył wydruku: pasy pomocnicze, stopka. Chłodny, nie krem. */
+  --c-paper-2: #eef0f3;
+  --c-ink: #121417;
+  --c-muted: #474d59;
+  --c-rule: #121417;
+  --c-rule-soft: #c6cbd4;
 
-  /* Niebieski znaku L, płasko. */
+  /* Żółty sygnałowy: tylko pas nagłówka tablicy i komunikat. Na żółtym zawsze czarny druk. */
+  --c-yellow: #ffd21f;
+  --c-yellow-soft: #fff4c2;
+
+  /* Niebieski znaku L: numer linii, przyciski, linki. */
   --c-blue: #0b4fd8;
   --c-blue-dark: #0a2a6b;
-  --c-blue-soft: #e8effd;
 
-  /* Kolory z aplikacji, tylko z funkcją: odwołane/brakuje i potwierdzone. */
-  --c-red: #c42a20;
-  --c-red-soft: #fdecea;
+  /* Tylko z funkcją: odwołane i przyjęte, jak w aplikacji. */
+  --c-red: #b3261e;
   --c-green: #13703b;
-  --c-green-soft: #e6f4ec;
 
-  /* Długopis do dopisków. */
-  --c-pen: #2340b8;
+  --f-text: 'Atkinson Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-sign: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif-condensed, sans-serif;
 
-  --f-sans: 'Atkinson Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-letter: 'Brygada 1918', Georgia, 'Times New Roman', serif;
-  --f-pen: 'Olowek', 'Segoe Print', 'Bradley Hand', cursive;
-
-  /* Tekst główny 18 px (research: czytelność dla 50+). */
-  --t-h1: clamp(2.125rem, 1.55rem + 2.6vw, 3.5rem);
-  --t-h2: clamp(1.625rem, 1.35rem + 1.2vw, 2.375rem);
-  --t-h3: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --t-h1: clamp(2.75rem, 2rem + 3.4vw, 4.75rem);
+  --t-h2: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --t-h3: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
   --t-lead: clamp(1.1875rem, 1.12rem + 0.35vw, 1.375rem);
   --t-body: 1.125rem;
+  /* Najmniejszy tekst 16 px (czytelność 50+, AGENTS.md). */
   --t-s: 1rem;
-  /* Najmniejszy tekst też 16 px (zasada z AGENTS.md, czytelność dla 50+). */
-  --t-xs: 1rem;
 
-  --gutter: clamp(1.125rem, 0.8rem + 2vw, 2.5rem);
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
   --max: 1180px;
-  --radius: 4px;
+  --radius: 2px;
+  --rule: 3px solid var(--c-rule);
+  --rule-1: 1px solid var(--c-rule-soft);
 
   --z-header: 50;
   --z-menu: 60;
 
-  /* Jedyny cień: twardy, płaski, jak kartka na biurku. */
-  --shadow-paper: 5px 6px 0 rgba(13, 23, 51, 0.1);
+  /* Jedyny cień: kartka przypięta na tablicy, płasko. */
+  --shadow-pin: 6px 6px 0 var(--c-ink);
 }
