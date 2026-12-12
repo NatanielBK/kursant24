@@ -2,6 +2,7 @@
 dist/
 dist-preview/
 dist-v8/
+dist-v9/
 .lh/
 # generated types
 .astro/
