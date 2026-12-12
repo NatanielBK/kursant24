@@ -1,14 +1,14 @@
-# kursant24: strona v8
+# kursant24: strona v9
 
-Statyczna strona programu kursant24 dla właścicieli szkół jazdy. Wersja 8 ma wyglądać jak strona dwóch konkretnych ludzi, a nie szablon: pokazuje prawdziwe rzeczy z aplikacji (odwołaną jazdę, pulpit, ekran instruktora, wydruki A4), telefon z imieniem jest zawsze na widoku, a na końcu strony głównej jest list od twórców. Koncepcja i decyzje: `DESIGN.md`.
+Statyczna strona programu kursant24 dla właścicieli szkół jazdy. Wersja 9 wygląda jak rozkład jazdy linii L: tablica z godzinami jazd instruktora w hero, komunikat o odwołanej jeździe krok po kroku, trasa kursanta od zapisu do egzaminu, wydruki A4. Koncepcja i decyzje: `DESIGN.md`.
 
 Strony: `/` (główna), `/dla-szkol/`, `/pilotaz/` (formularz mailto), `/dla-kursantow/`, `/cennik/` (bez cen, formularz o wycenę) i 404.
 
-Podgląd: https://natanielbk.github.io/kursant24/v8/ (noindex). Wersja v7 zostaje pod https://natanielbk.github.io/kursant24/.
+Podgląd: https://natanielbk.github.io/kursant24/v9/ (noindex). v8 jest pod `/kursant24/v8/`, v7 w korzeniu `/kursant24/`.
 
 ## Stack
 
-Astro 7 (statyczny build), `astro:assets` (WebP z `srcset`), `@astrojs/sitemap`. Bez GSAP, bez animacji przy przewijaniu, bez ClientRouter. Lekki vanilla JS w `src/scripts/` (menu, demo „Odwołana jazda”, formularze); każda z tych rzeczy działa też bez JS. Fonty lokalne w `public/fonts/`: Atkinson Hyperlegible Next (tekst), Brygada 1918 (tylko list), `olowek` (dopiski). Zrzuty aplikacji: `src/assets/zrzuty/` (dane przykładowe z konta demo).
+Astro 7 (statyczny build), `astro:assets` (WebP z `srcset`), `@astrojs/sitemap`. `base: '/kursant24/v9/'` jest w `astro.config.mjs`, linki wewnętrzne idą przez `u()` z `src/data/content.ts`. Bez GSAP, bez animacji, bez ClientRouter. Lekki vanilla JS w `src/scripts/` (menu, komunikat „Odwołana jazda”, formularze), każda z tych rzeczy działa też bez JS. Fonty lokalne w `src/fonts/` (licencje OFL w `public/fonts/`): Atkinson Hyperlegible Next (tekst) i Barlow Condensed (nagłówki, godziny, etykiety). Zrzuty aplikacji: `src/assets/zrzuty/` (dane przykładowe z konta demo).
 
 ## Uruchomienie
 
@@ -16,40 +16,40 @@ Wymagany Node 22+.
 
 ```sh
 npm install
-npm run build                       # wynik w dist/
-npx astro preview --port 4481       # http://localhost:4481
+nice -n 10 npx astro build             # wynik w dist/
+npx astro preview --port 4491          # http://localhost:4491/kursant24/v9/
 ```
 
 ## Testy i kontrola jakości
 
-Wszystko na buildzie produkcyjnym serwowanym na `:4481` (inny adres: zmienna `BASE`). Na laptopie na baterii: `nice -n 10` i jedna przeglądarka naraz.
+Wszystko na buildzie produkcyjnym serwowanym na `:4491`. Na laptopie: `nice -n 10` i jedna przeglądarka naraz (`node scripts/blokada.mjs <polecenie>`).
 
 ```sh
-node scripts/test-demo-v8.mjs                      # demo „Odwołana jazda” z JS (oba warianty, fokus) i bez JS, menu, formularz /pilotaz/
-node scripts/qa-v8.mjs <katalog> 360,390,768,1440 /,/dla-szkol/,/pilotaz/,/dla-kursantow/,/cennik/,/404/
-                                                   # pełne zrzuty, poziomy scroll, błędy konsoli, wysokość w ekranach
-node scripts/lh-axe-v8.mjs <katalog>               # Lighthouse mobile (npx lighthouse@12.8.2) i axe przy 390 i 1440 px
+node scripts/test-demo-v9.mjs                       # komunikat z JS (oba warianty, fokus) i bez JS, menu, formularz /pilotaz/
+node scripts/qa-v9.mjs <katalog> 360,390 [ścieżki] [adres]
+                                                    # zrzuty 390 px, przewijanie w poziomie, tekst < 16 px, cele < 44 px, z JS i bez JS
+node scripts/zrzuty-desktop-v9.mjs <katalog>        # zrzuty 1440 x 900
+node scripts/lh-axe-v9.mjs <katalog>                # Lighthouse mobile i axe przy 390 i 1440 px
+node scripts/sprawdz-zywo-v9.mjs [--czekaj]         # na żywo: strony i wszystkie zasoby 200, ścieżki pod /kursant24/v9/, noindex
 ```
 
-Przebieg 11.12.2026 (wieczór): Lighthouse mobile 97 do 100 / 100 / 100 / 100 na wszystkich 6 stronach, axe 0 naruszeń przy 390 i 1440 px, zero poziomego scrolla przy 360, 390, 768 i 1440 px, zero błędów konsoli, test demo, menu i formularza 41/41.
+Przebieg 12.12.2026 (noc): Lighthouse mobile 99 / 100 / 100 / 100 na 6 stronach, axe 0 naruszeń przy 390 i 1440 px, zero przewijania w poziomie przy 360 i 390 px z JS i bez JS, zero błędów konsoli, test komunikatu, menu i formularza OK. Na żywo 47 zasobów i linków, wszystkie 200.
 
-## Podgląd v8 na GitHub Pages
+## Podgląd v9 na GitHub Pages
 
 ```sh
-npm run build                          # dist/ pod domenę kursant24.pl (bez zmian dla produkcji)
-node scripts/deploy-gh-pages-v8.mjs    # dist-v8/ z przepisanymi ścieżkami na /kursant24/v8/ i noindex
+nice -n 10 npx astro build
+node scripts/deploy-gh-pages-v9.mjs    # dist-v9/: noindex na każdej stronie, bez robots.txt, kontrola ścieżek
 ```
 
-Zawartość `dist-v8/` kopiujesz do katalogu `v8/` w worktree gałęzi `gh-pages` (`../kursant24-gh-pages`), commit, `git push origin gh-pages`. Korzeń gałęzi (v7) zostaje nietknięty. `.nojekyll` w korzeniu gh-pages musi zostać, bo inaczej GitHub Pages pominie `_astro/`. Nieistniejący adres pod `/v8/` pokazuje stronę 404 z korzenia (v7), bo GitHub Pages ma jedną stronę 404 na repo.
-
-Stary skrypt `scripts/deploy-gh-pages.mjs` (podgląd w korzeniu `/kursant24/`) zostaje bez zmian.
+Ścieżek nie trzeba przepisywać, bo `base` jest już w buildzie. Zawartość `dist-v9/` idzie do katalogu `v9/` gałęzi `gh-pages` przez tymczasowy worktree (`git worktree add --detach <tmp> origin/gh-pages`), commit, `git push origin HEAD:refs/heads/gh-pages`, potem `git worktree remove <tmp>`. Korzeń (v7), `v8/` i `v10/` zostają nietknięte. `.nojekyll` w korzeniu gh-pages musi zostać. Nieistniejący adres pod `/v9/` pokazuje 404 z korzenia (v7), bo GitHub Pages ma jedną stronę 404 na repo.
 
 ## Wdrożenie na domenę kursant24.pl
 
-Bez zmian względem v7: DNS (A/AAAA GitHub Pages, CNAME `www`), plik `CNAME`, Settings → Pages z buildem produkcyjnym (`npm run build`, bez przepisywania ścieżek), Enforce HTTPS. `public/robots.txt` jest produkcyjny. Tego nie robi się bez wyraźnej decyzji Nataniela.
+Ta gałąź jest zbudowana pod podkatalog. Przed wdrożeniem na domenę trzeba zmienić `base` na `'/'` w `astro.config.mjs`, zbudować od nowa i powtórzyć testy. DNS, `CNAME` i Settings → Pages tylko po decyzji Nataniela.
 
 ## Do sprawdzenia przed publikacją
 
-- Formularze `/pilotaz/` i `/cennik/` wysyłają przez `mailto:` na `kontakt@kursant24.pl` (bez backendu). Skrzynka musi istnieć. Z JS formularz składa treść maila i otwiera program pocztowy.
-- List od twórców na stronie głównej: Nataniel i Bartłomiej mają go przeczytać i poprawić własnymi słowami.
+- Formularze `/pilotaz/` i `/cennik/` wysyłają przez `mailto:` na `kontakt@kursant24.pl` (bez backendu). Skrzynka musi istnieć.
+- Tablica w hero i komunikat to przykład (Tomasz Nowak, Natalia Baran, Kacper Malinowski i inni), podpisany „Dane przykładowe”. Natalia i Kacper są z demo v8, reszta imion jest nowa.
 - Lista „Czego kursant24 jeszcze nie robi” ma datę (`stan` w `content.ts`). Zmieniać razem z aplikacją.

@@ -5,7 +5,8 @@
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-const BASE = process.env.BASE ?? 'http://localhost:4491/kursant24/v9';
+// Piąty argument (albo zmienna BASE) podmienia adres, np. https://natanielbk.github.io/kursant24/v9
+const BASE = process.argv[5] ?? process.env.BASE ?? 'http://localhost:4491/kursant24/v9';
 const OUT = process.argv[2];
 const widths = (process.argv[3] ?? '360,390').split(',').map(Number);
 const pages = (process.argv[4] ?? '/,/dla-szkol/,/dla-kursantow/,/cennik/,/pilotaz/,/nie-ma/').split(',');
