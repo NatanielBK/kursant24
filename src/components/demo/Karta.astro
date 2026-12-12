@@ -1,0 +1,35 @@
+---
+// Zajęcia na liście dnia, jak karta w grafiku aplikacji: pasek koloru typu po lewej,
+// godzina początku i końca pod sobą, instruktor i miejsce. `go` = miejsce do stuknięcia w demo.
+import Ikona from './Ikona.astro';
+interface Props {
+  od: string;
+  do: string;
+  kto: string;
+  go?: string;
+  miejsce?: string;
+  stan?: 'odwolane' | 'nowa';
+  orient?: boolean;
+  potw?: boolean;
+}
+const { od, do: koniec, kto, go, miejsce = 'miasto', stan, orient, potw } = Astro.props;
+const Tag = go ? 'button' : 'div';
+---
+<Tag
+  class:list={['a-karta', stan && `a-karta--${stan}`, go && 'hot']}
+  type={go ? 'button' : undefined}
+  data-go={go}
+  aria-label={go ? `Jazda: ${kto}, ${od} do ${koniec}` : undefined}
+>
+  <span class="a-karta__czas"><b>{od}</b><span>{koniec}</span></span>
+  <span class="a-karta__tresc">
+    <span class="a-karta__typ">
+      <span class="a-znak a-znak--jazda">Jazda</span>
+      {orient && <span class="a-znak">orientacyjnie</span>}
+      {potw && <span class="a-znak a-znak--zolty">Do potwierdzenia</span>}
+      {stan === 'odwolane' && <span class="a-znak a-znak--czerwony">Odwołane</span>}
+    </span>
+    <span class="a-karta__kto">{kto}</span>
+    <span class="a-karta__meta"><Ikona n="osoba" />Tomasz Nowak<Ikona n="miejsce" />{miejsce}</span>
+  </span>
+</Tag>

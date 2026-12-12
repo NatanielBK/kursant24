@@ -1,0 +1,74 @@
+---
+// Okno „Zajęcia” z aplikacji (OknoZajec.tsx), skrócone do pól, których dotyczy zadanie.
+// Pola przekazuje się przez propsy; dzień lub godzinę do stuknięcia przez `goDzien` / `goGodz`.
+import Ikona from './Ikona.astro';
+interface Props {
+  podtytul: string;
+  kursant?: string;
+  dzien: string;
+  goDzien?: [string, string];
+  godzina: string;
+  godziny?: string[];
+  goGodz?: [string, string];
+  czas: string;
+}
+const { podtytul, kursant, dzien, goDzien, godzina, godziny = [godzina], goGodz, czas } = Astro.props;
+const dni = [['pn', '14'], ['wt', '15'], ['śr', '16'], ['czw', '17'], ['pt', '18'], ['sob', '19']];
+const czasy = ['45 min', '1 h', '1,5 h', '2 h'];
+---
+<div class="a-okno">
+  <div class="a-okno__head">
+    <div>
+      <p class="a-okno__t">Zajęcia</p>
+      <p class="a-okno__sub">{podtytul}</p>
+    </div>
+    <span class="a-okno__x"><Ikona n="x" /></span>
+  </div>
+  <div class="a-okno__body">
+    <slot name="gora" />
+    <div class="a-sek">
+      <p class="a-lab">Kursant</p>
+      {kursant ? <p class="a-pigulki"><span class="a-pig is-on">{kursant}<span class="sr-only"> (wybrany)</span></span></p> : <slot name="kursant" />}
+    </div>
+    <div class="a-sek">
+      <p class="a-lab">Dzień</p>
+      <div class="a-dni">
+        {dni.map(([d, n]) =>
+          goDzien && d === goDzien[0] ? (
+            <button type="button" class="a-dzien hot" data-go={goDzien[1]}><span>{d}</span><b>{n}</b></button>
+          ) : (
+            <span class:list={['a-dzien', d === dzien && 'is-on']}><span>{d}</span><b>{n}</b>{d === dzien && <span class="sr-only"> (wybrany)</span>}</span>
+          )
+        )}
+      </div>
+    </div>
+    <div class="a-sek">
+      <p class="a-lab">Godzina rozpoczęcia</p>
+      <p class="a-pigulki">
+        {godziny.map((g) =>
+          goGodz && g === goGodz[0] ? (
+            <button type="button" class="a-pig hot" data-go={goGodz[1]}>{g}</button>
+          ) : (
+            <span class:list={['a-pig', g === godzina && 'is-on']}>{g}{g === godzina && <span class="sr-only"> (wybrana)</span>}</span>
+          )
+        )}
+      </p>
+    </div>
+    <div class="a-sek">
+      <p class="a-lab">Czas trwania</p>
+      <p class="a-pigulki">
+        {czasy.map((c) => <span class:list={['a-pig', c === czas && 'is-on']}>{c}{c === czas && <span class="sr-only"> (wybrany)</span>}</span>)}
+      </p>
+    </div>
+    <div class="a-sek a-sek--rzad">
+      <p class="a-lab">Instruktor</p>
+      <p class="a-wart">Tomasz Nowak</p>
+    </div>
+    <div class="a-sek a-sek--rzad">
+      <p class="a-lab">Pojazd</p>
+      <p class="a-wart">Toyota Yaris</p>
+    </div>
+    <slot />
+  </div>
+  <slot name="stopka" />
+</div>

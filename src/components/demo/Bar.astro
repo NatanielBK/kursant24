@@ -1,0 +1,21 @@
+---
+// Górny pasek ekranu aplikacji: tytuł ekranu i dzwonek z liczbą nowych powiadomień.
+import Ikona from './Ikona.astro';
+interface Props { t: string; dzwonek?: number; widok?: 'Zespół' | 'Tydzień' | 'Dzień' }
+const { t, dzwonek = 0, widok } = Astro.props;
+---
+<div class="a-bar">
+  <p class="a-bar__t">{t}</p>
+  <span class="a-dzw">
+    <Ikona n="dzwonek" />
+    {dzwonek > 0 && <span class="a-dzw__n" aria-hidden="true">{dzwonek}</span>}
+    <span class="sr-only">{dzwonek > 0 ? `Powiadomienia: ${dzwonek} nowe` : 'Powiadomienia'}</span>
+  </span>
+</div>
+{widok && (
+  <p class="a-seg">
+    {['Zespół', 'Tydzień', 'Dzień'].map((w) => (
+      <span class:list={['a-seg__o', w === widok && 'is-on']}>{w}{w === widok && <span class="sr-only"> (wybrany)</span>}</span>
+    ))}
+  </p>
+)}

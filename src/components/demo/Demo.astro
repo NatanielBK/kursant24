@@ -1,0 +1,579 @@
+---
+// Demo na pierwszym ekranie: tydzień przykładowej szkoły w kursant24 i cztery zadania do zrobienia.
+// Każda klatka to stan ekranu aplikacji; stuknięcie w miejsce z obrysem przechodzi do następnej.
+// Teksty, przyciski i powiadomienia przepisane z kodu osk-app (zob. KONCEPCJA.md v10).
+// Bez JS klatki stoją pod sobą z podpisami. Z JS widać jedno zadanie i jedną klatkę naraz.
+import Bar from './Bar.astro';
+import Karta from './Karta.astro';
+import Okno from './Okno.astro';
+import Ikona from './Ikona.astro';
+import { cta } from '../../data/content';
+import '../../styles/demo.css';
+
+const zadania = [
+  { n: 1, t: 'Przesuń jazdę' },
+  { n: 2, t: 'Odwołaj jazdę' },
+  { n: 3, t: 'Wypełnij lukę' },
+  { n: 4, t: 'Rozlicz godziny' },
+];
+const godziny = ['12:30', '14:00', '15:00', '16:00'];
+const stopka = (go?: string, etykieta = 'Zapisz') => ({ go, etykieta });
+---
+<div class="dm" data-demo>
+  <p class="dm__nojs" data-nojs>Poniżej kolejne ekrany demo, jeden pod drugim. Z włączonym JavaScriptem można je przeklikać.</p>
+  <div class="dm__tabs" data-js hidden>
+    {zadania.map((z) => (
+      <button class="dm__tab" type="button" role="tab" id={`tab-${z.n}`} aria-controls={`zad-${z.n}`} aria-selected={z.n === 1 ? 'true' : 'false'} tabindex={z.n === 1 ? 0 : -1} data-tab={z.n}>
+        <span class="dm__tabnr">Zadanie {z.n}</span>
+        <span class="dm__tabt">{z.t}</span>
+        <span class="dm__done" hidden>zrobione</span>
+      </button>
+    ))}
+  </div>
+  <p class="sr-only" aria-live="polite" data-live></p>
+
+  <!-- ZADANIE 1: przesunięcie jazdy przez okno „Zajęcia” (w aplikacji nie ma przeciągania) -->
+  <section class="zad" id="zad-1" aria-labelledby="zad-1-t" data-zad>
+    <h2 class="zad__t" id="zad-1-t">Zadanie 1 z 4: przesuń jazdę</h2>
+
+    <div class="kl" data-kl id="t1a">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 1 z 6</span>Natalia Baran prosi, żeby wtorkową jazdę przenieść na czwartek. Stuknij jej jazdę.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app">
+            <Bar t="Grafik" widok="Dzień" />
+            <p class="a-dzienh"><b>wtorek 15 grudnia</b><span>3 zajęcia</span></p>
+            <div class="a-lista">
+              <Karta od="8:00" do="10:00" kto="Lena Król" />
+              <Karta od="12:30" do="14:30" kto="Natalia Baran" go="t1b" />
+              <Karta od="15:00" do="17:00" kto="Wiktoria Ostrowska" miejsce="plac" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t1b">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 2 z 6</span>Otworzyło się okno zajęć. Wybierz czwartek.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <Okno podtytul="wtorek 15.12, 12:30 do 14:30" kursant="Natalia Baran" dzien="wt" goDzien={['czw', 't1c']} godzina="12:30" czas="2 h">
+              <div class="a-stopka" slot="stopka"><span class="a-btn a-btn--duch">Anuluj</span><span class="a-btn">Zapisz</span></div>
+            </Okno>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t1c">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 3 z 6</span>Czwartek wybrany, godzina została ta sama. Stuknij „Zapisz”.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <Okno podtytul="wtorek 15.12, 12:30 do 14:30" kursant="Natalia Baran" dzien="czw" godzina="12:30" czas="2 h">
+              <div class="a-stopka" slot="stopka"><span class="a-btn a-btn--duch">Anuluj</span><button type="button" class="a-btn hot" data-go="t1d">Zapisz</button></div>
+            </Okno>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t1d">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 4 z 6</span>Nie zapisało się: w czwartek o tej porze Tomasz ma już jazdę. Stuknij „Zmień termin”.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <Okno podtytul="wtorek 15.12, 12:30 do 14:30" kursant="Natalia Baran" dzien="czw" godzina="12:30" czas="2 h">
+              <div class="a-kolizja" slot="gora">
+                <p class="a-kolizja__t">Ten termin koliduje z innymi zajęciami</p>
+                <ul><li>Jazda, 12:00 do 14:00: zajęty instruktor</li></ul>
+                <div class="a-kolizja__btns"><button type="button" class="a-btn a-btn--s hot" data-go="t1e">Zmień termin</button><span class="a-btn a-btn--s a-btn--duch">Zapisz mimo to</span></div>
+              </div>
+              <div class="a-stopka" slot="stopka"><span class="a-btn a-btn--duch">Anuluj</span><span class="a-btn">Zapisz</span></div>
+            </Okno>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t1e">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 5 z 6</span>Po 14:00 Tomasz jest wolny. Wybierz 15:00.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <Okno podtytul="wtorek 15.12, 12:30 do 14:30" kursant="Natalia Baran" dzien="czw" godzina="12:30" godziny={godziny} goGodz={['15:00', 't1f']} czas="2 h">
+              <div class="a-stopka" slot="stopka"><span class="a-btn a-btn--duch">Anuluj</span><span class="a-btn">Zapisz</span></div>
+            </Okno>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t1f">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 6 z 6</span>Czwartek, 15:00 do 17:00. Stuknij „Zapisz”.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <Okno podtytul="wtorek 15.12, 12:30 do 14:30" kursant="Natalia Baran" dzien="czw" godzina="15:00" godziny={godziny} czas="2 h">
+              <div class="a-stopka" slot="stopka"><span class="a-btn a-btn--duch">Anuluj</span><button type="button" class="a-btn hot" data-go="t1g">Zapisz</button></div>
+            </Okno>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl kl--koniec" data-kl id="t1g" data-toast="Zapisano zmiany.">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Gotowe</span>Jazda przeniesiona. Obok widać, co w tej chwili dostała Natalia.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app">
+            <Bar t="Grafik" widok="Dzień" />
+            <p class="a-toast">Zapisano zmiany.</p>
+            <p class="a-dzienh"><b>czwartek 17 grudnia</b><span>3 zajęcia</span></p>
+            <div class="a-lista">
+              <Karta od="8:00" do="10:00" kto="Lena Król" />
+              <Karta od="12:00" do="14:00" kto="Kacper Malinowski" />
+              <Karta od="15:00" do="17:00" kto="Natalia Baran" stan="nowa" />
+            </div>
+          </div>
+        </div>
+        <div class="a-tel">
+          <p class="a-kto">Telefon Natalii, kursantki</p>
+          <div class="a-app">
+            <Bar t="Powiadomienia" dzwonek={1} />
+            <p class="a-lab a-lab--pad">Nowe (1)</p>
+            <div class="a-pow">
+              <p class="a-pow__t">Zmiana terminu: Jazda, cz 17.12, 15:00 do 17:00</p>
+              <p class="a-pow__k">przed chwilą</p>
+            </div>
+          </div>
+          <p class="a-przyp">To powiadomienie w aplikacji, pod dzwonkiem. SMS-ów kursant24 nie wysyła.</p>
+        </div>
+      </div>
+      <div class="kl__zysk">
+        <p class="kl__zyskt">Tyle Ci to oszczędza</p>
+        <p>Nie dzwonisz do kursantki z nową godziną, a kolizję z inną jazdą widzisz przy zapisie, a nie na placu.</p>
+        <div class="kl__dalej" data-js hidden>
+          <button class="btn btn--s" type="button" data-task="2">Następne zadanie: odwołaj jazdę</button>
+          <button class="btn btn--ghost btn--s" type="button" data-go="t1a">Od początku</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZADANIE 2: odwołanie z propozycją dla listy oczekujących -->
+  <section class="zad" id="zad-2" aria-labelledby="zad-2-t" data-zad>
+    <h2 class="zad__t" id="zad-2-t">Zadanie 2 z 4: odwołaj jazdę</h2>
+
+    <div class="kl" data-kl id="t2a">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 1 z 5</span>Oskar Duda dzwoni, że jest chory i w piątek nie przyjedzie. Stuknij jego jazdę.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app">
+            <Bar t="Grafik" widok="Dzień" />
+            <p class="a-dzienh"><b>piątek 18 grudnia</b><span>3 zajęcia</span></p>
+            <div class="a-lista">
+              <Karta od="8:00" do="10:00" kto="Julia Wrona" />
+              <Karta od="10:00" do="12:00" kto="Oskar Duda" go="t2b" />
+              <Karta od="15:00" do="17:00" kto="Wiktoria Ostrowska" miejsce="plac" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t2b">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 2 z 5</span>Na dole okna jest „Odwołaj zajęcia”. Stuknij.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <Okno podtytul="piątek 18.12, 10:00 do 12:00" kursant="Oskar Duda" dzien="pt" godzina="10:00" czas="2 h">
+              <button type="button" class="a-btn a-btn--obrys hot" data-go="t2c"><Ikona n="x" />Odwołaj zajęcia</button>
+            </Okno>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t2c">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 3 z 5</span>Włącz „Zaproponuj zwolniony termin liście oczekujących”.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <div class="a-panel">
+              <p class="a-panel__t">Odwołać zajęcia?</p>
+              <p class="a-mikro">Zostaną w grafiku jako odwołane, a kursant dostanie powiadomienie. Tej operacji nie można cofnąć.</p>
+              <div class="a-przel">
+                <div>
+                  <p class="a-panel__t">Zaproponuj zwolniony termin liście oczekujących</p>
+                  <p class="a-mikro">Napiszemy w czacie do kursantów czekających na termin w ten dzień tygodnia i te godziny. Pierwszy, kto odpowie, dostanie termin.</p>
+                </div>
+                <button type="button" class="a-switch hot" role="switch" aria-checked="false" aria-label="Zaproponuj zwolniony termin liście oczekujących" data-go="t2d"><span></span></button>
+              </div>
+              <div class="a-panel__btns"><span class="a-btn a-btn--duch">Nie teraz</span><span class="a-btn a-btn--czerw">Odwołaj zajęcia</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t2d">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 4 z 5</span>Włączone. Stuknij czerwone „Odwołaj zajęcia”.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <div class="a-panel">
+              <p class="a-panel__t">Odwołać zajęcia?</p>
+              <p class="a-mikro">Zostaną w grafiku jako odwołane, a kursant dostanie powiadomienie. Tej operacji nie można cofnąć.</p>
+              <div class="a-przel">
+                <div>
+                  <p class="a-panel__t">Zaproponuj zwolniony termin liście oczekujących</p>
+                  <p class="a-mikro">Napiszemy w czacie do kursantów czekających na termin w ten dzień tygodnia i te godziny. Pierwszy, kto odpowie, dostanie termin.</p>
+                </div>
+                <span class="a-switch is-on"><span></span><span class="sr-only">włączone</span></span>
+              </div>
+              <div class="a-panel__btns"><span class="a-btn a-btn--duch">Nie teraz</span><button type="button" class="a-btn a-btn--czerw hot" data-go="t2e">Odwołaj zajęcia</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t2e" data-toast="Odwołano zajęcia. Zaproponowano wolny termin 3 kursantom z listy oczekujących.">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 5 z 5</span>Propozycja poszła w czacie do trzech osób z listy oczekujących. Jedna z nich to Kacper. Stuknij u niego „Przyjmij”.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app">
+            <Bar t="Grafik" widok="Dzień" />
+            <p class="a-toast">Odwołano zajęcia. Zaproponowano wolny termin 3 kursantom z listy oczekujących.</p>
+            <p class="a-dzienh"><b>piątek 18 grudnia</b><span>3 zajęcia</span></p>
+            <div class="a-lista">
+              <Karta od="8:00" do="10:00" kto="Julia Wrona" />
+              <Karta od="10:00" do="12:00" kto="Oskar Duda" stan="odwolane" />
+              <Karta od="15:00" do="17:00" kto="Wiktoria Ostrowska" miejsce="plac" />
+            </div>
+          </div>
+        </div>
+        <div class="a-tel">
+          <p class="a-kto">Telefon Kacpra, kursanta z listy oczekujących</p>
+          <div class="a-app">
+            <Bar t="Czat" dzwonek={1} />
+            <div class="a-czat">
+              <div class="a-prop">
+                <p class="a-lab">Propozycja terminu</p>
+                <p class="a-prop__t">Jazda, pt 18.12, 10:00 do 12:00</p>
+                <p class="a-karta__meta"><Ikona n="osoba" />Tomasz Nowak</p>
+                <div class="a-prop__btns"><button type="button" class="a-btn hot" data-go="t2f">Przyjmij</button><span class="a-btn a-btn--duch">Odrzuć</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl kl--koniec" data-kl id="t2f">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Gotowe</span>Kacper przyjął, więc jazda sama wróciła do grafiku. Pozostali dwaj czekający widzą, że termin jest już zajęty.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app">
+            <Bar t="Grafik" widok="Dzień" dzwonek={1} />
+            <p class="a-dzienh"><b>piątek 18 grudnia</b><span>4 zajęcia</span></p>
+            <div class="a-lista">
+              <Karta od="8:00" do="10:00" kto="Julia Wrona" />
+              <Karta od="10:00" do="12:00" kto="Oskar Duda" stan="odwolane" />
+              <Karta od="10:00" do="12:00" kto="Kacper Malinowski" stan="nowa" />
+              <Karta od="15:00" do="17:00" kto="Wiktoria Ostrowska" miejsce="plac" />
+            </div>
+            <p class="a-sys">Kacper Malinowski przyjął(-ęła) termin: pt 18.12, 10:00 do 12:00. Dodano do grafiku.</p>
+          </div>
+        </div>
+        <div class="a-tel">
+          <p class="a-kto">Telefon Oskara, kursanta</p>
+          <div class="a-app">
+            <Bar t="Powiadomienia" dzwonek={1} />
+            <p class="a-lab a-lab--pad">Nowe (1)</p>
+            <div class="a-pow">
+              <p class="a-pow__t">Odwołano: Jazda, pt 18.12, 10:00 do 12:00</p>
+              <p class="a-pow__k">przed chwilą</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kl__zysk">
+        <p class="kl__zyskt">Tyle Ci to oszczędza</p>
+        <p>Nie obdzwaniasz listy oczekujących po kolei. Termin bierze pierwsza osoba, która przyjmie go w czacie.</p>
+        <div class="kl__dalej" data-js hidden>
+          <button class="btn btn--s" type="button" data-task="3">Następne zadanie: wypełnij lukę</button>
+          <button class="btn btn--ghost btn--s" type="button" data-go="t2a">Od początku</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZADANIE 3: widok Zespół, wolne godziny instruktora, nowa jazda -->
+  <section class="zad" id="zad-3" aria-labelledby="zad-3-t" data-zad>
+    <h2 class="zad__t" id="zad-3-t">Zadanie 3 z 4: wypełnij lukę instruktora</h2>
+
+    <div class="kl" data-kl id="t3a">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 1 z 5</span>To widok Zespół. Tomasz pracuje od 8:00 do 16:00, a w środę ma tylko 2 h jazd. Stuknij środę.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app">
+            <Bar t="Grafik" widok="Zespół" />
+            <p class="a-podsum"><span class="a-znak a-znak--zielony">0 konfliktów</span><span>14 do 20 grudnia</span></p>
+            <div class="a-instr">
+              <p class="a-instr__n"><b>Tomasz Nowak</b><span>24 / 40 h</span></p>
+              <p class="a-pasek"><span style="width:60%"></span></p>
+              <p class="a-instr__o">obłożenie 60%</p>
+              <div class="a-tydz">
+                <span class="a-tydz__d"><span>pn</span><b>6 h</b></span>
+                <span class="a-tydz__d"><span>wt</span><b>6 h</b></span>
+                <button type="button" class="a-tydz__d hot" data-go="t3b" aria-label="Środa 16 grudnia: 1 jazda, 2 h"><span>śr</span><b>2 h</b></button>
+                <span class="a-tydz__d"><span>czw</span><b>6 h</b></span>
+                <span class="a-tydz__d"><span>pt</span><b>4 h</b></span>
+                <span class="a-tydz__d a-tydz__d--wolne"><span>sob</span><b>wolne</b></span>
+                <span class="a-tydz__d a-tydz__d--wolne"><span>nd</span><b>wolne</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t3b">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 2 z 5</span>W środę jest jedna jazda rano, potem wolne do 16:00. Stuknij „Dodaj zajęcia”.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app">
+            <Bar t="Grafik" widok="Dzień" />
+            <p class="a-dzienh"><b>środa 16 grudnia</b><span>Tomasz Nowak, 8:00 do 16:00</span></p>
+            <div class="a-lista">
+              <Karta od="8:00" do="10:00" kto="Wiktoria Ostrowska" miejsce="plac" />
+              <p class="a-luka">wolne od 10:00 do 16:00</p>
+            </div>
+            <p class="a-dodaj"><button type="button" class="a-btn hot" data-go="t3c">+ Dodaj zajęcia</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t3c">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 3 z 5</span>Dzień i instruktor już są wpisane. Wybierz godzinę 10:00.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <Okno podtytul="Nowe zajęcia, środa 16.12" dzien="śr" godzina="" godziny={['10:00', '12:00', '14:00']} goGodz={['10:00', 't3d']} czas="1,5 h">
+              <p class="a-pigulki" slot="kursant"><span class="a-szukaj">Szukaj kursanta</span></p>
+              <div class="a-stopka" slot="stopka"><span class="a-btn a-btn--duch">Anuluj</span><span class="a-btn">Dodaj do grafiku</span></div>
+            </Okno>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t3d">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 4 z 5</span>Teraz kursant. Stuknij „+ Zuzanna Pietrzak”.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <Okno podtytul="Nowe zajęcia, środa 16.12, 10:00 do 11:30" dzien="śr" godzina="10:00" godziny={['10:00', '12:00', '14:00']} czas="1,5 h">
+              <div slot="kursant">
+                <p class="a-pigulki"><span class="a-szukaj">Szukaj kursanta</span></p>
+                <p class="a-pigulki"><button type="button" class="a-pig hot" data-go="t3e">+ Zuzanna Pietrzak</button><span class="a-pig">+ Julia Wrona</span><span class="a-pig">+ Lena Król</span></p>
+              </div>
+              <div class="a-stopka" slot="stopka"><span class="a-btn a-btn--duch">Anuluj</span><span class="a-btn">Dodaj do grafiku</span></div>
+            </Okno>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t3e">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 5 z 5</span>Zuzanna, środa 10:00, 1,5 h. Stuknij „Dodaj do grafiku”.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <Okno podtytul="Nowe zajęcia, środa 16.12, 10:00 do 11:30" kursant="Zuzanna Pietrzak" dzien="śr" godzina="10:00" godziny={['10:00', '12:00', '14:00']} czas="1,5 h">
+              <div class="a-orient">
+                <div>
+                  <p class="a-panel__t">Godzina orientacyjna</p>
+                  <p class="a-mikro">Kursant zobaczy „ok. 10:00 do 11:30” i potwierdzi termin.</p>
+                </div>
+                <span class="a-switch is-on"><span></span><span class="sr-only">włączone</span></span>
+              </div>
+              <div class="a-stopka" slot="stopka"><span class="a-btn a-btn--duch">Anuluj</span><button type="button" class="a-btn hot" data-go="t3f">Dodaj do grafiku</button></div>
+            </Okno>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl kl--koniec" data-kl id="t3f" data-toast="Dodano do grafiku.">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Gotowe</span>Środa ma drugą jazdę, obłożenie Tomasza wzrosło. Zuzanna potwierdza termin u siebie.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app">
+            <Bar t="Grafik" widok="Zespół" />
+            <p class="a-toast">Dodano do grafiku.</p>
+            <div class="a-instr">
+              <p class="a-instr__n"><b>Tomasz Nowak</b><span>25,5 / 40 h</span></p>
+              <p class="a-pasek"><span style="width:64%"></span></p>
+              <p class="a-instr__o">obłożenie 64%</p>
+              <div class="a-tydz">
+                <span class="a-tydz__d"><span>pn</span><b>6 h</b></span>
+                <span class="a-tydz__d"><span>wt</span><b>6 h</b></span>
+                <span class="a-tydz__d a-tydz__d--nowa"><span>śr</span><b>3,5 h</b></span>
+                <span class="a-tydz__d"><span>czw</span><b>6 h</b></span>
+                <span class="a-tydz__d"><span>pt</span><b>4 h</b></span>
+                <span class="a-tydz__d a-tydz__d--wolne"><span>sob</span><b>wolne</b></span>
+                <span class="a-tydz__d a-tydz__d--wolne"><span>nd</span><b>wolne</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="a-tel">
+          <p class="a-kto">Telefon Zuzanny, kursantki</p>
+          <div class="a-app">
+            <Bar t="Grafik" dzwonek={1} />
+            <div class="a-pow">
+              <p class="a-pow__t">Nowy termin: Jazda, śr 16.12, 10:00 do 11:30</p>
+              <p class="a-pow__k">przed chwilą</p>
+            </div>
+            <div class="a-lista">
+              <Karta od="10:00" do="11:30" kto="Zuzanna Pietrzak" orient potw />
+            </div>
+            <div class="a-prop__btns a-prop__btns--pad"><span class="a-btn">Potwierdzam</span><span class="a-btn a-btn--duch">Nie pasuje</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="kl__zysk">
+        <p class="kl__zyskt">Tyle Ci to oszczędza</p>
+        <p>Wolne godziny instruktora widzisz na jednym ekranie, zamiast liczyć je z zeszytu. Kursantka potwierdza termin sama, bez telefonu do biura.</p>
+        <div class="kl__dalej" data-js hidden>
+          <button class="btn btn--s" type="button" data-task="4">Ostatnie zadanie: rozlicz godziny</button>
+          <button class="btn btn--ghost btn--s" type="button" data-go="t3a">Od początku</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZADANIE 4: obecność i raport godzin -->
+  <section class="zad" id="zad-4" aria-labelledby="zad-4-t" data-zad>
+    <h2 class="zad__t" id="zad-4-t">Zadanie 4 z 4: rozlicz godziny</h2>
+
+    <div class="kl" data-kl id="t4a">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 1 z 2</span>Piątek wieczorem. Lena jeździła w czwartek o 8:00, ale nikt nie zaznaczył obecności, więc ta jazda nie liczy się do godzin. Stuknij ją.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app">
+            <Bar t="Grafik" widok="Dzień" />
+            <p class="a-dzienh"><b>czwartek 17 grudnia</b><span>3 zajęcia</span></p>
+            <div class="a-lista">
+              <Karta od="8:00" do="10:00" kto="Lena Król" go="t4b" />
+              <Karta od="12:00" do="14:00" kto="Kacper Malinowski" />
+              <Karta od="15:00" do="17:00" kto="Natalia Baran" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl" data-kl id="t4b">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Krok 2 z 2</span>Lena była na jeździe, „Obecny” jest już zaznaczone. Stuknij „Zapisz obecność”.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app a-app--okno">
+            <div class="a-okno">
+              <div class="a-okno__head">
+                <div>
+                  <p class="a-okno__t">Zajęcia</p>
+                  <p class="a-okno__sub">czwartek 17.12, 8:00 do 10:00</p>
+                </div>
+                <span class="a-okno__x"><Ikona n="x" /></span>
+              </div>
+              <div class="a-okno__body">
+                <div class="a-sek a-sek--rzad"><p class="a-lab">Instruktor</p><p class="a-wart">Tomasz Nowak</p></div>
+                <div class="a-sek">
+                  <p class="a-lab">Obecność i zaliczone godziny</p>
+                  <div class="a-obec">
+                    <b>Lena Król</b>
+                    <p class="a-segm"><span class="is-on">Obecny<span class="sr-only"> (zaznaczone)</span></span><span>Nieobecny</span></p>
+                  </div>
+                  <button type="button" class="a-btn a-btn--drugi hot" data-go="t4c">Zapisz obecność</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kl kl--koniec" data-kl id="t4c" data-toast="Zapisano obecność i godziny.">
+      <p class="kl__cmd" tabindex="-1"><span class="kl__nr">Gotowe</span>Jazda Leny weszła do raportu godzin Tomasza i do licznika godzin Leny.</p>
+      <div class="kl__ekrany">
+        <div class="a-tel">
+          <p class="a-kto">Telefon właściciela</p>
+          <div class="a-app">
+            <Bar t="Raport godzin" />
+            <p class="a-toast">Zapisano obecność i godziny.</p>
+            <p class="a-dzienh"><b>grudzień 2026</b><span>Przepracowane godziny instruktorów w miesiącu</span></p>
+            <div class="a-kafle">
+              <p class="a-kafel"><b>26 h</b><span>przepracowane razem</span></p>
+              <p class="a-kafel"><b>0</b><span>zajęć bez oznaczenia</span></p>
+            </div>
+            <div class="a-instr">
+              <p class="a-instr__n"><b>Tomasz Nowak</b><span>26 h</span></p>
+              <p class="a-instr__o">jazdy 22 h · wykłady 4 h</p>
+              <p><span class="a-znak a-znak--zielony">wszystko oznaczone</span></p>
+            </div>
+            <p class="a-przyp a-przyp--in">Przed zapisem było tu 24 h i „1 bez oznaczenia”.</p>
+          </div>
+        </div>
+        <div class="a-tel">
+          <p class="a-kto">Kursanci: licznik godzin Leny</p>
+          <div class="a-app">
+            <div class="a-instr">
+              <p class="a-instr__n"><b>Lena Król</b><span>20 / 30 h</span></p>
+              <p class="a-pasek"><span style="width:67%"></span></p>
+              <p class="a-instr__o">Przed zapisem: 18 / 30 h.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kl__zysk">
+        <p class="kl__zyskt">Tyle Ci to oszczędza</p>
+        <p>Na koniec miesiąca nie sumujesz godzin z kartek. Raport liczy tylko jazdy oznaczone jako odbyte i od razu pokazuje te, których nikt nie oznaczył.</p>
+        <div class="kl__dalej" data-js hidden>
+          <a class="btn btn--s" href={cta.href}>{cta.label}</a>
+          <button class="btn btn--ghost btn--s" type="button" data-task="1">Wróć do zadania 1</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import '../../scripts/demo';
+</script>
