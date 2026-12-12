@@ -1,7 +1,8 @@
 ---
 // Kartki A4 wygenerowane przez aplikację (konto demo). Na telefonie i tablecie pokazujemy
-// powiększony wycinek kartki (x, y: lewy górny róg wycinka w procentach kartki), żeby
-// dało się przeczytać rubryki. Od 960 px cała kartka. Kliknięcie otwiera pełny obraz.
+// powiększony wycinek kartki (x, y: lewy górny róg wycinka w procentach szerokości i wysokości
+// kartki), żeby dało się przeczytać rubryki. Od 960 px cała kartka. Link otwiera pełny obraz.
+// Kolejność: tytuł, opis, wycinek, link pod wycinkiem.
 import { Image, getImage } from 'astro:assets';
 import { shots } from '../data/zrzuty';
 interface Kartka { name: string; title: string; text: string; alt: string; x: number; y: number }
@@ -14,8 +15,10 @@ const full = await Promise.all(
 <ul class:list={['sheets', cls]}>
   {items.map((k, i) => (
     <li class="sheet">
+      <h3>{k.title}</h3>
+      <p>{k.text}</p>
       <a href={full[i]}>
-        <span class="sheet__paper" style={`--x:${k.x}%;--y:${k.y}%`}>
+        <span class="sheet__paper" style={`--x:${k.x};--y:${k.y}`}>
           <Image
             src={shots[k.name]}
             alt={k.alt}
@@ -29,8 +32,6 @@ const full = await Promise.all(
         </span>
         <span class="sheet__open">Zobacz całą kartkę</span>
       </a>
-      <h3>{k.title}</h3>
-      <p>{k.text}</p>
     </li>
   ))}
 </ul>

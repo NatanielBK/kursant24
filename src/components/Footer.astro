@@ -1,8 +1,8 @@
 ---
-// Stopka jak tabliczka na dole rozkładu: przewoźnik, informacja, dalsze kierunki.
+// Stopka: kontakt i strony. Etykiety wprost, metafora rozkładu zostaje tylko w kresce i linii.
 import { footer, nav, cta, site, credits, tel, u } from '../data/content';
 import Logo from './Logo.astro';
-// kontakty={false} na stronach, które same pokazują telefony twórców (/pilotaz/, /cennik/).
+// kontakty={false} na stronach, które same pokazują telefony twórców (/, /pilotaz/, /cennik/).
 interface Props { kontakty?: boolean }
 const { kontakty = true } = Astro.props;
 const [a, b] = credits.items;
@@ -15,7 +15,8 @@ const [a, b] = credits.items;
         <p>{footer.line} {footer.status}</p>
       </div>
       <div>
-        <h2>Przewoźnik: {credits.org}</h2>
+        <h2>Kontakt</h2>
+        <p class="site-footer__org">{credits.org}</p>
         {kontakty ? (
           <ul>
             <li>{a.name}, tel. <a href={tel(a.phone)}>{a.phone}</a>, <a href={`mailto:${a.email}`}>{a.email}</a></li>
@@ -27,7 +28,7 @@ const [a, b] = credits.items;
         )}
       </div>
       <nav class="site-footer__nav" id="nawigacja" aria-label="Stopka">
-        <h2>Dalsze kierunki</h2>
+        <h2>Strony</h2>
         <ul>
           <li><a href={u('/')}>Strona główna</a></li>
           {nav.map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}

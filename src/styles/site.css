@@ -31,7 +31,7 @@ body {
 
 img { display: block; max-width: 100%; height: auto; }
 p, ul, ol, dl, figure, h1, h2, h3, h4 { margin: 0; }
-ul[class], ol[class] { list-style: none; padding: 0; }
+ul[class], ol[class], nav ul { list-style: none; padding: 0; }
 
 h1, h2, h3, h4 {
   font-family: var(--f-sign);
@@ -194,16 +194,27 @@ small, .small { font-size: var(--t-s); }
   font-family: var(--f-sign); font-weight: 600; font-size: 1.125rem;
 }
 .przystanek__nazwa {
-  font-family: var(--f-sign); font-weight: 700; font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  font-family: var(--f-sign); font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
 }
-.hero__grid { display: grid; gap: 2rem; padding-top: 1.75rem; }
-.hero h1 { max-width: 13ch; }
-.hero__lead { margin-top: 1rem; max-width: 34rem; }
-.hero__actions { margin-top: 1.5rem; }
+/* Telefon: tekst, tablica, przyciski. Komputer: tekst i przyciski po lewej, tablica po prawej. */
+.hero__grid { display: grid; gap: 1.5rem; padding-top: 1.5rem; }
+.hero h1 { max-width: 18ch; }
+.hero__lead { margin-top: .875rem; max-width: 34rem; }
+.hero__cta { order: 3; }
+.hero__cta .lead { max-width: 34rem; }
+.hero__actions { margin-top: 1.25rem; }
 .hero__alt { margin-top: .75rem; font-size: var(--t-s); }
 @media (min-width: 960px) {
-  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 3rem; align-items: start; padding-top: 3rem; }
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); grid-template-areas: 'txt tab' 'cta tab';
+    grid-template-rows: auto 1fr; column-gap: 3rem; row-gap: 1.75rem; align-items: start; padding-top: 3rem;
+  }
+  .hero h1 { max-width: none; }
+  .hero__txt { grid-area: txt; }
+  .hero__cta { grid-area: cta; }
+  .hero__tab { grid-area: tab; }
 }
+a[href^='tel:'] { white-space: nowrap; }
 
 /* ---------- Tablica rozkładu (hero, dzień szkoły) ---------- */
 .tablica { border: var(--rule); background: var(--c-paper); }
@@ -232,14 +243,16 @@ small, .small { font-size: var(--t-s); }
   font-family: var(--f-sign); font-weight: 700; font-size: 1.125rem; color: var(--c-red);
   vertical-align: super; line-height: 0;
 }
-.odjazd__kto { font-weight: 700; }
-.odjazd__do { display: block; font-size: var(--t-s); color: var(--c-muted); }
+.odjazd__kto { display: block; font-weight: 700; }
+/* Godziny w tablicy tym samym krojem co duże cyfry (Barlow), bez przekreślonego zera Atkinsona. */
+.odjazd__do { display: block; font-family: var(--f-sign); font-weight: 600; font-size: 1.1875rem; line-height: 1.3; color: var(--c-muted); }
 .odjazd--off .odjazd__kto { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--c-muted); }
-.st { display: inline-block; font-size: var(--t-s); font-weight: 700; line-height: 1.3; }
+.st { display: inline-block; font-family: var(--f-sign); font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
 .st--red { color: var(--c-red); }
 .st--green { color: var(--c-green); }
 .tablica__foot { padding: .75rem .875rem; border-top: var(--rule); font-size: var(--t-s); line-height: 1.45; }
 .tablica__foot p + p { margin-top: .375rem; }
+.tablica__foot--first { border-top: 0; }
 .tablica__foot .ozn { vertical-align: baseline; font-size: 1.125rem; margin-right: .25rem; }
 
 /* ---------- Komunikat: odwołana jazda krok po kroku ---------- */
@@ -287,7 +300,7 @@ small, .small { font-size: var(--t-s); }
 .home-demo { display: grid; gap: 2rem; }
 .home-demo__side { display: grid; gap: 1rem; align-content: start; }
 @media (min-width: 960px) {
-  .home-demo { grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); gap: 4rem; }
+  .home-demo { grid-template-columns: minmax(0, 40rem) minmax(0, 22rem); gap: 4rem; }
 }
 
 /* ---------- Trasa: przystanki od zapisu do egzaminu ---------- */
@@ -296,7 +309,7 @@ small, .small { font-size: var(--t-s); }
   content: ''; position: absolute; left: .875rem; top: 1rem; bottom: 1rem; width: 6px;
   background: var(--c-blue);
 }
-.trasa > li { position: relative; padding: 0 0 1.75rem 3.25rem; }
+.trasa > li { position: relative; padding: 0 0 1.5rem 3.25rem; }
 .trasa > li:last-child { padding-bottom: 0; }
 .trasa > li::before {
   content: ''; position: absolute; left: .25rem; top: .25rem;
@@ -306,18 +319,16 @@ small, .small { font-size: var(--t-s); }
 .trasa > li.trasa__koniec::before { background: var(--c-ink); }
 .trasa h3 { font-size: 1.625rem; }
 .trasa p { margin-top: .375rem; }
-.trasa__kto {
-  display: inline-block; margin-top: .375rem; font-family: var(--f-sign); font-weight: 600;
-  font-size: 1.125rem; color: var(--c-muted);
-}
+.trasa__top { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; }
+.trasa__kto { font-family: var(--f-sign); font-weight: 600; font-size: 1.125rem; color: var(--c-muted); }
 
 /* ---------- Dzień szkoły (/dla-szkol/) ---------- */
 .dzien { border: var(--rule); background: var(--c-paper); max-width: 52rem; }
-.dzien > li { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); }
+.dzien > li { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr); }
 .dzien > li + li { border-top: var(--rule-1); }
 .dzien time {
-  padding: .875rem .625rem .875rem .375rem; border-right: var(--rule); text-align: right;
-  font-family: var(--f-sign); font-weight: 700; font-size: 2rem; line-height: 1;
+  padding: .875rem .5rem .875rem .25rem; border-right: var(--rule); text-align: right; white-space: nowrap;
+  font-family: var(--f-sign); font-weight: 700; font-size: 1.875rem; line-height: 1;
 }
 .dzien__txt { padding: .75rem .875rem 1rem; }
 .dzien__kto { font-family: var(--f-sign); font-weight: 600; font-size: 1.125rem; color: var(--c-muted); }
@@ -351,17 +362,25 @@ small, .small { font-size: var(--t-s); }
 .anno__list p { margin-top: .25rem; }
 
 /* ---------- Druki (kartki A4) ---------- */
+/* Kolejność w kartce: tytuł, opis, wycinek, link. W kolumnach (subgrid) tytuły, opisy i kartki
+   stoją w jednej linii, nawet gdy opisy mają różną długość. */
 .sheets { display: grid; gap: 2rem; }
-@media (min-width: 600px) { .sheets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .sheets { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; } }
-.sheet > a { display: block; color: var(--c-ink); text-decoration: none; }
+@media (min-width: 600px) {
+  .sheets { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 0; }
+  .sheet { display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; padding-bottom: 2rem; }
+}
+@media (min-width: 960px) { .sheets { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sheet h3 { font-size: 1.625rem; }
+.sheet p { margin-top: .25rem; }
+.sheet > a { display: block; margin-top: .75rem; color: var(--c-ink); text-decoration: none; }
+/* Wycinek: obraz 2,1 raza szerszy od ramki, przesunięty o x i y (procenty kartki A4, 1:1,414). */
 .sheet__paper {
-  display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 3;
+  display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 9; container-type: inline-size;
   border: var(--rule); background: #fff;
 }
 .sheet__paper img {
-  position: absolute; width: 210%; max-width: none;
-  left: calc(var(--x) * -2.1); top: calc(var(--y) * -2.1 * 1.414);
+  position: absolute; width: 210cqw; max-width: none;
+  left: calc(var(--x) * -2.1cqw); top: calc(var(--y) * -2.1 * 1.414cqw);
 }
 @media (min-width: 960px) {
   .sheet__paper { aspect-ratio: 1 / 1.414; }
@@ -373,8 +392,6 @@ small, .small { font-size: var(--t-s); }
 }
 @media (hover: hover) { .sheet > a:hover .sheet__open { color: var(--c-blue-dark); text-decoration-thickness: 3px; } }
 .sheet > a:focus-visible .sheet__open { color: var(--c-blue-dark); text-decoration-thickness: 3px; }
-.sheet h3 { margin-top: .5rem; font-size: 1.625rem; }
-.sheet p { margin-top: .25rem; }
 
 /* ---------- Ludzie i telefony ---------- */
 .people { display: grid; gap: 1rem; }
@@ -414,7 +431,7 @@ small, .small { font-size: var(--t-s); }
   .taryfa thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .taryfa tr { display: block; padding: .75rem .875rem; border-top: var(--rule-1); }
   .taryfa tbody tr:first-child { border-top: 0; }
-  .taryfa th, .taryfa td { display: block; padding: 0; border: 0; width: auto; }
+  .taryfa th, .taryfa td, .taryfa tbody th { display: block; padding: 0; border: 0; width: auto; }
   .taryfa td { margin-top: .25rem; }
 }
 
@@ -497,19 +514,24 @@ input[aria-invalid] { border-color: var(--c-red); border-width: 3px; }
 /* ---------- 404 ---------- */
 .zawieszony { padding-block: 2rem 4rem; }
 .zawieszony .tablica { max-width: 34rem; margin-top: 1.5rem; }
-.zawieszony .tablica__body { padding: 1rem .875rem 1.25rem; }
-.zawieszony .lines { margin-top: .75rem; }
+.zawieszony .tablica__body { padding: .25rem .875rem; }
+.zawieszony .lines > li:first-child { border-top: 0; }
+.zawieszony .lines > li:last-child { border-bottom: 0; }
 
 /* ---------- Stopka: przewoźnik i informacja ---------- */
 .site-footer { border-top: var(--rule); background: var(--c-paper-2); padding-block: 2.5rem 2rem; font-size: var(--t-s); }
 .site-footer__grid { display: grid; gap: 2rem; }
 @media (min-width: 720px) { .site-footer__grid { grid-template-columns: 1fr 1fr 1fr; } }
 .site-footer h2 { font-size: 1.375rem; margin-bottom: .5rem; }
-.site-footer ul li + li { margin-top: .25rem; }
+.site-footer__org { margin-bottom: .5rem; font-weight: 700; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer ul li { padding-block: .375rem; border-top: 1px solid var(--c-ink); }
+.site-footer ul li:last-child { border-bottom: 1px solid var(--c-ink); }
+.site-footer__nav ul li { padding-block: 0; }
 .site-footer__nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .site-footer__brand p { margin-top: .75rem; max-width: 22rem; }
 .site-footer__home { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.site-footer__meta { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--c-ink); }
+.site-footer__meta { margin-top: 1.5rem; }
 
 /* ---------- Druk (/dla-szkol/ „Wydrukuj dla wspólnika”) ---------- */
 @media print {

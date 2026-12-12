@@ -12,7 +12,7 @@ const sms = 'Dzień dobry, czy szkoła mogłaby używać kursant24? Grafik jazd,
   description="Jak zacząć z kursant24, gdy Twoja szkoła jazdy z niego korzysta: kod od szkoły, własne hasło, jazdy, postęp godzin i czat ze szkołą. Dla kursanta za darmo."
 >
   <header class="page-head">
-    <Przystanek k="Linia L, dla kursanta przejazd bezpłatny" nazwa="Przystanek: start kursu" />
+    <Przystanek k="Linia L, dla kursanta za darmo" nazwa="Dla kursantów" />
     <div class="wrap">
       <h1>Szkoła dała Ci kod. Co dalej?</h1>
       <p class="lead">Za program płaci szkoła jazdy. Ty widzisz swoje jazdy, ile godzin masz za sobą i piszesz ze szkołą w czacie.</p>
@@ -80,7 +80,7 @@ const sms = 'Dzień dobry, czy szkoła mogłaby używać kursant24? Grafik jazd,
       <aside aria-labelledby="nie-ma">
         <div class="tablica">
           <p class="tablica__head" id="nie-ma"><span class="linia linia--s" aria-hidden="true">L</span><span class="tablica__kto">Twojej szkoły tu nie ma?</span></p>
-          <div class="tablica__foot flow" style="border-top:0">
+          <div class="tablica__foot tablica__foot--first flow">
             <p>Wyślij jej wiadomość. Szkoła może umówić prezentację, pierwsze 30 dni są dla niej za darmo.</p>
             <p><a class="btn btn--ghost btn--block" href={`sms:?&body=${encodeURIComponent(sms)}`}>Napisz SMS do szkoły</a></p>
             <p><a href={`mailto:?subject=${encodeURIComponent('kursant24 dla naszej szkoły')}&body=${encodeURIComponent(sms)}`}>albo e-mail</a></p>
