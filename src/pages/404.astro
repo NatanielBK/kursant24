@@ -1,19 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import { notFound, nav, cta, credits, tel } from '../data/content';
-const nat = credits.items[0];
+import Przystanek from '../components/Przystanek.astro';
+import { nav, cta, u } from '../data/content';
 ---
-<Base title={notFound.title}>
-  <header class="page-head">
-    <div class="wrap">
-      <p class="pen">404</p>
-      <h1>{notFound.h1}</h1>
-      <p class="lead">{notFound.text}</p>
-      <ul class="roles">
-        <li><h2><a href="/">Strona główna</a></h2><p>Odwołana jazda krok po kroku i pulpit właściciela.</p></li>
-        <li><h2><a href={nav[0].href}>{nav[0].label}</a></h2><p>Dzień w szkole jazdy z kursant24.</p></li>
-        <li><h2><a href={cta.href}>{cta.label}</a></h2><p>Albo zadzwoń od razu: <a href={tel(nat.phone)}>{nat.phone}</a>.</p></li>
-      </ul>
+<Base title="Nie ma takiej strony" description="Tej strony nie ma w kursant24. Wróć na stronę główną albo wybierz inny kierunek.">
+  <Przystanek k="Linia L, komunikat" nazwa="Przystanek zawieszony" />
+  <div class="wrap zawieszony">
+    <h1>Tego przystanku nie ma na trasie</h1>
+    <p class="lead sec__lead">Adres jest błędny albo strona zmieniła miejsce. Wybierz jeden z dalszych kierunków.</p>
+    <div class="tablica">
+      <p class="tablica__head"><span class="linia linia--s" aria-hidden="true">L</span><span class="tablica__kto">Dalsze kierunki</span></p>
+      <div class="tablica__body">
+        <ul class="lines">
+          <li><a href={u('/')}>Strona główna</a></li>
+          {nav.map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}
+          <li><a href={u(cta.href)}>{cta.label}</a></li>
+        </ul>
+      </div>
     </div>
-  </header>
+  </div>
 </Base>

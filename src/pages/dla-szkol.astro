@@ -2,47 +2,50 @@
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Shot from '../components/Shot.astro';
-import Faq from '../components/Faq.astro';
+import Pytania from '../components/Pytania.astro';
 import People from '../components/People.astro';
-import { cta, credits, nieRobi, faqSzkoly, stan } from '../data/content';
+import Przystanek from '../components/Przystanek.astro';
+import { cta, credits, nieRobi, pytaniaSzkoly, stan, u } from '../data/content';
 const [nat, bart] = credits.items;
 
+// Rozkład dnia: godziny przykładowe, funkcje prawdziwe (fakty z v8).
 const dzien = [
-  { t: '7:30', who: 'Właściciel', h: 'Pulpit', p: 'Jazdy w tygodniu, zaległe wpłaty i obłożenie instruktorów. Kursant bez numeru PKK ma ostrzeżenie.' },
-  { t: '9:00', who: 'Biuro', h: 'Nowy kursant', p: 'Imię, nazwisko, telefon. Kod dla kursanta na kartce albo jako QR, ważny 7 dni.' },
-  { t: '10:00', who: 'Biuro', h: 'Grafik tygodnia', p: 'Aplikacja nie da kursantowi więcej niż 2 h jazdy dziennie.' },
-  { t: '12:15', who: 'Biuro', h: 'Odwołana jazda', p: 'Jedno kliknięcie i propozycja terminu idzie do trzech osób z listy oczekujących.', link: { href: '/#demo-tytul', label: 'Krok po kroku' } },
-  { t: '14:30', who: 'Instruktor i kursant', h: 'Obecność', p: 'Zaznaczona obecność to podpis instruktora. Kursant potwierdza jazdę hasłem.' },
-  { t: '16:00', who: 'Biuro', h: 'Wpłata gotówką', p: 'Potwierdzenie z numerem drukuje się od ręki.' },
-  { t: '21:40', who: 'Kursant', h: 'Pytanie o termin', p: 'Czeka w czacie szkoły do rana, nie na prywatnym telefonie instruktora.' },
+  { t: '7:30', kto: 'Właściciel', h: 'Pulpit', p: 'Jazdy w tygodniu, zaległe wpłaty i obłożenie instruktorów. Kursant bez numeru PKK ma ostrzeżenie.' },
+  { t: '9:00', kto: 'Biuro', h: 'Nowy kursant', p: 'Imię, nazwisko, telefon. Kod dla kursanta na kartce albo jako QR, ważny 7 dni.' },
+  { t: '10:00', kto: 'Biuro', h: 'Grafik tygodnia', p: 'Program nie da kursantowi więcej niż 2 h jazdy dziennie.' },
+  { t: '12:15', kto: 'Biuro', h: 'Odwołana jazda', p: 'Jedno kliknięcie i propozycja terminu idzie do trzech osób z listy oczekujących.', link: { href: '/#komunikat', label: 'Krok po kroku' } },
+  { t: '14:30', kto: 'Instruktor i kursant', h: 'Obecność', p: 'Zaznaczona obecność to podpis instruktora. Kursant potwierdza jazdę hasłem.' },
+  { t: '16:00', kto: 'Biuro', h: 'Wpłata gotówką', p: 'Potwierdzenie z numerem drukuje się od ręki.' },
+  { t: '21:40', kto: 'Kursant', h: 'Pytanie o termin', p: 'Czeka w czacie szkoły do rana, a nie na prywatnym telefonie instruktora.' },
 ];
 ---
 <Base
   title="Dla szkół jazdy"
-  description="Jak wygląda dzień w szkole jazdy z kursant24: pulpit, nowy kursant, grafik, odwołana jazda, obecność i wpłaty. Plus lista tego, czego aplikacja jeszcze nie robi."
+  description="Rozkład dnia w szkole jazdy z kursant24: pulpit, nowy kursant, grafik, odwołana jazda, obecność i wpłaty. Plus lista tego, czego program jeszcze nie robi."
 >
   <header class="page-head">
+    <Przystanek k="Linia L, rozkład dnia" nazwa="Przystanek: biuro szkoły" />
     <div class="wrap">
       <p class="print-only">kursant24.pl, {nat.name} {nat.phone}, {bart.name} {bart.phone}</p>
       <h1>Wtorek w szkole jazdy z kursant24</h1>
-      <p class="lead">Tak wygląda zwykły dzień, gdy grafik, kursanci i wpłaty są w aplikacji. Godziny są przykładowe, funkcje prawdziwe.</p>
-      <div class="page-head__actions no-print">
-        <Btn href={cta.href}>{cta.label}</Btn>
+      <p class="lead">Tak wygląda zwykły dzień, gdy grafik, kursanci i wpłaty są w programie. Godziny są przykładowe, funkcje prawdziwe.</p>
+      <div class="page-head__actions btns no-print">
+        <Btn href={u(cta.href)}>{cta.label}</Btn>
         <button class="btn btn--ghost" type="button" data-druk hidden>Wydrukuj dla wspólnika</button>
       </div>
     </div>
   </header>
 
-  <section class="sec sec--tight" aria-label="Dzień w szkole jazdy">
+  <section class="sec" aria-label="Rozkład dnia w szkole jazdy">
     <div class="wrap">
-      <ol class="day">
+      <ol class="dzien">
         {dzien.map((d) => (
           <li>
             <time>{d.t}</time>
-            <div>
-              <p class="who">{d.who}</p>
+            <div class="dzien__txt">
+              <p class="dzien__kto">{d.kto}</p>
               <h2>{d.h}</h2>
-              <p>{d.p}{d.link && <> <a class="no-print" href={d.link.href}>{d.link.label}</a></>}</p>
+              <p>{d.p}{d.link && <> <a class="no-print" href={u(d.link.href)}>{d.link.label}</a></>}</p>
             </div>
           </li>
         ))}
@@ -60,41 +63,67 @@ const dzien = [
           alt="Ekran instruktora w kursant24: trzy jazdy na dziś z imieniem kursanta, autem i miejscem startu. Dane przykładowe."
           caption="Ekran instruktora, dane przykładowe z konta demo."
           marks={[
-            { n: 1, x: 65, y: 18 },
-            { n: 2, x: 90, y: 41 },
-            { n: 3, x: 79.5, y: 4.3 },
+            { n: 'a', x: 65, y: 18 },
+            { n: 'b', x: 90, y: 41 },
+            { n: 'c', x: 79.5, y: 4.3 },
           ]}
         />
         <ol class="anno__list">
-          <li><div><h3>Do oznaczenia</h3><p>Jazdy czekające na obecność. Można ją zaznaczyć później.</p></div></li>
-          <li><div><h3>Jazda</h3><p>Kursant, auto, miejsce startu i przycisk obecności.</p></div></li>
-          <li><div><h3>Dzwonek i czat</h3><p>Wiadomości od kursantów, nie w prywatnym SMS-ie.</p></div></li>
+          <li><span class="znak" aria-hidden="true">a</span><div><h3>Do oznaczenia</h3><p>Jazdy czekające na obecność. Można ją zaznaczyć później.</p></div></li>
+          <li><span class="znak" aria-hidden="true">b</span><div><h3>Jazda</h3><p>Kursant, auto, miejsce startu i przycisk obecności.</p></div></li>
+          <li><span class="znak" aria-hidden="true">c</span><div><h3>Dzwonek i czat</h3><p>Wiadomości od kursantów, nie w prywatnym SMS-ie.</p></div></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="czego-nie-ma" aria-labelledby="nie-t">
+  <section class="sec" id="wlasciciel" aria-labelledby="wlasciciel-t">
+    <div class="wrap">
+      <h2 class="sec__title" id="wlasciciel-t">Właściciel rano otwiera jeden ekran</h2>
+      <p class="sec__lead">Pulpit właściciela na telefonie. Litery na zrzucie odpowiadają opisom obok.</p>
+      <div class="anno sec__body">
+        <Shot
+          name="pulpit-wl-tel"
+          alt="Pulpit właściciela w kursant24 na telefonie: przycisk Nowy kursant, cztery kafelki z liczbami tygodnia i obłożenie instruktorów. Dane przykładowe."
+          caption="Pulpit właściciela, dane przykładowe z konta demo."
+          marks={[
+            { n: 'a', x: 50, y: 16.5 },
+            { n: 'b', x: 50, y: 42 },
+            { n: 'c', x: 95.5, y: 74 },
+            { n: 'd', x: 79.5, y: 5 },
+          ]}
+        />
+        <ol class="anno__list">
+          <li><span class="znak" aria-hidden="true">a</span><div><h3>Nowy kursant</h3><p>Imię, nazwisko, telefon. Login i kod na 7 dni robią się same.</p></div></li>
+          <li><span class="znak" aria-hidden="true">b</span><div><h3>Tydzień w liczbach</h3><p>Kursanci, jazdy, zdawalność i zaległe płatności.</p></div></li>
+          <li><span class="znak" aria-hidden="true">c</span><div><h3>Obłożenie instruktorów</h3><p>Zajęte godziny względem dostępności, którą instruktor zgłosił.</p></div></li>
+          <li><span class="znak" aria-hidden="true">d</span><div><h3>Dzwonek</h3><p>Powiadomienia są w programie. SMS-ów i e-maili nie wysyłamy.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--grey" id="czego-nie-ma" aria-labelledby="nie-t">
     <div class="wrap">
       <h2 class="sec__title" id="nie-t">Czego kursant24 jeszcze nie robi</h2>
-      <p class="sec__lead">Stan na <time datetime={stan.iso}>{stan.tekst}</time>. Lepiej, żeby to było napisane tutaj niż wyszło po tygodniu.</p>
-      <ul class="nope sec__body">
-        {nieRobi.map((n) => <li><div><b>{n.t}</b> {n.d}</div></li>)}
+      <p class="sec__lead">Stan na <time datetime={stan.iso}>{stan.tekst}</time>. Lepiej, żeby to było napisane tutaj, niż wyszło po tygodniu.</p>
+      <ul class="lines sec__body">
+        {nieRobi.map((n) => <li><b>{n.t}</b> {n.d}</li>)}
       </ul>
     </div>
   </section>
 
-  <section class="sec sec--grey" aria-labelledby="pytania">
+  <section class="sec" aria-labelledby="pytania">
     <div class="wrap">
       <h2 class="sec__title" id="pytania">Pytania przed startem</h2>
-      <Faq class="sec__body" items={faqSzkoly} />
+      <Pytania class="sec__body" items={pytaniaSzkoly} />
     </div>
   </section>
 
-  <section class="sec no-print" aria-labelledby="kontakt">
+  <section class="sec sec--grey no-print" aria-labelledby="kontakt">
     <div class="wrap">
       <h2 class="sec__title" id="kontakt">Zadzwoń, zanim cokolwiek wypełnisz</h2>
-      <p class="sec__lead">Pokażemy aplikację na żywo. Potem przepisujemy Twoją listę kursantów i przez 30 dni nic nie płacisz.</p>
+      <p class="sec__lead">Pokażemy program na żywo. Potem przepisujemy Twoją listę kursantów i przez 30 dni nic nie płacisz.</p>
       <People class="sec__body" />
     </div>
   </section>
@@ -102,7 +131,7 @@ const dzien = [
 
 <script>
   // Przycisk tylko z JS. Na telefonie (dotyk i systemowe „Udostępnij”) wysyła link wspólnikowi,
-  // na komputerze drukuje. Przed drukiem otwieramy wszystkie odpowiedzi, po druku wracamy.
+  // na komputerze drukuje rozkład dnia.
   const btn = document.querySelector<HTMLButtonElement>('[data-druk]');
   if (btn) {
     const udostepnij = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches;
@@ -115,13 +144,4 @@ const dzien = [
         .catch(() => {});
     });
   }
-  let zamkniete: HTMLDetailsElement[] = [];
-  window.addEventListener('beforeprint', () => {
-    zamkniete = [...document.querySelectorAll<HTMLDetailsElement>('.faq details:not([open])')];
-    zamkniete.forEach((d) => { d.open = true; });
-  });
-  window.addEventListener('afterprint', () => {
-    zamkniete.forEach((d) => { d.open = false; });
-    zamkniete = [];
-  });
 </script>

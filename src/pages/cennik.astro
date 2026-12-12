@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import People from '../components/People.astro';
+import Przystanek from '../components/Przystanek.astro';
 import { cennik, site } from '../data/content';
 ---
 <Base
@@ -9,27 +10,43 @@ import { cennik, site } from '../data/content';
   stopkaKontakty={false}
 >
   <header class="page-head">
+    <Przystanek k="Linia L, cennik" nazwa="Taryfa" />
     <div class="wrap">
       <h1>Cena zależy od wielkości szkoły</h1>
-      <p class="lead">Jesteśmy przed startem i nie mamy jeszcze cennika dla wszystkich. Wycenę liczymy pod konkretną szkołę. Pierwsze 30 dni pilotażu nic nie płacisz.</p>
+      <p class="lead">Jesteśmy przed startem i nie mamy jeszcze jednego cennika dla wszystkich. Wycenę liczymy pod konkretną szkołę. Pierwsze 30 dni pilotażu nic nie płacisz.</p>
     </div>
   </header>
 
-  <section class="sec sec--tight" aria-labelledby="czynniki">
+  <section class="sec" aria-label="Taryfa">
     <div class="wrap">
-      <h2 class="sec__title" id="czynniki">Co bierzemy pod uwagę</h2>
-      <ul class="lines sec__body">
-        <li><div><b>Liczba instruktorów.</b> Każdy instruktor ma swoje konto i swój grafik.</div></li>
-        <li><div><b>Kursanci w miesiącu.</b> Od kilku do kilkuset osób, które jeżdżą i logują się w danym miesiącu.</div></li>
-        <li><div><b>Oddziały.</b> Jedna siedziba albo kilka filii z własnymi grafikami.</div></li>
-        <li><div><b>Przeniesienie danych.</b> Lista kursantów z zeszytu, Excela albo innej aplikacji. Na czas pilotażu bez dodatkowych kosztów.</div></li>
-      </ul>
-      <p class="small muted sec__body">Abonament jest miesięczny, kończysz go w każdej chwili. Kursant za aplikację nie płaci.</p>
+      <table class="taryfa">
+        <caption>Od czego zależy cena</caption>
+        <thead>
+          <tr><th scope="col">Co liczymy</th><th scope="col">Jak to rozumiemy</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Instruktorzy</th><td>Każdy instruktor ma swoje konto i swój grafik.</td></tr>
+          <tr><th scope="row">Kursanci w miesiącu</th><td>Od kilku do kilkuset osób, które jeżdżą i logują się w danym miesiącu.</td></tr>
+          <tr><th scope="row">Oddziały</th><td>Jedna siedziba albo kilka filii z własnymi grafikami.</td></tr>
+          <tr><th scope="row">Przeniesienie danych</th><td>Lista kursantów z zeszytu, Excela albo innej aplikacji. Na czas pilotażu bez dodatkowych kosztów.</td></tr>
+        </tbody>
+      </table>
+      <table class="taryfa sec__body">
+        <caption>Bez opłat</caption>
+        <thead>
+          <tr><th scope="col">Kto albo co</th><th scope="col">Ile</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Kursant</th><td><span class="zero">0 zł.</span> Za program płaci szkoła.</td></tr>
+          <tr><th scope="row">Pierwsze 30 dni pilotażu</th><td><span class="zero">0 zł.</span> Potem decydujesz, czy zostajesz.</td></tr>
+        </tbody>
+      </table>
+      <p class="sec__body">Abonament jest miesięczny i kończysz go w każdej chwili.</p>
     </div>
   </section>
 
   <section class="sec sec--grey" id="wycena" aria-labelledby="wycena-t">
-    <div class="wrap cols">
+    <div class="wrap kolumny">
       <div>
         <h2 class="sec__title" id="wycena-t">Poproś o wycenę</h2>
         <p class="sec__lead">Formularz przygotuje e-mail z gotową treścią. Wysyłasz go ze swojej skrzynki na adres {site.email}.</p>
@@ -53,7 +70,7 @@ import { cennik, site } from '../data/content';
           <fieldset class="field">
             <legend>Kategorie prawa jazdy</legend>
             <div class="choices">
-              {cennik.categories.map((k) => <label><input type="checkbox" name="kategorie" value={k} checked={k === 'B'} />{k}</label>)}
+              {cennik.categories.map((k) => <label><input type="checkbox" name="kategorie" value={k} />{k}</label>)}
             </div>
           </fieldset>
           <div class="field">
@@ -67,9 +84,9 @@ import { cennik, site } from '../data/content';
           <p><button class="btn" type="submit">Przygotuj e-mail z zapytaniem</button></p>
         </form>
       </div>
-      <aside class="margin" aria-labelledby="szybciej">
-        <h3 id="szybciej">Szybciej przez telefon</h3>
-        <People mail={false} />
+      <aside aria-labelledby="szybciej">
+        <h2 class="sec__title" id="szybciej">Szybciej przez telefon</h2>
+        <People class="sec__body" mail={false} />
       </aside>
     </div>
   </section>

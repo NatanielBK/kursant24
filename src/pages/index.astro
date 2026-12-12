@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Shot from '../components/Shot.astro';
 import Kartki from '../components/Kartki.astro';
-import OdwolanaJazda from '../components/OdwolanaJazda.astro';
+import Komunikat from '../components/Komunikat.astro';
+import People from '../components/People.astro';
 import IkonaTel from '../components/IkonaTel.astro';
-import { cta, credits, tel, site } from '../data/content';
+import { cta, credits, tel, site, u } from '../data/content';
 const [nat, bart] = credits.items;
 
 const kartki = [
@@ -42,78 +43,124 @@ const kartki = [
     y: 12,
   },
 ];
+
+// Trasa kursanta: od zapisu do egzaminu. Fakty z v8 (sprawdzone tam w kodzie osk-app).
+const trasa = [
+  { h: 'Zapis w biurze', kto: 'Biuro', p: 'Imię, nazwisko i telefon. Kursant dostaje kod: osiem znaków, na kartce albo jako QR, ważny 7 dni. Kto nie ma numeru PKK, ma ostrzeżenie na pulpicie.' },
+  { h: 'Pierwsze logowanie', kto: 'Kursant', p: 'Wpisuje kod i ustawia własne hasło. Tym hasłem potwierdza potem jazdy.' },
+  { h: 'Grafik jazd', kto: 'Biuro, instruktor, kursant', p: 'Każdy widzi swoje: kursant swoje jazdy, instruktor swój dzień, biuro całą szkołę. Program nie da kursantowi więcej niż 2 h jazdy dziennie. Przypomnienie przychodzi dzień przed jazdą.' },
+  { h: 'Odwołana jazda', kto: 'Biuro', p: 'Jeden przycisk i propozycja terminu idzie w czacie do trzech osób z listy oczekujących.', link: { href: '#komunikat', label: 'Zobacz komunikat wyżej' } },
+  { h: 'Jazda i obecność', kto: 'Instruktor i kursant', p: 'Zaznaczona obecność to podpis instruktora, kursant potwierdza jazdę hasłem. Licznik pokazuje, ile godzin z 30 już jest.' },
+  { h: 'Wpłaty', kto: 'Biuro', p: 'Do trzech rat. Przypomnienie 3 dni przed ratą. Potwierdzenie wpłaty z numerem drukujesz od ręki.' },
+  { h: 'Kierunek: egzamin', kto: 'Kursant', p: 'Przypomnienie 2 dni przed egzaminem. Na egzamin w WORD kursant zapisuje się jak dotąd, przez Info-Car albo profil kandydata.' },
+];
 ---
-<Base
-  title="Program dla szkół jazdy"
-  description={site.description}
->
-  <section class="hero">
+<Base title="Program dla szkół jazdy" description={site.description}>
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="przystanek">
+      <div class="wrap przystanek__in">
+        <span class="linia" aria-hidden="true">L</span>
+        <p class="przystanek__txt">
+          <span class="przystanek__k">Linia L, kierunek: egzamin</span>
+          <span class="przystanek__nazwa">Przystanek: Twoja szkoła jazdy</span>
+        </p>
+      </div>
+    </div>
     <div class="wrap hero__grid">
       <div>
-        <h1>Kursant odwołał jazdę o 12:30. Kto ją weźmie?</h1>
+        <h1 id="hero-t">Rozkład jazd całej szkoły w jednym programie</h1>
         <div class="hero__lead lead flow">
-          <p>kursant24 sam wybiera z listy oczekujących trzy osoby, którym ten termin pasuje, i wysyła im propozycję w czacie. Kto pierwszy przyjmie, ten jedzie.</p>
-          <p>To jedna z rzeczy, które robi kursant24, program dla szkół jazdy. Szukamy pierwszych szkół do pilotażu: 30 dni za darmo.</p>
+          <p>kursant24 to program dla szkół jazdy. Instruktor ma swój dzień w telefonie, kursant swoje jazdy, biuro całą szkołę. Gdy ktoś odwoła jazdę, termin dostają w czacie ci, którzy czekają.</p>
+          <p>Szukamy pierwszych szkół do pilotażu. Przez 30 dni nic nie płacisz.</p>
         </div>
-        <div class="hero__actions">
-          <Btn href={cta.href}>{cta.label}</Btn>
-          <a class="btn btn--ghost" href={tel(nat.phone)} aria-label={`Zadzwoń: ${nat.phone}, Nataniel Bujak`}><IkonaTel />Zadzwoń: {nat.phone}</a>
+        <div class="hero__actions btns">
+          <Btn href={u(cta.href)}>{cta.label}</Btn>
+          <a class="btn btn--ghost" href={tel(nat.phone)} aria-label={`Zadzwoń: ${nat.phone}, Nataniel Bujak`}><IkonaTel />{nat.phone}</a>
         </div>
-        <p class="hero__alt">Albo do Bartłomieja: <a href={tel(bart.phone)}>{bart.phone}</a></p>
+        <p class="hero__alt">Telefon odbiera Nataniel. Albo Bartłomiej: <a href={tel(bart.phone)}>{bart.phone}</a></p>
       </div>
-      <OdwolanaJazda class="hero__demo" />
+
+      <figure class="tablica">
+        <figcaption class="tablica__head">
+          <span class="linia linia--s" aria-hidden="true">L</span>
+          <span>
+            <span class="tablica__kto">Instruktor Tomasz Nowak</span>
+            <span class="tablica__kiedy">Wtorek, Toyota Yaris</span>
+          </span>
+        </figcaption>
+        <table>
+          <caption class="sr-only">Jazdy Tomasza Nowaka we wtorek. Godzina w pierwszej kolumnie, minuty i kursant w drugiej.</caption>
+          <tbody>
+            <tr><th scope="row">8</th><td><div class="odjazd"><span class="min">00</span><span><span class="odjazd__kto">Lena Król</span><span class="odjazd__do">do 10:00</span></span></div></td></tr>
+            <tr>
+              <th scope="row">12</th>
+              <td>
+                <div class="odjazd odjazd--off"><span class="min">30<sup>o</sup></span><span><span class="odjazd__kto">Natalia Baran</span><span class="st st--red">odwołała o 7:52</span></span></div>
+                <div class="odjazd"><span class="min">30</span><span><span class="odjazd__kto">Kacper Malinowski</span><span class="odjazd__do">do 14:30, z listy oczekujących</span><span class="st st--green">przyjął w czacie</span></span></div>
+              </td>
+            </tr>
+            <tr><th scope="row">15</th><td><div class="odjazd"><span class="min">00</span><span><span class="odjazd__kto">Wiktoria Ostrowska</span><span class="odjazd__do">do 17:00</span></span></div></td></tr>
+          </tbody>
+        </table>
+        <div class="tablica__foot">
+          <p><span class="ozn">o</span>Odwołanie przyszło w czacie. Biuro kliknęło jeden przycisk, propozycję dostały trzy osoby z listy oczekujących, pierwszy przyjął Kacper.</p>
+          <p>Dane przykładowe.</p>
+        </div>
+      </figure>
     </div>
   </section>
 
-  <section class="sec sec--grey" aria-labelledby="pulpit">
-    <div class="wrap">
-      <h2 class="sec__title" id="pulpit">Właściciel rano otwiera jeden ekran</h2>
-      <p class="sec__lead">Tak wygląda pulpit właściciela na telefonie. Co znaczy każdy numerek, piszemy przy zrzucie.</p>
-      <div class="anno sec__body">
+  <section class="sec sec--grey" aria-label="Odwołana jazda krok po kroku">
+    <div class="wrap home-demo">
+      <div class="home-demo__side">
+        <p class="lead">Odwołana jazda to dziura w grafiku i kilka telefonów z biura. Tak wygląda w kursant24, w czterech krokach.</p>
         <Shot
-          name="pulpit-wl-tel"
-          alt="Pulpit właściciela w kursant24 na telefonie: przycisk Nowy kursant, cztery kafelki z liczbami tygodnia i obłożenie instruktorów. Dane przykładowe."
-          caption="Pulpit właściciela, dane przykładowe z konta demo."
-          marks={[
-            { n: 1, x: 50, y: 16.5 },
-            { n: 2, x: 50, y: 42 },
-            { n: 3, x: 95.5, y: 74 },
-            { n: 4, x: 79.5, y: 5 },
-          ]}
+          class="home-demo__shot"
+          name="propozycja-tel"
+          alt="Propozycja terminu w czacie kursanta w kursant24: termin jazdy i przyciski Odrzuć i Przyjmij."
+          caption="Tak wygląda propozycja w telefonie kursanta. Prawdziwy ekran z konta demo, z innym terminem niż w przykładzie."
         />
-        <ol class="anno__list">
-          <li><div><h3>Nowy kursant</h3><p>Imię, nazwisko, telefon. Login i kod na 7 dni robią się same.</p></div></li>
-          <li><div><h3>Tydzień w liczbach</h3><p>Kursanci, jazdy, zdawalność i zaległe płatności.</p></div></li>
-          <li><div><h3>Obłożenie instruktorów</h3><p>Zajęte godziny względem dostępności, którą instruktor zgłosił.</p></div></li>
-          <li><div><h3>Dzwonek</h3><p>Powiadomienia są w aplikacji. SMS-ów i e-maili nie wysyłamy.</p></div></li>
-        </ol>
       </div>
-      <p class="sec__body">Instruktor i kursant mają prostsze ekrany. Zobacz, <a href="/dla-szkol/#instruktor">co widzi instruktor</a> i <a href="/dla-kursantow/">co widzi kursant</a>.</p>
+      <Komunikat />
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="papiery">
+  <section class="sec" aria-labelledby="trasa">
     <div class="wrap">
-      <h2 class="sec__title" id="papiery">Papiery, które drukuje aplikacja</h2>
-      <p class="sec__lead">Każdą drukujesz jednym przyciskiem. Poniżej kartki z konta demo.</p>
+      <h2 class="sec__title" id="trasa">Trasa kursanta od zapisu do egzaminu</h2>
+      <p class="sec__lead">Co robi kursant24 na każdym przystanku.</p>
+      <ol class="trasa sec__body">
+        {trasa.map((t, i) => (
+          <li class:list={[i === trasa.length - 1 && 'trasa__koniec']}>
+            <h3>{t.h}</h3>
+            <span class="trasa__kto">{t.kto}</span>
+            <p>{t.p}{t.link && <> <a href={t.link.href}>{t.link.label}</a></>}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--grey" aria-labelledby="druki">
+    <div class="wrap">
+      <h2 class="sec__title" id="druki">Kartki, które drukujesz jednym przyciskiem</h2>
+      <p class="sec__lead">Wydruki z konta demo. Na telefonie widać powiększony fragment, całą kartkę otwiera link.</p>
       <Kartki class="sec__body" items={kartki} />
     </div>
   </section>
 
-  <section class="sec sec--grey" aria-labelledby="list">
-    <div class="wrap">
-      <h2 class="sr-only" id="list">List od twórców</h2>
-      <div class="letter">
-        <p>Dzień dobry,</p>
-        <p>kursant24 robimy we dwójkę: Nataniel Bujak i Bartłomiej Ganszczyk. Program jest w fazie testów i szukamy pierwszych szkół jazdy do pilotażu. Pierwsze 30 dni nic nie płacisz.</p>
-        <p>Listę kursantów z zeszytu albo z Excela przepisujemy sami. Ty sprawdzasz i rozdajesz kody.</p>
-        <p>Od razu mówimy, czego jeszcze nie ma: płatności online, SMS-ów i pracy bez internetu. <a href="/dla-szkol/#czego-nie-ma">Pełna lista</a>.</p>
-        <p>Opinii klientów jeszcze nie mamy, bo jesteśmy przed pierwszymi wdrożeniami. Dlatego najpierw pokazujemy aplikację na żywo, na telefonie i na komputerze.</p>
-        <div class="letter__sign">
-          <p><b>{nat.name}</b>tel. <a href={tel(nat.phone)}>{nat.phone}</a></p>
-          <p><b>{bart.name}</b>tel. <a href={tel(bart.phone)}>{bart.phone}</a></p>
-        </div>
-        <p class="letter__cta"><Btn href={cta.href}>{cta.label}</Btn></p>
+  <section class="sec" aria-labelledby="informacja">
+    <div class="wrap info">
+      <div class="info__txt flow">
+        <h2 id="informacja">Kto odbiera telefon</h2>
+        <p>kursant24 robimy we dwóch: Nataniel Bujak i Bartłomiej Ganszczyk. Program jest w fazie testów i szukamy pierwszych szkół jazdy do pilotażu.</p>
+        <p>Listę kursantów z zeszytu albo z Excela przepisujemy sami. Ty ją sprawdzasz i rozdajesz kody.</p>
+        <p>Opinii klientów jeszcze nie mamy, bo jesteśmy przed pierwszymi wdrożeniami. Dlatego najpierw pokazujemy program na żywo, na telefonie i na komputerze.</p>
+        <p>Czego jeszcze nie ma: płatności online, SMS-ów i pracy bez internetu. <a href={u('/dla-szkol/#czego-nie-ma')}>Pełna lista</a></p>
+      </div>
+      <div>
+        <People />
+        <p class="sec__body"><Btn href={u(cta.href)} class="btn--block">{cta.label}</Btn></p>
       </div>
     </div>
   </section>

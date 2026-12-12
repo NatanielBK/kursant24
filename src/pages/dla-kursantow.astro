@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Shot from '../components/Shot.astro';
-import Faq from '../components/Faq.astro';
-import { faqKursanci, site } from '../data/content';
+import Pytania from '../components/Pytania.astro';
+import Przystanek from '../components/Przystanek.astro';
+import { pytaniaKursanci, site } from '../data/content';
 
 const sms = 'Dzień dobry, czy szkoła mogłaby używać kursant24? Grafik jazd, czat i postęp godzin w telefonie. Więcej: https://kursant24.pl/dla-szkol/';
 ---
@@ -11,20 +12,35 @@ const sms = 'Dzień dobry, czy szkoła mogłaby używać kursant24? Grafik jazd,
   description="Jak zacząć z kursant24, gdy Twoja szkoła jazdy z niego korzysta: kod od szkoły, własne hasło, jazdy, postęp godzin i czat ze szkołą. Dla kursanta za darmo."
 >
   <header class="page-head">
+    <Przystanek k="Linia L, dla kursanta przejazd bezpłatny" nazwa="Przystanek: start kursu" />
     <div class="wrap">
       <h1>Szkoła dała Ci kod. Co dalej?</h1>
-      <p class="lead">Za aplikację płaci szkoła jazdy. Ty widzisz swoje jazdy, ile godzin masz za sobą i piszesz ze szkołą w czacie.</p>
+      <p class="lead">Za program płaci szkoła jazdy. Ty widzisz swoje jazdy, ile godzin masz za sobą i piszesz ze szkołą w czacie.</p>
     </div>
   </header>
 
-  <section class="sec sec--tight" aria-labelledby="start">
-    <div class="wrap">
-      <h2 class="sec__title" id="start">Trzy kroki na start</h2>
-      <ol class="steps sec__body">
-        <li><div><h3>Bierzesz kod ze szkoły</h3><p>Osiem znaków, na kartce albo jako kod QR. Działa przez 7 dni.</p></div></li>
-        <li><div><h3>Wpisujesz go w kursant24</h3><p>Na stronie logowania albo przez zeskanowanie QR telefonem.</p></div></li>
-        <li><div><h3>Ustawiasz własne hasło</h3><p>Tym hasłem logujesz się potem i potwierdzasz jazdy na karcie zajęć.</p></div></li>
-      </ol>
+  <section class="sec" aria-labelledby="start">
+    <div class="wrap kursant-grid">
+      <div class="bilet" role="group" aria-labelledby="bilet-t">
+        <p class="bilet__head" id="bilet-t"><span class="linia linia--s" aria-hidden="true">L</span>Kod od szkoły</p>
+        <div class="bilet__body">
+          <p>Na kartce albo jako kod QR. Tak wygląda pole na kod:</p>
+          <p class="bilet__kod" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></p>
+          <dl class="bilet__info">
+            <dt>Znaków</dt><dd>8</dd>
+            <dt>Ważny</dt><dd>7 dni</dd>
+            <dt>Płaci</dt><dd>szkoła jazdy</dd>
+          </dl>
+        </div>
+      </div>
+      <div>
+        <h2 class="sec__title" id="start">Trzy kroki na start</h2>
+        <ol class="kroki sec__body">
+          <li><span class="kroki__n">1</span><div class="kroki__txt"><h3>Bierzesz kod ze szkoły</h3><p>Osiem znaków, na kartce albo jako kod QR. Działa przez 7 dni.</p></div></li>
+          <li><span class="kroki__n">2</span><div class="kroki__txt"><h3>Wpisujesz go w kursant24</h3><p>Na stronie logowania albo przez zeskanowanie QR telefonem.</p></div></li>
+          <li><span class="kroki__n">3</span><div class="kroki__txt"><h3>Ustawiasz własne hasło</h3><p>Tym hasłem logujesz się potem i potwierdzasz jazdy na karcie zajęć.</p></div></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -37,28 +53,40 @@ const sms = 'Dzień dobry, czy szkoła mogłaby używać kursant24? Grafik jazd,
           alt="Ekran startowy kursanta w kursant24: najbliższe zajęcia i postęp godzin. Dane przykładowe."
           caption="Ekran kursanta, dane przykładowe z konta demo."
         />
-        <ul class="lines">
-          <li><div><b>Najbliższe jazdy i wykłady.</b> Z instruktorem, autem i miejscem startu.</div></li>
-          <li><div><b>Ile godzin z 30 masz za sobą.</b> Bez dopytywania w biurze.</div></li>
-          <li><div><b>Propozycje terminów w czacie.</b> Klikasz Przyjmij albo Odrzuć.</div></li>
-          <li><div><b>Przypomnienia w aplikacji.</b> Dzień przed jazdą, dwa dni przed egzaminem i trzy dni przed ratą. SMS-ów nie wysyłamy, więc zaglądaj pod dzwonek.</div></li>
-        </ul>
+        <div>
+          <ul class="lines">
+            <li><b>Najbliższe jazdy i wykłady</b> Z instruktorem, autem i miejscem startu.</li>
+            <li><b>Ile godzin z 30 masz za sobą</b> Bez dopytywania w biurze.</li>
+            <li><b>Propozycje terminów w czacie</b> Gdy ktoś odwoła jazdę, a Ty czekasz na wcześniejszy termin, propozycja przychodzi do Ciebie. Klikasz Przyjmij albo Odrzuć.</li>
+            <li><b>Przypomnienia w programie</b> Dzień przed jazdą, dwa dni przed egzaminem i trzy dni przed ratą. SMS-ów nie wysyłamy, więc zaglądaj pod dzwonek.</li>
+          </ul>
+          <Shot
+            class="sec__body"
+            name="propozycja-tel"
+            alt="Propozycja terminu w czacie kursanta w kursant24: termin jazdy i przyciski Odrzuć i Przyjmij."
+            caption="Propozycja terminu w czacie, konto demo."
+          />
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sec" aria-labelledby="pytania">
-    <div class="wrap cols">
+    <div class="wrap kolumny">
       <div>
         <h2 class="sec__title" id="pytania">Pytania kursantów</h2>
-        <Faq class="sec__body" items={faqKursanci} />
+        <Pytania class="sec__body" items={pytaniaKursanci} />
       </div>
-      <aside class="margin" aria-labelledby="nie-ma">
-        <h3 id="nie-ma">Twojej szkoły tu nie ma?</h3>
-        <p>Wyślij jej wiadomość. Szkoła może umówić prezentację, pierwsze 30 dni są za darmo.</p>
-        <p><a class="btn btn--ghost btn--s" href={`sms:?&body=${encodeURIComponent(sms)}`}>Napisz SMS do szkoły</a></p>
-        <p><a href={`mailto:?subject=${encodeURIComponent('kursant24 dla naszej szkoły')}&body=${encodeURIComponent(sms)}`}>albo e-mail</a></p>
-        <p class="small">Pytania o aplikację: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <aside aria-labelledby="nie-ma">
+        <div class="tablica">
+          <p class="tablica__head" id="nie-ma"><span class="linia linia--s" aria-hidden="true">L</span><span class="tablica__kto">Twojej szkoły tu nie ma?</span></p>
+          <div class="tablica__foot flow" style="border-top:0">
+            <p>Wyślij jej wiadomość. Szkoła może umówić prezentację, pierwsze 30 dni są dla niej za darmo.</p>
+            <p><a class="btn btn--ghost btn--block" href={`sms:?&body=${encodeURIComponent(sms)}`}>Napisz SMS do szkoły</a></p>
+            <p><a href={`mailto:?subject=${encodeURIComponent('kursant24 dla naszej szkoły')}&body=${encodeURIComponent(sms)}`}>albo e-mail</a></p>
+            <p>Pytania o program: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+        </div>
       </aside>
     </div>
   </section>
