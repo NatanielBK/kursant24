@@ -1,9 +1,10 @@
 ---
-// Prawdziwy ekran aplikacji bez ramki telefonu. Opcjonalnie numerki w miejscach,
-// które opisuje lista obok (x, y w procentach obrazka). Dół ucięty linią przerywaną.
+// Prawdziwy ekran aplikacji bez ramki telefonu, w grubej czarnej ramce jak wydruk.
+// Opcjonalnie znaki literowe (a, b, c) w miejscach opisanych obok (x, y w procentach obrazka),
+// tak jak przypisy na rozkładzie. cut: dół ucięty linią przerywaną.
 import { Image } from 'astro:assets';
 import { shots } from '../data/zrzuty';
-interface Mark { n: number; x: number; y: number }
+interface Mark { n: string; x: number; y: number }
 interface Props {
   name: string;
   alt: string;
@@ -11,15 +12,16 @@ interface Props {
   marks?: Mark[];
   sizes?: string;
   eager?: boolean;
+  cut?: boolean;
   class?: string;
 }
-const { name, alt, caption, marks = [], sizes = '(max-width: 719px) 100vw, 296px', eager = false, class: cls } = Astro.props;
+const { name, alt, caption, marks = [], sizes = '(max-width: 719px) 100vw, 320px', eager = false, cut = false, class: cls } = Astro.props;
 const src = shots[name];
 if (!src) throw new Error(`Brak zrzutu: ${name}`);
 const widths = [...new Set([300, src.width])].filter((w) => w <= src.width);
 ---
-<figure class:list={['anno__fig', cls]}>
-  <div class="anno__img">
+<figure class:list={['shot', cls]}>
+  <div class:list={['shot__img', cut && 'shot__img--cut']}>
     <Image
       src={src}
       alt={alt}
@@ -30,7 +32,7 @@ const widths = [...new Set([300, src.width])].filter((w) => w <= src.width);
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
     />
-    {marks.map((m) => <span class="mark" style={`left:${m.x}%;top:${m.y}%`} aria-hidden="true">{m.n}</span>)}
+    {marks.map((m) => <span class="znak" style={`left:${m.x}%;top:${m.y}%`} aria-hidden="true">{m.n}</span>)}
   </div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>

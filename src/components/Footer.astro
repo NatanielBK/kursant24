@@ -1,8 +1,8 @@
 ---
-import { footer, nav, cta, site, credits, tel } from '../data/content';
+// Stopka jak tabliczka na dole rozkładu: przewoźnik, informacja, dalsze kierunki.
+import { footer, nav, cta, site, credits, tel, u } from '../data/content';
 import Logo from './Logo.astro';
-// kontakty={false} na stronach, które same pokazują telefony twórców (/pilotaz/, /cennik/):
-// stopka podaje wtedy tylko imiona, bez trzeciego powtórzenia numerów i adresów.
+// kontakty={false} na stronach, które same pokazują telefony twórców (/pilotaz/, /cennik/).
 interface Props { kontakty?: boolean }
 const { kontakty = true } = Astro.props;
 const [a, b] = credits.items;
@@ -11,29 +11,30 @@ const [a, b] = credits.items;
   <div class="wrap">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <a href="/" aria-label="kursant24, strona główna"><Logo /></a>
+        <a class="site-footer__home" href={u('/')} aria-label="kursant24, strona główna"><Logo /></a>
         <p>{footer.line} {footer.status}</p>
       </div>
+      <div>
+        <h2>Przewoźnik: {credits.org}</h2>
+        {kontakty ? (
+          <ul>
+            <li>{a.name}, tel. <a href={tel(a.phone)}>{a.phone}</a>, <a href={`mailto:${a.email}`}>{a.email}</a></li>
+            <li>{b.name}, tel. <a href={tel(b.phone)}>{b.phone}</a>, <a href={`mailto:${b.email}`}>{b.email}</a></li>
+            <li>Wspólny adres: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+          </ul>
+        ) : (
+          <p>{a.name} i {b.name}</p>
+        )}
+      </div>
       <nav class="site-footer__nav" id="nawigacja" aria-label="Stopka">
+        <h2>Dalsze kierunki</h2>
         <ul>
-          <li><a href="/">Strona główna</a></li>
-          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-          <li><a href={cta.href}>{cta.label}</a></li>
+          <li><a href={u('/')}>Strona główna</a></li>
+          {nav.map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}
+          <li><a href={u(cta.href)}>{cta.label}</a></li>
+          <li><a href="https://zdawalnosc.pl">Zdawalność szkół jazdy: zdawalnosc.pl</a></li>
         </ul>
-        <p class="site-footer__ext">Zdawalność szkół jazdy: <a href="https://zdawalnosc.pl">zdawalnosc.pl</a></p>
       </nav>
-    </div>
-    <div class="site-footer__credits">
-      <h2>{credits.label}: {credits.org}</h2>
-      {kontakty ? (
-        <ul>
-          <li>{a.name}, tel. <a href={tel(a.phone)}>{a.phone}</a>, <a href={`mailto:${a.email}`}>{a.email}</a></li>
-          <li>{b.name}, tel. <a href={tel(b.phone)}>{b.phone}</a>, <a href={`mailto:${b.email}`}>{b.email}</a></li>
-          <li>Wspólny adres: <a href={`mailto:${site.email}`}>{site.email}</a></li>
-        </ul>
-      ) : (
-        <p>{a.name} i {b.name}</p>
-      )}
     </div>
     <p class="site-footer__meta">{footer.copy}</p>
   </div>

@@ -1,0 +1,110 @@
+---
+// „Komunikat o zmianie w rozkładzie”: co się dzieje, gdy kursant odwołuje jazdę. Odtwarza prawdziwą
+// funkcję aplikacji (odwołanie z propozycją terminu dla listy oczekujących), na danych przykładowych.
+// Bez JS: cztery kroki stoją pod sobą. Z JS (scripts/odwolana.ts): jeden krok naraz.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<section class:list={['kom', cls]} data-demo aria-labelledby="komunikat">
+  <div class="kom__head">
+    <h2 id="komunikat">Komunikat: zmiana we wtorek o 12:30</h2>
+    <p>Grafik instruktora Tomasza Nowaka</p>
+  </div>
+  <ol class="kom__steps">
+    <li class="kom__step is-on" data-step>
+      <p class="kom__count">Krok 1 z 4</p>
+      <h3 tabindex="-1">Natalia pisze w czacie, że nie przyjedzie</h3>
+      <div class="msg">
+        <p class="msg__from">Natalia Baran, 7:52</p>
+        <p>Dzień dobry, dziś o 12:30 nie dam rady. Przepraszam.</p>
+      </div>
+      <div class="tablica">
+        <table>
+          <caption class="sr-only">Jazdy Tomasza Nowaka we wtorek, przed zmianą</caption>
+          <tbody>
+            <tr><th scope="row">8</th><td><div class="odjazd"><span class="min">00</span><span><span class="odjazd__kto">Lena Król</span><span class="odjazd__do">do 10:00</span></span></div></td></tr>
+            <tr><th scope="row">12</th><td><div class="odjazd"><span class="min">30</span><span><span class="odjazd__kto">Natalia Baran</span><span class="odjazd__do">do 14:30</span><span class="st st--red">chce odwołać</span></span></div></td></tr>
+            <tr><th scope="row">15</th><td><div class="odjazd"><span class="min">00</span><span><span class="odjazd__kto">Wiktoria Ostrowska</span><span class="odjazd__do">do 17:00</span></span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Biuro klika jeden przycisk przy jeździe Natalii:</p>
+      <div class="kom__actions" data-js hidden>
+        <button class="btn" type="button" data-go="1">Odwołaj i zaproponuj termin czekającym</button>
+      </div>
+      <p data-nojs><span class="fake-btn fake-btn--main">Odwołaj i zaproponuj termin czekającym</span></p>
+    </li>
+
+    <li class="kom__step" data-step>
+      <p class="kom__count">Krok 2 z 4</p>
+      <h3 tabindex="-1">kursant24 szuka, komu pasuje 12:30</h3>
+      <p>Sprawdza listę oczekujących na wcześniejszą jazdę: dzień, godziny, kategorię i czy nowa jazda nie wejdzie w inną. Propozycję dostają trzy osoby naraz.</p>
+      <h4>Dostaną propozycję</h4>
+      <ul class="kand">
+        <li><b>Kacper Malinowski</b><span>Wtorek w południe ma w preferencjach. Egzamin za 3 tygodnie.</span></li>
+        <li><b>Zuzanna Pietrzak</b><span>Brakuje jej 9 h z 30.</span></li>
+        <li><b>Oskar Duda</b><span>Jeździ z Tomaszem Nowakiem.</span></li>
+      </ul>
+      <h4>Pominięte</h4>
+      <ul class="kand kand--out">
+        <li><b>Wiktoria Ostrowska</b><span>Ma dziś jazdę o 15:00. Limit to 2 h dziennie.</span></li>
+        <li><b>Julia Wrona</b><span>Trzy ostatnie propozycje odrzuciła.</span></li>
+      </ul>
+      <div class="kom__actions" data-js hidden>
+        <button class="btn" type="button" data-go="2">Pokaż, co widzi Kacper</button>
+      </div>
+    </li>
+
+    <li class="kom__step" data-step>
+      <p class="kom__count">Krok 3 z 4</p>
+      <h3 tabindex="-1">Kacper dostaje propozycję w czacie szkoły</h3>
+      <div class="msg">
+        <p class="msg__from">Propozycja terminu</p>
+        <p>Wtorek, 12:30 do 14:30. Jazda z Tomaszem Nowakiem, Toyota Yaris.</p>
+        <div class="msg__btns" data-js hidden>
+          <button class="btn btn--s" type="button" data-go="3" data-wariant="a">Przyjmij</button>
+          <button class="btn btn--ghost btn--s" type="button" data-go="3" data-wariant="b">Odrzuć</button>
+        </div>
+        <p class="msg__btns" data-nojs><span class="fake-btn fake-btn--main">Przyjmij</span><span class="fake-btn">Odrzuć</span></p>
+      </div>
+      <p>Zuzanna i Oskar widzą tę samą propozycję. Kto pierwszy przyjmie, ten jedzie.</p>
+    </li>
+
+    <li class="kom__step" data-step>
+      <p class="kom__count">Krok 4 z 4</p>
+      <h3 tabindex="-1">Grafik jest znowu pełny</h3>
+      <div class="tablica">
+        <table>
+          <caption class="sr-only">Jazdy Tomasza Nowaka we wtorek, po zmianie</caption>
+          <tbody>
+            <tr><th scope="row">8</th><td><div class="odjazd"><span class="min">00</span><span><span class="odjazd__kto">Lena Król</span><span class="odjazd__do">do 10:00</span></span></div></td></tr>
+            <tr>
+              <th scope="row">12</th>
+              <td>
+                <div class="odjazd">
+                  <span class="min">30</span>
+                  <span>
+                    <span class="odjazd__kto"><span data-w="a">Kacper Malinowski</span><span data-w="b" hidden>Zuzanna Pietrzak</span></span>
+                    <span class="odjazd__do">do 14:30</span>
+                    <span class="st st--green">przyjęte w czacie</span>
+                  </span>
+                </div>
+              </td>
+            </tr>
+            <tr><th scope="row">15</th><td><div class="odjazd"><span class="min">00</span><span><span class="odjazd__kto">Wiktoria Ostrowska</span><span class="odjazd__do">do 17:00</span></span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-w="a">Zuzanna i Oskar widzą teraz „termin zajęty”. Nikt w biurze nie dzwonił po kolei do kursantów.</p>
+      <p data-w="b" hidden>Kacper odrzucił, więc termin wzięła Zuzanna. Oskar widzi „termin zajęty”. Nikt w biurze nie dzwonił po kolei do kursantów.</p>
+      <div class="kom__actions" data-js hidden>
+        <button class="btn btn--ghost" type="button" data-go="0">Od początku</button>
+      </div>
+    </li>
+  </ol>
+  <p class="kom__foot">Dane przykładowe. Zasady wyboru osób są takie jak w aplikacji.</p>
+</section>
+
+<script>
+  import '../scripts/odwolana';
+</script>

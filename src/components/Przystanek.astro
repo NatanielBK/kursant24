@@ -1,0 +1,15 @@
+---
+// Żółty pas na górze strony, jak nagłówek rozkładu na przystanku: znak L jako numer linii,
+// mała linijka (linia, kierunek) i nazwa przystanku. Tylko na początku strony, raz.
+interface Props { k: string; nazwa: string }
+const { k, nazwa } = Astro.props;
+---
+<div class="przystanek">
+  <div class="wrap przystanek__in">
+    <span class="linia" aria-hidden="true">L</span>
+    <p class="przystanek__txt">
+      <span class="przystanek__k">{k}</span>
+      <span class="przystanek__nazwa">{nazwa}</span>
+    </p>
+  </div>
+</div>

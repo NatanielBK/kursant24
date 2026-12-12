@@ -1,0 +1,13 @@
+---
+// Pytania i odpowiedzi otwarte od razu (bez akordeonu): na telefonie czyta się je jak listę.
+interface Props { items: { q: string; a: string }[]; class?: string }
+const { items, class: cls } = Astro.props;
+---
+<dl class:list={['pytania', cls]}>
+  {items.map((i) => (
+    <div>
+      <dt>{i.q}</dt>
+      <dd>{i.a}</dd>
+    </div>
+  ))}
+</dl>
