@@ -1,0 +1,116 @@
+---
+// Makieta: Planowanie jazd (tydzień 14–20 grudnia 2026).
+import Okno from '../wspolne/Okno.astro';
+import Panel from '../wspolne/Panel.astro';
+import Icon from '../wspolne/Icon.astro';
+import { INSTRUKTORZY, KURSANCI, inicjaly } from '../wspolne/dane';
+
+const DNI = ['Pn', 'Wt', 'Śr', 'Czw', 'Pt'];
+const OD = 8;
+const DO = 19;
+const GODZ = Array.from({ length: DO - OD }, (_, i) => OD + i);
+// bloki „kursant ma czas”: dzień (0 = Pn), od, do, kto
+const WOLNE = [
+  { d: 0, s: 14, e: 18, n: 'Anna K.' },
+  { d: 1, s: 8, e: 12, n: 'Julia M.' },
+  { d: 2, s: 15, e: 19, n: 'Natalia D.' },
+  { d: 3, s: 14, e: 18, n: 'Anna K.' },
+  { d: 4, s: 9, e: 13, n: 'Michał Z.' },
+];
+// proponowane jazdy
+const PROP = [
+  { d: 3, s: 14, e: 15.5, n: 'Anna Kowalska', i: 'T. Nowak', czas: '14:00–15:30' },
+  { d: 1, s: 9, e: 10.5, n: 'Julia Mazur', i: 'K. Wójcik', czas: '9:00–10:30' },
+];
+const BEZ = [KURSANCI[1], KURSANCI[5]]; // Kacper Wiśniewski, Oliwia Pawlak
+const kol = (imie: string) => (imie === 'Kacper Wiśniewski' ? INSTRUKTORZY.kw.kolor : INSTRUKTORZY.rk.kolor);
+---
+<div class="fn-nosb">
+  <Okno adres="szkola-elka.kursant24.pl/planowanie-jazd" etykieta="Planowanie jazd w OSK Elka Gliwice: zielone pola pokazują, kiedy kursanci mają czas, niebieskie przerywane to proponowane jazdy. Dwoje kursantów nie zaznaczyło czasu.">
+    <Panel aktywne="Planowanie jazd">
+      <div class="main-h">
+        <h3>Planowanie jazd</h3>
+        <span class="abtn"><Icon name="sparkles" size={15} />Ułóż automatycznie</span>
+      </div>
+      <div class="pl-week">
+        <span class="ic-btn" style="border:1px solid var(--line)"><Icon name="left" size={16} /></span>
+        <span class="today">Ten tydzień</span>
+        <span class="ic-btn" style="border:1px solid var(--line)"><Icon name="right" size={16} /></span>
+        <span class="cal-range">14–20 grudnia 2026</span>
+      </div>
+      <div class="pl-key">
+        <span><i class="k-free"></i>kursant ma czas</span>
+        <span><i class="k-prop"></i>proponowana jazda: dotknij, żeby zaplanować</span>
+      </div>
+      <p class="pl-rule">Zasady szkoły: maks. 2 h dziennie do 8 h jazd, potem 3 h. <b>Zmień</b></p>
+
+      <div class="pl-grid">
+        <div class="pl-hr"></div>
+        {DNI.map((d, i) => <div class={`pl-dh d${i}`}>{d}</div>)}
+        <div class="pl-hours">{GODZ.map((h) => <span>{h}</span>)}</div>
+        {DNI.map((_, di) => (
+          <div class={`pl-col d${di}`}>
+            {WOLNE.filter((w) => w.d === di).map((w) => (
+              <div class="pl-free" style={`--s:${w.s - OD};--l:${w.e - w.s}`}><b>{w.n}</b></div>
+            ))}
+            {PROP.filter((p) => p.d === di).map((p) => (
+              <div class="pl-prop" style={`--s:${p.s - OD};--l:${p.e - p.s}`}><b>{p.n}</b><span>{p.i}</span></div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p class="pl-cap"><b>Propozycje:</b> czw 14:00–15:30 Anna Kowalska · T. Nowak, wt 9:00–10:30 Julia Mazur · K. Wójcik.</p>
+
+      <div class="ui pl-none">
+        <h4>Nie zaznaczyli czasu w tym tygodniu ({BEZ.length})</h4>
+        <p>Automat sam dobierze im godziny w czasie pracy instruktora.</p>
+        <div class="pl-chips">
+          {BEZ.map((k) => (
+            <span class="pl-chip"><span class="av" style={`width:26px;height:26px;font-size:10px;background:color-mix(in srgb,${kol(k.imie)} 14%,#fff);color:${kol(k.imie)}`}>{inicjaly(k.imie)}</span>{k.imie}</span>
+          ))}
+        </div>
+      </div>
+    </Panel>
+  </Okno>
+</div>
+
+<style>
+  .fn-nosb :global(.app) { grid-template-columns: minmax(0, 1fr); }
+  .fn-nosb :global(.side) { display: none; }
+  .fn-nosb :global(.main) { padding: 20px 22px 22px; }
+  @media (max-width: 900px) { .fn-nosb :global(.main) { padding: 14px 12px 16px; } .fn-nosb :global(.main-h .abtn) { display: inline-flex; } }
+
+  .pl-week { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .pl-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--ink-2); }
+  .pl-key span { display: inline-flex; align-items: center; gap: 7px; }
+  .pl-key i { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+  .k-free { background: var(--green-50); box-shadow: inset 0 0 0 1.5px var(--green); }
+  .k-prop { background: #fff; border: 1.5px dashed var(--blue); }
+  .pl-rule { font-size: 12.5px; color: var(--ink-2); margin: 6px 0 14px; }
+  .pl-rule b { color: var(--blue); font-weight: 650; }
+
+  .pl-grid { --h: 40px; --n: 5; display: grid; grid-template-columns: 34px repeat(var(--n), minmax(0, 1fr)); grid-template-rows: auto auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .pl-dh { text-align: center; padding: 9px 0; font-weight: 700; font-size: 12.5px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line-2); }
+  .pl-hr { border-bottom: 1px solid var(--line); }
+  .pl-hours span { display: block; height: var(--h); font-size: 11px; color: var(--ink-3); font-weight: 550; text-align: center; padding-top: 2px; }
+  .pl-col { position: relative; height: calc(var(--h) * 11); border-left: 1px solid var(--line-2); background-image: linear-gradient(var(--line-2) 1px, transparent 1px); background-size: 100% var(--h); }
+  .pl-free { position: absolute; left: 3px; right: 3px; top: calc(var(--s) * var(--h) + 2px); height: calc(var(--l) * var(--h) - 4px); border-radius: 8px; background: var(--green-50); box-shadow: inset 0 0 0 1.5px var(--green); padding: 5px 6px; font-size: 11.5px; line-height: 1.2; color: var(--ink); }
+  .pl-free b { font-weight: 650; }
+  .pl-prop { position: absolute; left: 7px; right: 7px; top: calc(var(--s) * var(--h) + 24px); height: calc(var(--l) * var(--h) - 8px); z-index: 2; border-radius: 7px; background: #fff; border: 1.5px dashed var(--blue); padding: 4px 5px; font-size: 11px; line-height: 1.2; color: var(--ink); overflow: hidden; }
+  .pl-prop b { display: block; font-weight: 700; color: var(--blue); }
+  .pl-prop span { display: block; color: var(--ink-2); font-size: 11px; }
+  .pl-cap { margin-top: 8px; font-size: 12px; color: var(--ink-2); }
+  .pl-cap b { font-weight: 650; color: var(--ink); }
+
+  .pl-none { margin-top: 14px; padding: 16px 18px; box-shadow: none; }
+  .pl-none h4 { font-size: 15px; letter-spacing: -0.02em; }
+  .pl-none p { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+  .pl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pl-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--bg); font-size: 13px; font-weight: 550; }
+
+  @media (max-width: 560px) {
+    .pl-grid { --n: 3; --h: 36px; }
+    .pl-grid .d3, .pl-grid .d4 { display: none; }
+    .pl-prop { left: 5px; right: 5px; }
+  }
+</style>

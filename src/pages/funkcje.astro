@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NaglowekStrony from '../components/wspolne/NaglowekStrony.astro';
+import KontaktCTA from '../components/wspolne/KontaktCTA.astro';
+import Icon from '../components/wspolne/Icon.astro';
+import { DEMO } from '../components/wspolne/dane';
+import ListaGrafik from '../components/s1/ListaGrafik.astro';
+import Planowanie from '../components/s1/Planowanie.astro';
+import KartaKursanta from '../components/s1/KartaKursanta.astro';
+import Platnosci from '../components/s1/Platnosci.astro';
+import CzatTelefon from '../components/s1/CzatTelefon.astro';
+import Pojazdy from '../components/s1/Pojazdy.astro';
+const base = import.meta.env.BASE_URL;
+
+const PODMENU = [
+  { id: 'grafik', t: 'Grafik' },
+  { id: 'planowanie', t: 'Planowanie jazd' },
+  { id: 'kursanci', t: 'Kursanci' },
+  { id: 'platnosci', t: 'Płatności' },
+  { id: 'czat', t: 'Czat' },
+  { id: 'szkola', t: 'Szkoła i zespół' },
+];
+
+const WIERSZE = [
+  { e: 'Instruktorzy', o: 'kategorie, kolor w grafiku i czas pracy, z którego korzysta automatyczne układanie.' },
+  { e: 'Pojazdy', o: 'samochody i motocykle kategorii A, B i C.' },
+  { e: 'Konta i role', o: 'właściciel, menedżer, instruktor i kursant. Każdy loguje się na swoje konto.' },
+  { e: 'Ogłoszenia', o: 'jedna wiadomość do kursantów zamiast obdzwaniania.' },
+  { e: 'Dokumenty', o: 'umowy i pliki kursantów w jednym miejscu.' },
+  { e: 'Umowa powierzenia danych (RODO)', o: 'dostępna w aplikacji.' },
+];
+---
+<Layout title="Funkcje kursant24: grafik, kursanci, płatności, czat" description="Grafik jazd z automatycznym układaniem, karta kursanta z e-kartą jazd, płatności i raty, czat z propozycjami terminów. Zobacz każdy ekran panelu.">
+  <NaglowekStrony etykieta="Funkcje" tytul="Wszystko, czym zajmuje się biuro szkoły jazdy. W&nbsp;jednym panelu." opis="Grafik, kursanci, płatności, czat i dokumenty w jednym miejscu. Poniżej każdy moduł po kolei, z ekranami takimi, jakie zobaczysz po zalogowaniu.">
+    <a slot="cta" class="btn btn-primary" href={`${base}kontakt/`}>Umów prezentację</a>
+    <a slot="cta" class="btn btn-ghost" href={DEMO} rel="noopener">Zobacz demo</a>
+  </NaglowekStrony>
+
+  <nav class="fn-sub" aria-label="Moduły na tej stronie">
+    <div class="wrap">
+      <ul>
+        {PODMENU.map((p) => <li><a href={`#${p.id}`} data-sec={p.id}>{p.t}</a></li>)}
+      </ul>
+    </div>
+  </nav>
+
+  <section class="sec" id="grafik">
+    <div class="wrap split">
+      <div class="copy rv">
+        <p class="fn-eyebrow">Grafik</p>
+        <h2>Grafik całej szkoły na jednym ekranie</h2>
+        <p>Widok tygodnia, dnia albo listy. Filtrujesz po instruktorze, każdy ma w grafiku swój kolor. Czerwona linia pokazuje aktualną godzinę, więc od razu widać, kto jest teraz na jeździe.</p>
+        <ul class="facts">
+          <li><Icon name="calendar" size={18} /><span>Cztery typy zajęć: jazda, wykład, egzamin wewnętrzny i egzamin państwowy.</span></li>
+          <li><Icon name="badge" size={18} /><span>Siedem statusów, od „Czeka na kursanta” po „Obecność potwierdzona”. Jazdy „Do oznaczenia” od razu rzucają się w oczy.</span></li>
+          <li><Icon name="plus" size={18} /><span>„Dodaj zajęcia” w prawym górnym rogu, bez szukania w menu.</span></li>
+        </ul>
+      </div>
+      <div class="rv"><ListaGrafik /></div>
+    </div>
+  </section>
+
+  <section class="sec sec-bg" id="planowanie">
+    <div class="wrap split rev">
+      <div class="copy rv">
+        <p class="fn-eyebrow">Planowanie jazd</p>
+        <h2>Kursant zaznacza, kiedy może. Grafik układa się sam.</h2>
+        <p>Kursant w aplikacji zaznacza godziny, w których ma czas. W Planowaniu jazd widzisz je jako zielone pola przy każdym dniu tygodnia.</p>
+        <p>„Ułóż automatycznie” proponuje jazdy w czasie pracy instruktorów i według zasad Twojej szkoły, na przykład: maks. 2 h dziennie do 8 h jazd, potem 3 h. Propozycję dotykasz, żeby ją zaplanować.</p>
+        <p>Kto nie zaznaczył czasu, trafia na osobną listę. Automat dobierze mu godziny w czasie pracy instruktora albo przypomnisz mu o zaznaczeniu.</p>
+      </div>
+      <div class="rv"><Planowanie /></div>
+    </div>
+  </section>
+
+  <section class="sec" id="kursanci">
+    <div class="wrap split">
+      <div class="copy rv">
+        <p class="fn-eyebrow">Kursanci</p>
+        <h2>Karta kursanta: godziny, e-karta jazd, dokumenty</h2>
+        <p>Każdy kursant ma swoją kartę: kategoria, instruktor, wyjeżdżone godziny, płatności i dokumenty. Po jeździe instruktor i kursant podpisują e-kartę jazd w aplikacji.</p>
+        <ul class="facts">
+          <li><Icon name="trend" size={18} /><span>Postęp godzin widać od razu, np. 18 z 30 h dla kategorii B.</span></li>
+          <li><Icon name="pen" size={18} /><span>Każda jazda w e-karcie ma datę, godziny, temat i dwa podpisy.</span></li>
+          <li><Icon name="file" size={18} /><span>Umowy i pliki kursanta leżą w zakładce Dokumenty, nie w segregatorze.</span></li>
+        </ul>
+      </div>
+      <div class="rv"><KartaKursanta /></div>
+    </div>
+  </section>
+
+  <section class="sec sec-bg" id="platnosci">
+    <div class="wrap split rev">
+      <div class="copy rv">
+        <p class="fn-eyebrow">Płatności</p>
+        <h2>Raty i zaległości widać, zanim ktoś o nie zapyta</h2>
+        <p>Dodajesz należność jednorazowo albo w ratach. Kursant widzi ją w swojej zakładce Płatności i zgłasza przelew. Ty potwierdzasz wpłatę jednym kliknięciem, a zaległe kwoty widać na pulpicie.</p>
+        <ul class="facts">
+          <li><Icon name="wallet" size={18} /><span>Zakładki: Do zapłaty, Po terminie, Zgłoszone, Rozliczeni, Wszyscy.</span></li>
+          <li><Icon name="alert" size={18} /><span>Przy „Po terminie” od razu masz listę kursantów do kontaktu.</span></li>
+        </ul>
+      </div>
+      <div class="rv"><Platnosci /></div>
+    </div>
+  </section>
+
+  <section class="sec" id="czat">
+    <div class="wrap split">
+      <div class="copy rv">
+        <p class="fn-eyebrow">Czat i powiadomienia</p>
+        <h2>Propozycja terminu w czacie. Kursant przyjmuje ją jednym dotknięciem.</h2>
+        <p>Rozmowy z kursantami prowadzisz w aplikacji, nie z prywatnego numeru instruktora. Wysyłasz propozycję jazdy, kursant ją przyjmuje albo odrzuca. Nie trzeba dzwonić i ustalać terminu SMS-ami.</p>
+        <p class="fn-small">Ogłoszenia dla kursantów, np. o zmianie godzin biura, wysyłasz z modułu Ogłoszenia.</p>
+      </div>
+      <div class="rv"><CzatTelefon /></div>
+    </div>
+  </section>
+
+  <section class="sec sec-bg" id="szkola">
+    <div class="wrap fn-szkola">
+      <div class="rv">
+        <p class="fn-eyebrow">Szkoła</p>
+        <h2 class="fn-h2">Instruktorzy, pojazdy, konta i dokumenty</h2>
+        <dl class="fn-rows">
+          {WIERSZE.map((w) => (
+            <div class="fn-row"><dt>{w.e}</dt><dd>{w.o}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div class="rv fn-poj"><Pojazdy /></div>
+    </div>
+  </section>
+
+  <KontaktCTA tytul="Zobacz te ekrany na przykładzie swojej szkoły" opis="Na prezentacji przejdziemy przez panel krok po kroku i odpowiemy na pytania. Wycenę przygotujemy pod Twoją szkołę." />
+</Layout>
+
+<script>
+  // Podświetla w podmenu moduł, który jest aktualnie na ekranie.
+  const linki = Array.from(document.querySelectorAll<HTMLAnchorElement>('.fn-sub a[data-sec]'));
+  const sekcje = linki.map((a) => document.getElementById(a.dataset.sec!)).filter(Boolean) as HTMLElement[];
+  const ustaw = (id: string) => {
+    linki.forEach((a) => {
+      const on = a.dataset.sec === id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      if (on) {
+        const rzad = a.closest('ul');
+        if (rzad && rzad.scrollWidth > rzad.clientWidth) {
+          rzad.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+        }
+      }
+    });
+  };
+  if ('IntersectionObserver' in window && sekcje.length) {
+    const io = new IntersectionObserver(
+      (wpisy) => {
+        const widoczne = wpisy.filter((w) => w.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (widoczne.length) ustaw(widoczne[0].target.id);
+      },
+      { rootMargin: '-120px 0px -55% 0px', threshold: 0 }
+    );
+    sekcje.forEach((s) => io.observe(s));
+  }
+</script>
+
+<style>
+  .fn-sub { position: sticky; top: 68px; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+  .fn-sub ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  .fn-sub ul::-webkit-scrollbar { display: none; }
+  .fn-sub a { display: block; padding: 15px 14px 13px; font-size: 15px; font-weight: 600; color: var(--ink-2); white-space: nowrap; border-bottom: 2px solid transparent; }
+  .fn-sub a:hover { color: var(--ink); }
+  .fn-sub a.on { color: var(--blue); border-bottom-color: var(--blue); }
+  .fn-sub li:first-child a { padding-left: 0; }
+
+  .fn-eyebrow { font-size: 13px; font-weight: 650; color: var(--blue); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+  .fn-small { font-size: 15px; color: var(--ink-2); margin-top: 18px; }
+  .fn-h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; max-width: 14ch; }
+
+  .fn-szkola { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: start; }
+  .fn-rows { margin-top: 36px; }
+  .fn-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .fn-row:last-child { border-bottom: 1px solid var(--line); }
+  .fn-row dt { font-weight: 700; font-size: 17px; color: var(--ink); }
+  .fn-row dd { margin: 0; color: var(--ink-2); font-size: 17px; }
+  .fn-poj { position: sticky; top: 150px; }
+
+  @media (max-width: 959px) {
+    .fn-szkola { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .fn-poj { position: static; }
+  }
+  @media (max-width: 640px) {
+    .fn-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 0; }
+    .fn-sub a { padding: 13px 12px 11px; }
+  }
+</style>

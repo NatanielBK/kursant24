@@ -1,0 +1,110 @@
+---
+// Makieta: karta kursanta (Anna Kowalska): e-karta jazd i dokumenty.
+import Okno from '../wspolne/Okno.astro';
+import Panel from '../wspolne/Panel.astro';
+import Icon from '../wspolne/Icon.astro';
+import { INSTRUKTORZY, inicjaly } from '../wspolne/dane';
+
+const JAZDY = [
+  { d: '12.12', g: '08:00–09:30', h: '1,5 h', t: 'Jazda po mieście, pierwszeństwo' },
+  { d: '10.12', g: '14:00–16:00', h: '2 h', t: 'Plac manewrowy: łuk, parkowanie' },
+  { d: '08.12', g: '10:00–11:30', h: '1,5 h', t: 'Ronda i skrzyżowania' },
+];
+const R = 26;
+const C = 2 * Math.PI * R;
+const kol = INSTRUKTORZY.tn.kolor;
+---
+<div class="fn-nosb">
+  <Okno adres="szkola-elka.kursant24.pl/kursanci" etykieta="Karta kursanta Anny Kowalskiej, kategoria B, instruktor Tomasz Nowak, wyjeżdżone 18 z 30 godzin. E-karta jazd z trzema podpisanymi jazdami i dokumenty: Umowa szkolenia i Zgoda RODO.">
+    <Panel aktywne="Kursanci">
+      <div class="kk-head">
+        <span class="av kk-av" style={`background:color-mix(in srgb,${kol} 14%,#fff);color:${kol}`}>{inicjaly('Anna Kowalska')}</span>
+        <div class="kk-who">
+          <h3>Anna Kowalska</h3>
+          <p>Kat. B · instruktor Tomasz Nowak</p>
+        </div>
+        <div class="kk-ring">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r={R} fill="none" stroke="var(--blue-50)" stroke-width="7" />
+            <circle cx="32" cy="32" r={R} fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round" stroke-dasharray={`${C * 0.6} ${C}`} transform="rotate(-90 32 32)" />
+          </svg>
+          <span class="num"><b>18/30</b> h</span>
+        </div>
+      </div>
+
+      <div class="tabs-s kk-tabs"><span class="on">E-karta jazd</span><span>Płatności</span><span>Dokumenty</span></div>
+
+      <div class="ui kk-card">
+        <table class="tbl kk-tbl">
+          <thead><tr><th>Data</th><th>Godziny</th><th>Czas</th><th class="kk-top">Temat</th><th>Instruktor</th><th>Kursant</th></tr></thead>
+          <tbody>
+            {JAZDY.map((j) => (
+              <tr>
+                <td class="num"><b>{j.d}</b></td>
+                <td class="num">{j.g}</td>
+                <td class="num">{j.h}</td>
+                <td class="kk-top">{j.t}</td>
+                <td><span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Podpisano</span></td>
+                <td><span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Podpisano</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <ul class="kk-list">
+          {JAZDY.map((j) => (
+            <li>
+              <div class="kk-l1"><b class="num">{j.d} · {j.g}</b><span class="num">{j.h}</span></div>
+              <p>{j.t}</p>
+              <div class="kk-sig"><span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Instruktor</span><span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Kursant</span></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="ui kk-docs">
+        <h4>Dokumenty</h4>
+        <ul>
+          <li><Icon name="file" size={18} />Umowa szkolenia.pdf</li>
+          <li><Icon name="file" size={18} />Zgoda RODO.pdf</li>
+        </ul>
+      </div>
+    </Panel>
+  </Okno>
+</div>
+
+<style>
+  .fn-nosb :global(.app) { grid-template-columns: minmax(0, 1fr); }
+  .fn-nosb :global(.side) { display: none; }
+  .fn-nosb :global(.main) { padding: 20px 22px 22px; }
+  @media (max-width: 900px) { .fn-nosb :global(.main) { padding: 14px 12px 16px; } }
+  .kk-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .kk-av { width: 48px; height: 48px; font-size: 16px; flex: none; }
+  .kk-who h3 { font-size: 20px; letter-spacing: -0.03em; }
+  .kk-who p { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .kk-ring { margin-left: auto; position: relative; width: 64px; height: 64px; flex: none; }
+  .kk-ring span { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: 10.5px; color: var(--ink-2); line-height: 1.1; }
+  .kk-ring b { font-size: 13px; color: var(--ink); font-weight: 800; display: block; }
+  .kk-tabs { margin-bottom: 12px; display: inline-flex; }
+  .kk-card { padding: 0; overflow: hidden; }
+  .kk-tbl th, .kk-tbl td { padding: 11px 12px; }
+  .kk-tbl td.num { white-space: nowrap; }
+  .kk-tbl .pill, .kk-sig .pill { padding: 0 9px 0 6px; }
+  .kk-tbl .pill :global(svg), .kk-sig .pill :global(svg) { flex: none; width: 13px; height: 13px; }
+  .kk-list { display: none; }
+  .kk-docs { margin-top: 12px; padding: 14px 16px; box-shadow: none; }
+  .kk-docs h4 { font-size: 14px; }
+  .kk-docs ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .kk-docs li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--bg); font-size: 13px; font-weight: 550; }
+  .kk-docs li :global(svg) { color: var(--blue); }
+  @media (max-width: 700px) {
+    .kk-tbl { display: none; }
+    .kk-list { display: block; }
+    .kk-list li { padding: 12px 14px; border-bottom: 1px solid var(--line-2); }
+    .kk-list li:last-child { border-bottom: 0; }
+    .kk-l1 { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .kk-list p { font-size: 13px; color: var(--ink-2); margin: 3px 0 8px; }
+    .kk-sig { display: flex; gap: 6px; }
+    .kk-tabs { display: flex; }
+    .fn-nosb :global(.tabs-s span:last-child) { display: inline-block; }
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+// Makieta: moduł Płatności (kafle, zakładki, wiersze należności).
+import Okno from '../wspolne/Okno.astro';
+import Panel from '../wspolne/Panel.astro';
+import Icon from '../wspolne/Icon.astro';
+import { INSTRUKTORZY, inicjaly } from '../wspolne/dane';
+
+const WIERSZE = [
+  { k: 'Anna Kowalska', i: 'tn', opis: 'Kurs kat. B', rata: 'rata 2 z 3', kwota: '1 200 zł', termin: 'termin 20.12', pill: 'info', status: 'Do zapłaty' },
+  { k: 'Kacper Wiśniewski', i: 'kw', opis: 'Kurs kat. B', rata: 'rata 3 z 3', kwota: '800 zł', termin: 'termin 05.12', pill: 'bad', status: 'Po terminie' },
+  { k: 'Michał Zieliński', i: 'rk', opis: 'Kurs kat. A', rata: 'całość', kwota: '2 300 zł', termin: '', pill: 'warn', status: 'Zgłoszony przelew', potwierdz: true },
+  { k: 'Julia Mazur', i: 'tn', opis: '2 h jazd dodatkowych', rata: '', kwota: '300 zł', termin: '', pill: 'ok', status: 'Rozliczone' },
+];
+---
+<div class="fn-nosb">
+  <Okno adres="szkola-elka.kursant24.pl/platnosci" etykieta="Płatności w OSK Elka Gliwice: do zapłaty łącznie 14 250 zł od 9 kursantów, po terminie 1 600 zł, trzy zgłoszone przelewy i 21 400 zł wpłacone w ostatnich 30 dniach. Poniżej cztery należności ze statusami.">
+    <Panel aktywne="Płatności">
+      <div class="main-h"><h3>Płatności</h3><span class="abtn pri"><Icon name="plus" size={15} />Dodaj należność</span></div>
+      <div class="pay-tiles">
+        <div class="tile"><small><Icon name="wallet" size={16} />Do zapłaty łącznie</small><b class="num pt-blue">14 250 zł</b><span>9 kursantów</span></div>
+        <div class="tile"><small><Icon name="alert" size={16} />Po terminie</small><b class="num pt-red">1 600 zł</b><span>2 kursantów do kontaktu</span></div>
+        <div class="tile"><small><Icon name="clock" size={16} />Zgłoszone przelewy</small><b class="num">3</b><span>Czekają na potwierdzenie</span></div>
+        <div class="tile"><small><Icon name="check" size={16} />Wpłacono (30 dni)</small><b class="num pt-green">21 400 zł</b><span>Potwierdzone wpłaty</span></div>
+      </div>
+      <div class="tabs-s pt-tabs">
+        <span class="on">Do zapłaty<em>9</em></span><span>Po terminie<em>2</em></span><span>Zgłoszone<em>3</em></span><span>Rozliczeni</span><span>Wszyscy</span>
+      </div>
+      <div class="ui pt-list">
+        {WIERSZE.map((w) => (
+          <div class="pay-row pt-row">
+            <span class="av" style={`background:color-mix(in srgb,${INSTRUKTORZY[w.i].kolor} 14%,#fff);color:${INSTRUKTORZY[w.i].kolor}`}>{inicjaly(w.k)}</span>
+            <div class="c2"><b>{w.k}</b><small>{w.opis}{w.rata && ` · ${w.rata}`}</small></div>
+            <div class="c3 num"><b>{w.kwota}</b><small>{w.termin || ' '}</small></div>
+            <span class={`pill ${w.pill}`}>{w.status}</span>
+            <div class="c5">{w.potwierdz ? <span class="abtn pri sm">Potwierdź</span> : <span class="pt-sp"></span>}</div>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  </Okno>
+</div>
+
+<style>
+  .fn-nosb :global(.app) { grid-template-columns: minmax(0, 1fr); }
+  .fn-nosb :global(.side) { display: none; }
+  .fn-nosb :global(.main) { padding: 20px 22px 22px; }
+  @media (max-width: 900px) { .fn-nosb :global(.main) { padding: 14px 12px 16px; } }
+  .pt-blue { color: var(--blue); }
+  .pt-red { color: var(--red); }
+  .pt-green { color: #15803d; }
+  .pt-tabs { margin-bottom: 12px; display: inline-flex; max-width: 100%; }
+  .pt-list { padding: 0; overflow: hidden; }
+  .fn-nosb :global(.tile) { padding: 14px; }
+  .fn-nosb :global(.tile b) { font-size: 24px; white-space: nowrap; }
+  .fn-nosb :global(.tile small) { align-items: flex-start; line-height: 1.25; min-height: 32px; }
+  .fn-nosb :global(.tile small svg) { flex: none; margin-top: 1px; }
+  .pt-row { grid-template-columns: 34px minmax(0, 1fr) 84px 138px 84px; }
+  .pt-row .pill { justify-self: start; }
+  .pt-row .c3 small { display: block; }
+  .pt-sp { display: block; width: 1px; }
+  .pt-row .c5 { display: flex; justify-content: flex-end; }
+  @media (max-width: 700px) {
+    .pt-row { grid-template-columns: 34px minmax(0, 1fr) auto; row-gap: 8px; }
+    .pt-row .c3, .pt-row .c5 { display: block; }
+    .pt-row .c3 { grid-column: 2; grid-row: 2; display: flex; gap: 8px; align-items: baseline; }
+    .pt-row .c3 b { display: inline; }
+    .pt-row .c5 { grid-column: 3; grid-row: 2; justify-self: end; }
+    .pt-row .pill { grid-column: 3; grid-row: 1; }
+  }
+  @media (max-width: 480px) {
+    .fn-nosb :global(.tabs-s span:last-child) { display: inline-block; }
+    .pt-tabs { display: flex; }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+// Makieta: Grafik w widoku Lista (środa 16 grudnia, OSK Elka Gliwice).
+import Okno from '../wspolne/Okno.astro';
+import Panel from '../wspolne/Panel.astro';
+import Icon from '../wspolne/Icon.astro';
+import { STATUSY, INSTRUKTORZY } from '../wspolne/dane';
+
+const WIERSZE = [
+  { g: '08:00–09:30', typ: 'Jazda', k: 'Anna Kowalska', i: 'tn', kat: 'B', s: 'done' },
+  { g: '09:00–10:30', typ: 'Jazda', k: 'Michał Zieliński', i: 'rk', kat: 'A', s: 'ok' },
+  { g: '10:00–11:30', typ: 'Jazda', k: 'Julia Mazur', i: 'kw', kat: 'B', s: 'ok' },
+  { g: '12:00–13:30', typ: 'Jazda', k: 'Kacper Wiśniewski', i: 'tn', kat: 'B', s: 'mark' },
+  { g: '14:00–15:30', typ: 'Jazda', k: 'Natalia Dąbrowska', i: 'kw', kat: 'B', s: 'wait' },
+  { g: '16:00–18:00', typ: 'Wykład', k: 'Grupa B, grudzień', i: 'tn', kat: 'B', s: 'ok' },
+  { g: '17:00–18:30', typ: 'Jazda', k: 'Oliwia Pawlak', i: 'rk', kat: 'C', s: 'stu' },
+];
+---
+<div class="fn-nosb">
+  <Okno adres="szkola-elka.kursant24.pl/grafik" etykieta="Grafik OSK Elka Gliwice w widoku listy, środa 16 grudnia: siedem zajęć trzech instruktorów z kolorowymi statusami.">
+    <Panel aktywne="Grafik">
+      <div class="main-h">
+        <h3>Grafik</h3>
+        <span class="abtn"><Icon name="hand" size={15} />Kto ma czas</span>
+        <span class="abtn"><Icon name="sparkles" size={15} />Ułóż grafik</span>
+        <span class="abtn pri"><Icon name="plus" size={15} />Dodaj zajęcia</span>
+      </div>
+      <div class="cal-tools">
+        <span class="cal-range">Środa, 16 grudnia</span>
+        <div class="seg"><span>Tydzień</span><span>Dzień</span><span class="on">Lista</span></div>
+      </div>
+      <div class="chips">
+        <span class="chip on">Wszyscy instruktorzy</span>
+        {Object.values(INSTRUKTORZY).map((x) => <span class="chip"><i class="dot" style={`background:${x.kolor}`}></i>{x.imie}</span>)}
+      </div>
+      <ul class="ls">
+        {WIERSZE.map((w) => (
+          <li class="ls-r">
+            <time class="ls-t num">{w.g}</time>
+            <div class="ls-w">
+              <b>{w.k}</b>
+              <span class="ls-m">
+                <Icon name={w.typ === 'Wykład' ? 'cap' : 'car'} size={14} />{w.typ}
+                <i class="dot" style={`background:${INSTRUKTORZY[w.i].kolor}`}></i>{INSTRUKTORZY[w.i].imie}
+                <em>kat. {w.kat}</em>
+              </span>
+            </div>
+            <span class="ls-s" style={`--c:${STATUSY[w.s].kolor}`}>{STATUSY[w.s].nazwa}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="legend">
+        {Object.values(STATUSY).map((s) => <span><i style={`--c:${s.kolor}`}></i>{s.nazwa}</span>)}
+      </div>
+    </Panel>
+  </Okno>
+</div>
+
+<style>
+  .fn-nosb :global(.app) { grid-template-columns: minmax(0, 1fr); }
+  .fn-nosb :global(.side) { display: none; }
+  .fn-nosb :global(.main) { padding: 20px 22px 22px; }
+  .fn-nosb :global(.cal-tools) { flex-wrap: wrap; }
+  @media (max-width: 900px) {
+    .fn-nosb :global(.main) { padding: 14px 12px 16px; }
+  }
+  .ls { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .ls-r { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--line-2); }
+  .ls-r:last-child { border-bottom: 0; }
+  .ls-t { font-weight: 650; font-size: 13px; color: var(--ink); }
+  .ls-w b { display: block; font-weight: 650; font-size: 14px; }
+  .ls-m { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font-size: 12.5px; color: var(--ink-2); }
+  .ls-m :global(svg) { color: var(--ink-3); }
+  .ls-m .dot { margin-left: 6px; }
+  .ls-m em { font-style: normal; margin-left: 6px; padding: 0 6px; border-radius: 6px; background: var(--bg); font-size: 11.5px; font-weight: 600; }
+  .ls-s { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; color: var(--ink); background: color-mix(in srgb, var(--c) 16%, #fff); }
+  .ls-s::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  @media (max-width: 560px) {
+    .ls-r { grid-template-columns: 1fr auto; row-gap: 4px; padding: 11px 12px; }
+    .ls-t { grid-column: 1; grid-row: 1; }
+    .ls-s { grid-column: 2; grid-row: 1; height: 24px; font-size: 11.5px; padding: 0 8px; }
+    .ls-w { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+// Makieta: lista pojazdów szkoły.
+import Icon from '../wspolne/Icon.astro';
+import { POJAZDY } from '../wspolne/dane';
+---
+<div class="ui pj" role="img" aria-label="Pojazdy szkoły: Toyota Yaris SG 4821K kategoria B, Skoda Fabia SG 7305M kategoria B, Honda CB500F SG 1192A kategoria A, MAN TGL SG 6610C kategoria C.">
+  <div class="ui-h"><h3>Pojazdy</h3><span class="muted">{POJAZDY.length} pojazdy</span></div>
+  <ul aria-hidden="true">
+    {POJAZDY.map((p) => (
+      <li>
+        <span class="pj-i"><Icon name="car" size={18} /></span>
+        <div><b>{p.nazwa}</b><small class="num">{p.rej}</small></div>
+        <span class="pill info">kat. {p.kat}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .pj { padding: 0; overflow: hidden; }
+  .pj ul { list-style: none; margin: 0; padding: 0; }
+  .pj li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 13px 18px; border-bottom: 1px solid var(--line-2); }
+  .pj li:last-child { border-bottom: 0; }
+  .pj-i { width: 36px; height: 36px; border-radius: 10px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; }
+  .pj b { display: block; font-weight: 650; font-size: 14.5px; }
+  .pj small { color: var(--ink-2); font-size: 12.5px; }
+</style>

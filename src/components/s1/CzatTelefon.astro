@@ -1,0 +1,43 @@
+---
+// Makieta: czat kursantki z instruktorem, propozycja terminu przyjęta.
+import Telefon from '../wspolne/Telefon.astro';
+import Icon from '../wspolne/Icon.astro';
+import { INSTRUKTORZY, POJAZDY, inicjaly } from '../wspolne/dane';
+
+const tn = INSTRUKTORZY.tn;
+const auto = POJAZDY[0];
+---
+<div class="fn-ph">
+  <Telefon zakladka="Czat" godzina="12:15" rola="kursant" etykieta="Czat kursantki z instruktorem Tomaszem Nowakiem. Instruktor wysyła propozycję jazdy w czwartek 17 grudnia, 14:00–15:30, Toyota Yaris SG 4821K. Kursantka odpisuje „Pasuje, biorę.” i przyjmuje propozycję.">
+    <div class="ph-head">
+      <span class="av" style={`background:color-mix(in srgb,${tn.kolor} 14%,#fff);color:${tn.kolor}`}>{inicjaly(tn.imie)}</span>
+      <div>
+        <h4 class="fn-ph-h">{tn.imie}</h4>
+        <p>Instruktor · OSK Elka Gliwice</p>
+      </div>
+    </div>
+    <div class="ph-body" style="background:var(--bg)">
+      <div class="msgs">
+        <div class="msg them">Dzień dobry, w czwartek zwolniło mi się okienko po południu.</div>
+        <div class="prop is-ok">
+          <div class="prop-h"><Icon name="calendar" size={14} />Propozycja jazdy</div>
+          <div class="prop-t">Czw, 17 grudnia · 14:00–15:30</div>
+          <div class="prop-s">{auto.nazwa} · {auto.rej}</div>
+          <div class="prop-a"><button type="button" tabindex="-1">Odrzuć</button><button type="button" class="yes" tabindex="-1">Przyjmij</button></div>
+          <div class="prop-done"><Icon name="check" size={14} stroke={2.4} />Przyjęta</div>
+        </div>
+        <div class="msg me">Pasuje, biorę.</div>
+        <div class="fn-sys">Anna przyjęła propozycję</div>
+      </div>
+    </div>
+    <div class="ph-input">Napisz wiadomość<i><Icon name="send" size={15} /></i></div>
+  </Telefon>
+</div>
+
+<style>
+  .fn-ph { display: flex; justify-content: center; }
+  .fn-ph-h { font-size: 17px; letter-spacing: -0.03em; }
+  .fn-ph :global(.ph-head) .fn-ph-h + p { font-size: 12px; }
+  .fn-ph :global(.prop-t) { font-size: 14px; white-space: nowrap; }
+  .fn-sys { align-self: center; margin-top: 4px; padding: 4px 10px; border-radius: 999px; background: #e6eaf2; color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+</style>
