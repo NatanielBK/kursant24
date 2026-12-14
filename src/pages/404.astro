@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="Nie ma takiej strony · kursant24" description="Tej strony nie ma. Wróć na stronę główną kursant24.">
+  <section class="phero" style="min-height:60vh">
+    <div class="wrap">
+      <p class="eyebrow">Błąd 404</p>
+      <h1>Tej strony nie ma</h1>
+      <p class="phero-lead" style="margin-top:16px">Możliwe, że adres się zmienił. Zacznij od strony głównej albo napisz do nas.</p>
+      <div class="hero-cta" style="margin-top:28px">
+        <a class="btn btn-primary" href={base}>Strona główna</a>
+        <a class="btn btn-ghost" href={`${base}kontakt/`}>Kontakt</a>
+      </div>
+    </div>
+  </section>
+</Layout>
