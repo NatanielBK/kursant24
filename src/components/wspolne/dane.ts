@@ -1,14 +1,23 @@
-// Wspólne dane demonstracyjne (OSK Elka Gliwice) i stałe strony.
+// Wspólne dane demonstracyjne (Szkoła ABC, szkoła wymyślona) i stałe strony.
 // Używaj ich na wszystkich podstronach, żeby makiety były spójne.
 
 export const DEMO = 'https://demo.kursant24.pl';
 export const MAIL = 'kontakt@kursant24.pl';
 
+/** Twórcy kursant24 (dane jak na v7/v9). */
+export const TWORCY = [
+  { imie: 'Nataniel Bujak', tel: '695 472 572', mail: 'nataniel@kursant24.pl' },
+  { imie: 'Bartłomiej Ganszczyk', tel: '519 301 939', mail: 'bartlomiej@kursant24.pl' },
+];
+
+/** Adnotacja przy makietach: szkoła i dane są wymyślone. */
+export const FIKCJA = 'Szkoła ABC oraz wszystkie osoby i dane widoczne na makietach są przykładowe i wymyślone.';
+
 export const SZKOLA = {
-  nazwa: 'OSK Elka Gliwice',
-  podpis: 'SZKOŁA JAZDY · GLIWICE',
-  adres: 'szkola-elka.kursant24.pl',
-  subdomena: 'szkola-elka',
+  nazwa: 'Szkoła ABC',
+  podpis: 'SZKOŁA JAZDY · PRZYKŁAD',
+  adres: 'szkola-abc.kursant24.pl',
+  subdomena: 'szkola-abc',
 };
 
 /** Nawigacja. Header pokazuje tylko te podstrony, których plik istnieje w src/pages. */

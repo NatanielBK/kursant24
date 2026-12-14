@@ -20,14 +20,14 @@ const MINI = [
 ];
 let ni = 0;
 ---
-<Layout title="kursant24 · aplikacja do prowadzenia szkoły jazdy" description="Grafik jazd, kursanci, płatności i czat z kursantami w jednej aplikacji dla OSK. Każda szkoła dostaje osobny serwer i własny adres, np. szkola-elka.kursant24.pl.">
+<Layout title="kursant24 · aplikacja do prowadzenia szkoły jazdy" description="Grafik jazd, kursanci, płatności i czat z kursantami w jednej aplikacji dla OSK. Każda szkoła dostaje osobny serwer i własny adres, np. szkola-abc.kursant24.pl.">
 
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <p class="addr"><Icon name="globe" size={16} /> Twoja szkoła pod adresem <code>szkola-elka.kursant24.pl</code></p>
+        <p class="addr"><Icon name="globe" size={16} /> Twoja szkoła pod adresem <code>szkola-abc.kursant24.pl</code></p>
         <h1>Cała szkoła jazdy w&nbsp;jednym grafiku</h1>
       </div>
       <div>
@@ -40,9 +40,10 @@ let ni = 0;
     </div>
 
     <div class="hero-stage">
-      <Okno adres="szkola-elka.kursant24.pl/grafik" zamkniete={false} etykieta="Panel właściciela kursant24: grafik tygodnia szkoły OSK Elka Gliwice z jazdami trzech instruktorów.">
+      <Okno adres="szkola-abc.kursant24.pl/grafik" zamkniete={false} etykieta="Panel właściciela kursant24: grafik tygodnia Szkoły ABC z jazdami trzech instruktorów.">
         <Panel aktywne="Grafik"><GrafikTydzien /></Panel>
       </Okno>
+      <p class="fikcja-pod">Na makietach: Szkoła ABC, szkoła wymyślona na potrzeby prezentacji.</p>
     </div>
   </div>
 </section>
@@ -51,7 +52,7 @@ let ni = 0;
 <section class="sec" id="jak-dziala">
   <div class="wrap">
     <div class="sec-h rv">
-      <h2>Jeden czwartek w&nbsp;OSK Elka</h2>
+      <h2>Jeden czwartek w&nbsp;Szkole ABC</h2>
       <p>Cztery role, jedna aplikacja. Każdy widzi tylko to, czego potrzebuje do swojej pracy.</p>
     </div>
     <ol class="day rv">
@@ -295,9 +296,9 @@ let ni = 0;
       <div class="rv">
         <div class="dia" role="img" aria-label="Schemat: każda szkoła ma własny adres, który prowadzi do jej własnego serwera z osobną bazą danych.">
           <div class="dia-row main-row">
-            <div class="dia-a"><b>OSK Elka Gliwice</b><code>szkola-elka.kursant24.pl</code></div>
+            <div class="dia-a"><b>Szkoła ABC</b><code>szkola-abc.kursant24.pl</code></div>
             <div class="dia-line"></div>
-            <div class="dia-s"><span class="ic"><Icon name="server" size={18} /></span><div><b>Serwer szkoły Elka</b><small>własna baza danych</small></div></div>
+            <div class="dia-s"><span class="ic"><Icon name="server" size={18} /></span><div><b>Serwer Szkoły ABC</b><small>własna baza danych</small></div></div>
           </div>
           <div class="dia-row">
             <div class="dia-a"><b>Twoja szkoła</b><code>szkola-twoja.kursant24.pl</code></div>

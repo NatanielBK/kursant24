@@ -1,27 +1,46 @@
 ---
 import Logo from './Logo.astro';
-import { NAWIGACJA, DEMO, MAIL } from './dane';
+import Icon from './Icon.astro';
+import { NAWIGACJA, DEMO, MAIL, TWORCY, FIKCJA } from './dane';
 
 const base = import.meta.env.BASE_URL;
 const strony = Object.keys(import.meta.glob('/src/pages/**/*.astro'));
 const istnieje = (s: string) => strony.some((p) => p === `/src/pages/${s}.astro` || p === `/src/pages/${s}/index.astro`);
 const linki = NAWIGACJA.filter((l) => istnieje(l.sciezka));
+const telHref = (t: string) => `tel:+48${t.replace(/\s/g, '')}`;
 ---
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-in">
+    <div class="foot-grid">
       <div class="foot-brand">
         <Logo />
         <p>Aplikacja do prowadzenia szkoły jazdy. Tworzy NBK Projects.</p>
+        <a class="foot-mail" href={`mailto:${MAIL}`}><Icon name="mail" size={16} />{MAIL}</a>
       </div>
-      <nav aria-label="Stopka">
+
+      <div class="foot-col foot-kontakt">
+        <h2>Kontakt</h2>
+        <ul>
+          {TWORCY.map((o) => (
+            <li>
+              <strong>{o.imie}</strong>
+              <a href={telHref(o.tel)}><Icon name="phone" size={15} />{o.tel}</a>
+              <a href={`mailto:${o.mail}`}><Icon name="mail" size={15} />{o.mail}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <nav class="foot-col" aria-label="Stopka">
+        <h2>Strona</h2>
         <a href={base}>Strona główna</a>
         {linki.map((l) => <a href={`${base}${l.sciezka}/`}>{l.tytul}</a>)}
         {istnieje('kontakt') && <a href={`${base}kontakt/`}>Kontakt</a>}
-        <a href={DEMO} rel="noopener">Demo</a>
-        <a href={`mailto:${MAIL}`}>{MAIL}</a>
+        <a href={DEMO} rel="noopener">Demo aplikacji</a>
       </nav>
     </div>
+
+    <p class="foot-fikcja">{FIKCJA}</p>
     <div class="foot-b"><span>© 2026 NBK Projects</span><span>kursant24.pl</span></div>
   </div>
 </footer>
