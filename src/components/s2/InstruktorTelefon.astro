@@ -1,0 +1,71 @@
+---
+// Telefon instruktora: ekran „Dziś” z jazdą do oznaczenia i listą jazd.
+import Telefon from '../wspolne/Telefon.astro';
+import Icon from '../wspolne/Icon.astro';
+import { SZKOLA, STATUSY, inicjaly } from '../wspolne/dane';
+
+const lista = [
+  { godz: '08:00–09:30', kursant: 'Anna Kowalska', status: 'done' },
+  { godz: '15:00–16:30', kursant: 'Julia Mazur', status: 'ok' },
+  { godz: '17:00–18:30', kursant: 'Natalia Dąbrowska', status: 'wait' },
+];
+---
+<Telefon rola="instruktor" zakladka="Start" etykieta="Aplikacja instruktora, ekran Dziś: jazda 12:00–13:30 z Kacprem Wiśniewskim czeka na oznaczenie obecności, pod spodem pozostałe jazdy dnia">
+  <div class="ph-head">
+    <div>
+      <h4>Cześć, Tomasz!</h4>
+      <p>{SZKOLA.nazwa}</p>
+    </div>
+    <span class="rb"><Icon name="bell" size={18} /><i></i></span>
+  </div>
+  <div class="ph-body">
+    <div class="it-mark">
+      <span class="st-pill" style={`--c:${STATUSY.mark.kolor}`}><i></i>{STATUSY.mark.nazwa}</span>
+      <time class="num">12:00–13:30</time>
+      <b>Kacper Wiśniewski</b>
+      <small>Toyota Yaris</small>
+      <div class="it-btns">
+        <span class="abtn">Nieobecny</span>
+        <span class="abtn pri">Obecny</span>
+      </div>
+    </div>
+    <div class="it-list">
+      {lista.map((r) => (
+        <div class="it-row">
+          <span class="av">{inicjaly(r.kursant)}</span>
+          <div>
+            <b>{r.kursant}</b>
+            <small class="num">{r.godz}</small>
+          </div>
+          <span class="it-st" style={`--c:${STATUSY[r.status].kolor}`}>
+            {r.status === 'done' && <Icon name="check" size={13} stroke={2.6} />}
+            {r.status !== 'done' && <i></i>}
+            {STATUSY[r.status].nazwa}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</Telefon>
+
+<style>
+  .it-mark { background: #fff; border-radius: 18px; padding: 14px; border: 2px solid var(--st-mark); display: grid; gap: 2px; }
+  .it-mark .st-pill { justify-self: start; margin-bottom: 6px; }
+  .it-mark time { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+  .it-mark b { font-size: 15px; font-weight: 700; }
+  .it-mark small { color: var(--ink-2); font-size: 13px; }
+  .it-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .it-btns .abtn { justify-content: center; height: 38px; }
+  .it-label { font-size: 12px; font-weight: 650; color: var(--ink-3); margin: 4px 2px 0; }
+  .it-list { background: #fff; border-radius: 18px; overflow: hidden; }
+  .it-row { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line-2); }
+  .it-row:last-child { border-bottom: 0; }
+  .it-row .av { width: 30px; height: 30px; font-size: 11px; grid-row: 1 / 3; }
+  .it-row b { display: block; font-size: 13.5px; font-weight: 650; }
+  .it-row small { color: var(--ink-2); font-size: 12px; }
+  .it-st { grid-column: 2; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .it-st i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .it-st :global(svg) { color: #15803d; }
+  .it-row > div { grid-column: 2; }
+  .it-row .av { grid-row: 1 / 3; }
+</style>

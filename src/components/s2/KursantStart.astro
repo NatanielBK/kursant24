@@ -1,0 +1,63 @@
+---
+// Telefon kursanta: ekran Start (najbliższa jazda, postęp godzin, płatności, porada).
+import Telefon from '../wspolne/Telefon.astro';
+import Icon from '../wspolne/Icon.astro';
+import { SZKOLA } from '../wspolne/dane';
+---
+<Telefon rola="kursant" zakladka="Start" etykieta="Aplikacja kursanta, ekran Start: najbliższa jazda w czwartek 17 grudnia 14:00–15:30, postęp 18 z 30 godzin, wpłacono 2 400 zł z 3 600 zł, porada na dziś">
+  <div class="ph-head ks-head">
+    <span class="rb ks-menu"><Icon name="menu" size={18} /></span>
+    <div>
+      <h4>Cześć, Anna!</h4>
+      <p>{SZKOLA.nazwa}</p>
+    </div>
+    <span class="rb"><Icon name="bell" size={18} /><i></i></span>
+  </div>
+  <div class="ph-body">
+    <div class="ph-card ks-next">
+      <span class="ks-k">Najbliższa jazda</span>
+      <b>Czw, 17 grudnia · 14:00–15:30</b>
+      <small>Tomasz Nowak · Toyota Yaris</small>
+    </div>
+    <div class="ph-card ks-prog">
+      <div class="ring" style="--p:60"><div><span><b>18/30</b><small>h</small></span></div></div>
+      <div>
+        <span class="ks-k">Postęp jazd</span>
+        <b>Zajęcia praktyczne</b>
+        <small>Zostało 12 h jazd.</small>
+      </div>
+    </div>
+    <div class="ph-card ks-pay">
+      <span class="ks-k">Płatności</span>
+      <b>Wpłacono 2 400 zł z 3 600 zł</b>
+      <div class="bar"><i style="width:66%"></i></div>
+      <span class="pill info ks-rata">Rata 2 z 3 do 20.12</span>
+    </div>
+    <div class="ks-tip">
+      <span class="ks-k">PORADA NA DZIŚ</span>
+      <p>Przyjdź 5 minut wcześniej, żeby złapać oddech i nie wchodzić do auta w pośpiechu.</p>
+    </div>
+  </div>
+</Telefon>
+
+<style>
+  .ks-head { gap: 10px; }
+  .ks-head .rb { margin-left: 0; flex: none; }
+  .ks-head .rb:last-child { margin-left: auto; }
+  .ks-k { display: block; font-size: 11.5px; font-weight: 650; color: var(--ink-3); letter-spacing: .02em; }
+  .ks-next, .ks-pay { display: grid; gap: 2px; padding: 12px 14px; }
+  .ks-next b, .ks-pay b { font-size: 14.5px; font-weight: 700; letter-spacing: -0.015em; }
+  .ks-next small { color: var(--ink-2); font-size: 13px; }
+  .ks-prog { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 14px; }
+  .ks-prog .ring { width: 76px; height: 76px; }
+  .ks-prog .ring > div { width: 60px; height: 60px; }
+  .ks-prog .ring b { font-size: 16px; }
+  .ks-prog .ring small { font-size: 11px; }
+  .ks-prog b { display: block; font-size: 14.5px; font-weight: 700; }
+  .ks-prog small { color: var(--ink-2); font-size: 13px; }
+  .ks-pay .bar { margin: 6px 0 4px; }
+  .ks-rata { justify-self: start; height: 22px; font-size: 11.5px; }
+  .ks-tip { background: var(--blue-50); border-radius: 18px; padding: 12px 14px; }
+  .ks-tip .ks-k { color: var(--blue); }
+  .ks-tip p { font-size: 13px; color: var(--ink); margin-top: 3px; line-height: 1.4; }
+</style>

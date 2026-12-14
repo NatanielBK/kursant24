@@ -1,0 +1,213 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/wspolne/Icon.astro';
+import Pulpit from '../components/s2/Pulpit.astro';
+import InstruktorTelefon from '../components/s2/InstruktorTelefon.astro';
+import PodpisTelefon from '../components/s2/PodpisTelefon.astro';
+import KursantStart from '../components/s2/KursantStart.astro';
+import BlokCTA from '../components/s2/BlokCTA.astro';
+import { DEMO } from '../components/wspolne/dane';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const role = [
+  { id: 'wlasciciel', nazwa: 'Właściciel' },
+  { id: 'instruktor', nazwa: 'Instruktor' },
+  { id: 'kursant', nazwa: 'Kursant' },
+];
+const zakladki = [
+  ['Start', 'najbliższa jazda i postęp'],
+  ['Grafik', 'jazdy i zaznaczanie wolnych godzin'],
+  ['Czat', 'rozmowy ze szkołą i instruktorem'],
+  ['Szkoła', 'informacje i ogłoszenia szkoły'],
+  ['Profil', 'dane i ustawienia konta'],
+];
+---
+<Layout title="Jak działa kursant24: właściciel, instruktor, kursant" description="Właściciel prowadzi szkołę w panelu, instruktor ma grafik i e-kartę w telefonie, kursant zaznacza wolne godziny i przyjmuje terminy. Zobacz, jak to wygląda.">
+
+  <!-- 2.1 HERO -->
+  <section class="jd-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Okruszki">
+        <a href={base}>kursant24</a><span aria-hidden="true">/</span><span aria-current="page">Jak to działa</span>
+      </nav>
+      <div class="jd-hero-in">
+        <p class="eyebrow">Jak to działa</p>
+        <h1>Jedna aplikacja. Każdy w&nbsp;szkole widzi to, czego potrzebuje.</h1>
+        <p class="jd-lead">Ty i menedżer prowadzicie szkołę w panelu. Instruktor i kursant korzystają z aplikacji na telefonie albo w przeglądarce. Wszyscy logują się na adresie Twojej szkoły.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- przełącznik ról: sticky pod headerem -->
+  <div class="jd-segbar">
+    <div class="wrap">
+      <nav class="jd-seg" aria-label="Przejdź do roli" id="jd-seg">
+        {role.map((r) => <a href={`#${r.id}`} data-for={r.id}>{r.nazwa}</a>)}
+      </nav>
+    </div>
+  </div>
+
+  <!-- 2.2 WŁAŚCICIEL I MENEDŻER -->
+  <section class="sec jd-sec jd-own" id="wlasciciel">
+    <div class="wrap split">
+      <div class="copy rv">
+        <p class="eyebrow">Właściciel i menedżer</p>
+        <h2>Rano widzisz, co wymaga uwagi</h2>
+        <p>Pulpit zaczyna dzień od czterech liczb: aktywni kursanci, jazdy w tym tygodniu, zaległe płatności i nadchodzące egzaminy. Menedżer pracuje w tym samym panelu, więc nie musisz robić wszystkiego sam.</p>
+        <h3 class="jd-list-h">Co robisz w panelu</h3>
+        <ul class="facts jd-facts">
+          <li><Icon name="check" size={18} /><span>Układasz i zmieniasz grafik, ręcznie albo przyciskiem „Ułóż grafik”.</span></li>
+          <li><Icon name="check" size={18} /><span>Dodajesz kursantów i dajesz im kod do logowania.</span></li>
+          <li><Icon name="check" size={18} /><span>Dodajesz należności i potwierdzasz wpłaty.</span></li>
+          <li><Icon name="check" size={18} /><span>Zarządzasz instruktorami, pojazdami, kontami i ogłoszeniami.</span></li>
+        </ul>
+      </div>
+      <div class="jd-bleed rv"><Pulpit /></div>
+    </div>
+  </section>
+
+  <!-- 2.3 INSTRUKTOR -->
+  <section class="sec sec-bg jd-sec" id="instruktor">
+    <div class="wrap split rev">
+      <div class="copy rv">
+        <p class="eyebrow">Instruktor</p>
+        <h2>Swój grafik w telefonie, e-karta po każdej jeździe</h2>
+        <p>Instruktor loguje się na adresie szkoły i widzi swoje jazdy na dziś. Po jeździe oznacza obecność i podpisuje e-kartę razem z kursantem. Z kursantami pisze w czacie aplikacji.</p>
+        <ul class="facts">
+          <li><Icon name="check" size={18} /><span>Każda jazda ma status, więc widać, co jeszcze trzeba oznaczyć.</span></li>
+          <li><Icon name="check" size={18} /><span>Obecność albo nieobecność oznacza jednym dotknięciem.</span></li>
+          <li><Icon name="check" size={18} /><span>Kursant widzi swoje wyjeżdżone godziny we własnej aplikacji.</span></li>
+        </ul>
+      </div>
+      <div class="jd-phones rv">
+        <InstruktorTelefon />
+        <div class="jd-phone2"><PodpisTelefon /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.4 KURSANT -->
+  <section class="sec jd-sec" id="kursant">
+    <div class="wrap split">
+      <div class="copy rv">
+        <p class="eyebrow">Kursant</p>
+        <h2>Kursant ma cały kurs w telefonie</h2>
+        <p>Kursant loguje się kodem, który dostaje od szkoły. Nie zakłada konta sam i nie wymyśla hasła przy biurku.</p>
+        <p>Na ekranie Start widzi najbliższą jazdę, postęp godzin i płatności. Sam zaznacza, kiedy może jeździć, przyjmuje propozycje terminów i pisze do instruktora.</p>
+        <dl class="jd-tabs" aria-label="Zakładki aplikacji kursanta">
+          {zakladki.map(([n, o]) => (
+            <div class="jd-tab"><dt>{n}</dt><dd>{o}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div class="jd-ks rv"><KursantStart /></div>
+    </div>
+  </section>
+
+  <!-- 2.5 JAK TO SIĘ ŁĄCZY -->
+  <section class="sec sec-bg" id="przeplyw">
+    <div class="wrap">
+      <div class="sec-h rv"><h2>Jedna jazda, trzy osoby, zero telefonów</h2></div>
+      <ol class="jd-steps rv">
+        <li><p><strong>Kursant</strong> zaznacza w aplikacji: czwartek, 14:00–18:00.</p></li>
+        <li><p><strong>Ty</strong> klikasz „Ułóż automatycznie”. Jazda 14:00–15:30 z Tomaszem Nowakiem trafia do grafiku.</p></li>
+        <li><p><strong>Instruktor</strong> widzi ją w swoim telefonie. Kursant dostaje termin w aplikacji.</p></li>
+        <li><p><strong>Po jeździe</strong> instruktor i Anna podpisują e-kartę jazd w aplikacji.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 2.6 CTA -->
+  <BlokCTA id="demo" tytul="Pokażemy to na żywo, w roli, która Cię interesuje" glowny={{ etykieta: 'Zobacz demo', href: DEMO, zewnetrzny: true }} drugi={{ etykieta: 'Umów prezentację', href: `${base}kontakt/` }}>
+    W demo zalogujesz się jako kursantka, instruktor, menedżer albo właściciel, bez hasła.
+  </BlokCTA>
+</Layout>
+
+<script>
+  const seg = document.getElementById('jd-seg');
+  if (seg) {
+    const links = Array.from(seg.querySelectorAll<HTMLAnchorElement>('a[data-for]'));
+    const set = (id: string) => links.forEach((a) => {
+      const on = a.dataset.for === id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    const targets = links.map((a) => document.getElementById(a.dataset.for!)).filter(Boolean) as HTMLElement[];
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => { if (e.isIntersecting) set(e.target.id); });
+      }, { rootMargin: '-35% 0px -60% 0px' });
+      targets.forEach((t) => io.observe(t));
+    }
+    links.forEach((a) => a.addEventListener('click', () => set(a.dataset.for!)));
+  }
+</script>
+
+<style>
+  .eyebrow { font-size: 13px; font-weight: 650; color: var(--blue); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; }
+
+  /* 2.1 hero */
+  .jd-hero { padding: 56px 0 28px; background: #fff; }
+  .jd-hero-in { max-width: 760px; }
+  .jd-hero h1 { font-size: clamp(36px, 6vw, 64px); letter-spacing: -0.045em; line-height: 1.02; }
+  .jd-lead { margin-top: 22px; font-size: clamp(17px, 1.5vw, 19px); color: var(--ink-2); max-width: 56ch; }
+
+  /* przełącznik ról */
+  .jd-segbar { position: sticky; top: 68px; z-index: 40; padding: 10px 0 14px; background: rgba(255,255,255,.92); }
+  @supports (backdrop-filter: blur(1px)) { .jd-segbar { background: rgba(255,255,255,.8); backdrop-filter: saturate(1.6) blur(14px); } }
+  .jd-seg { display: inline-flex; padding: 4px; gap: 2px; background: #EAEFF7; border-radius: 12px; }
+  .jd-seg a { padding: 9px 22px; border-radius: 9px; text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: 15px; transition: background-color .18s, color .18s; }
+  .jd-seg a:hover { color: var(--ink); }
+  .jd-seg a.on { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+  @media (max-width: 600px) {
+    .jd-hero { padding: 32px 0 20px; }
+    .jd-seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+    .jd-seg a { padding: 10px 4px; text-align: center; font-size: 14.5px; }
+  }
+
+  .jd-sec { scroll-margin-top: 130px; }
+  #przeplyw, #demo { scroll-margin-top: 90px; }
+  .jd-sec .eyebrow { margin-bottom: 14px; }
+  .jd-list-h { margin-top: 30px; font-size: 17px; letter-spacing: -0.02em; }
+  .jd-list-h + .jd-facts { margin-top: 12px; }
+
+  /* 2.2 makieta wychodzi poza prawą krawędź */
+  .jd-own { overflow: hidden; }
+  .jd-bleed { min-width: 0; width: calc(100% + 120px); }
+  @media (max-width: 960px) { .jd-bleed { width: 100%; } }
+
+  /* 2.3 dwa telefony */
+  .jd-phones { display: flex; gap: 24px; justify-content: center; align-items: flex-start; }
+  .jd-phone2 { margin-top: 48px; }
+  @media (max-width: 700px) {
+    .jd-phones { flex-direction: column; align-items: center; gap: 32px; }
+    .jd-phone2 { margin-top: 0; }
+  }
+
+  /* 2.4 kursant */
+  .jd-ks { display: flex; justify-content: center; }
+  .jd-tabs { margin-top: 28px; display: grid; border-top: 1px solid var(--line); }
+  .jd-tab { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .jd-tab dt { justify-self: start; padding: 3px 10px; border-radius: 999px; background: var(--blue-50); color: var(--blue); font-size: 13px; font-weight: 700; }
+  .jd-tab dd { color: var(--ink-2); font-size: 15.5px; }
+  .jd-tab dd::first-letter { text-transform: uppercase; }
+
+  /* 2.5 kroki */
+  .jd-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: k; list-style: none; padding: 0; margin: 0; }
+  .jd-steps li { position: relative; padding: 0 28px 0 0; counter-increment: k; }
+  .jd-steps li::before {
+    content: counter(k); position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px;
+    border-radius: 50%; background: var(--blue); color: #fff; font-weight: 750; font-size: 15px;
+  }
+  .jd-steps li::after { content: ''; position: absolute; top: 15px; left: 32px; right: 0; height: 2px; background: var(--line); }
+  .jd-steps li:last-child::after { display: none; }
+  .jd-steps p { margin-top: 18px; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+  .jd-steps strong { color: var(--ink); font-weight: 700; }
+  @media (max-width: 900px) {
+    .jd-steps { grid-template-columns: 1fr; }
+    .jd-steps li { display: grid; grid-template-columns: 32px 1fr; column-gap: 16px; padding: 0 0 28px; }
+    .jd-steps li:last-child { padding-bottom: 0; }
+    .jd-steps li::after { top: 36px; bottom: -4px; left: 15px; right: auto; width: 2px; height: auto; }
+    .jd-steps p { margin-top: 4px; }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+// Makieta pulpitu właściciela: okno przeglądarki + panel (menu boczne) + 4 liczby + karta „Dziś”.
+import Okno from '../wspolne/Okno.astro';
+import Panel from '../wspolne/Panel.astro';
+import { SZKOLA, WLASCICIEL, STATUSY, INSTRUKTORZY, inicjaly } from '../wspolne/dane';
+
+const kafle = [
+  { ikona: 'users', etykieta: 'Aktywni kursanci', wartosc: '42', dod: '' },
+  { ikona: 'calendar', etykieta: 'Jazdy w tym tygodniu', wartosc: '96', dod: '' },
+  { ikona: 'wallet', etykieta: 'Zaległe płatności', wartosc: '1 600 zł', dod: '2 kursantów', zle: true },
+  { ikona: 'file', etykieta: 'Nadchodzące egzaminy', wartosc: '5', dod: '' },
+];
+const dzis = [
+  { godz: '08:00', kursant: 'Anna Kowalska', instr: 'tn', status: 'done' },
+  { godz: '12:00', kursant: 'Kacper Wiśniewski', instr: 'tn', status: 'mark' },
+  { godz: '14:00', kursant: 'Natalia Dąbrowska', instr: 'kw', status: 'wait' },
+  { godz: '17:00', kursant: 'Oliwia Pawlak', instr: 'rk', status: 'stu' },
+];
+const skrot = (k: string) => `${INSTRUKTORZY[k].imie.split(' ')[0][0]}. ${INSTRUKTORZY[k].imie.split(' ')[1]}`;
+---
+<Okno adres={`${SZKOLA.adres}/pulpit`} etykieta="Pulpit właściciela: liczba aktywnych kursantów, jazdy w tym tygodniu, zaległe płatności, nadchodzące egzaminy i lista jazd na dziś">
+  <Panel aktywne="Pulpit">
+    <div class="pu-h">
+      <div>
+        <h3>Dzień dobry, {WLASCICIEL.imie.split(' ')[0]}</h3>
+        <p>Środa, 16 grudnia</p>
+      </div>
+      <span class="av pu-av">{WLASCICIEL.skrot}</span>
+    </div>
+
+    <div class="pay-tiles pu-tiles">
+      {kafle.map((k) => (
+        <div class="tile">
+          <small>{k.etykieta}</small>
+          <b class:list={[{ bad: k.zle }]}>{k.wartosc}</b>
+          <span class:list={[{ bad: k.zle }]}>{k.dod || ' '}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="ui">
+      <div class="ui-h"><h3>Dziś</h3><span class="muted">4 jazdy</span></div>
+      {dzis.map((r) => (
+        <div class="pu-row">
+          <time class="num">{r.godz}</time>
+          <span class="av" style={`background:color-mix(in srgb, ${INSTRUKTORZY[r.instr].kolor} 16%, #fff);color:var(--ink)`}>{inicjaly(r.kursant)}</span>
+          <div class="pu-who"><b>{r.kursant}</b><small>{skrot(r.instr)}</small></div>
+          <span class="st-pill" style={`--c:${STATUSY[r.status].kolor}`}><i></i>{STATUSY[r.status].nazwa}</span>
+        </div>
+      ))}
+    </div>
+  </Panel>
+</Okno>
+
+<style>
+  .pu-h { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .pu-h h3 { font-size: 24px; letter-spacing: -0.035em; }
+  .pu-h p { color: var(--ink-2); font-size: 13.5px; }
+  .pu-av { margin-left: auto; width: 38px; height: 38px; background: var(--blue); color: #fff; }
+  .pu-tiles { margin-bottom: 14px; gap: 10px; }
+  .pu-tiles .tile { padding: 14px; }
+  .pu-tiles .tile small { display: block; font-size: 12.5px; min-height: 34px; line-height: 1.3; }
+  .pu-tiles .tile b { font-size: 26px; white-space: nowrap; }
+  .pu-tiles .tile b.bad, .pu-tiles .tile span.bad { color: #b91c1c; }
+  .pu-row { display: grid; grid-template-columns: 48px 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line-2); }
+  .pu-row:last-child { border-bottom: 0; }
+  .pu-row time { font-weight: 700; color: var(--ink-2); }
+  .pu-who b { display: block; font-weight: 650; }
+  .pu-who small { color: var(--ink-2); font-size: 12.5px; }
+  @media (max-width: 900px) {
+    .pu-h h3 { font-size: 21px; }
+    .pu-tiles .tile b { font-size: 24px; }
+  }
+  @media (max-width: 560px) {
+    .pu-row { grid-template-columns: 42px 30px minmax(0, 1fr); padding: 12px 14px; row-gap: 6px; }
+    .pu-row .av { width: 30px; height: 30px; font-size: 11px; }
+    .pu-row .st-pill { grid-column: 2 / -1; justify-self: start; }
+  }
+</style>
