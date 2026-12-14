@@ -1,0 +1,164 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/wspolne/Icon.astro';
+import LogowanieSzkoly from '../components/wspolne/LogowanieSzkoly.astro';
+import SchematInstancji from '../components/s2/SchematInstancji.astro';
+import BlokCTA from '../components/s2/BlokCTA.astro';
+import { DEMO, MAIL, SZKOLA } from '../components/wspolne/dane';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Layout title="Własny serwer i adres dla Twojej szkoły | kursant24" description="Każda szkoła dostaje osobną instancję aplikacji i własny adres szkola-nazwa.kursant24.pl. Dane kursantów nie leżą razem z danymi innych szkół.">
+
+  <!-- 3.1 HERO -->
+  <section class="phero bz-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Okruszki">
+        <a href={base}>kursant24</a><span aria-hidden="true">/</span><span aria-current="page">Bezpieczeństwo</span>
+      </nav>
+      <div class="bz-hero-grid">
+        <div>
+          <p class="eyebrow">Bezpieczeństwo</p>
+          <h1>Twoja szkoła ma własny serwer i&nbsp;własny adres</h1>
+          <p class="phero-lead bz-lead">Każda szkoła dostaje osobną instancję aplikacji. Dane Twoich kursantów nie leżą w jednej bazie z danymi innych szkół.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href={`${base}kontakt/`}>Umów prezentację</a>
+            <a class="btn btn-ghost" href={DEMO} target="_blank" rel="noopener">Zobacz demo <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+        <div class="bz-hero-win rv"><LogowanieSzkoly tryb="kod" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.2 SCHEMAT -->
+  <section class="sec" id="instancja">
+    <div class="wrap">
+      <div class="sec-h bz-sech rv">
+        <h2>Osobna instancja dla każdej szkoły</h2>
+        <p>Każda szkoła ma swoją instancję aplikacji ze swoimi danymi: kursantami, płatnościami, grafikiem i dokumentami. Twoja szkoła nie dzieli bazy danych z innymi szkołami.</p>
+      </div>
+      <SchematInstancji />
+    </div>
+  </section>
+
+  <!-- 3.3 WŁASNY ADRES -->
+  <section class="sec sec-bg" id="adres">
+    <div class="wrap split">
+      <div class="copy rv">
+        <h2>Kursanci logują się na adresie z&nbsp;nazwą Twojej szkoły</h2>
+        <p>Dostajesz adres w rodzaju szkola-twojanazwa.kursant24.pl. Na ekranie logowania jest logo i&nbsp;nazwa Twojej szkoły. Tak działa nasze demo: demo.kursant24.pl.</p>
+        <ul class="facts">
+          <li><Icon name="check" size={18} /><span>Link do logowania możesz dać na swojej stronie i&nbsp;w&nbsp;umowie z&nbsp;kursantem.</span></li>
+          <li><Icon name="check" size={18} /><span>Kursant od pierwszego dnia widzi, że to aplikacja Twojej szkoły.</span></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <figure class="bz-addr" role="img" aria-label={`Pasek adresu przeglądarki z adresem ${SZKOLA.adres}`}>
+          <div class="bz-addr-bar" aria-hidden="true">
+            <Icon name="lock" size={22} stroke={2} />
+            <span class="bz-addr-t"><span class="g">szkola-</span><b>elka</b><span class="g">.kursant24.pl</span></span>
+          </div>
+          <figcaption aria-hidden="true">Przykład: {SZKOLA.nazwa}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.4 DOSTĘP -->
+  <section class="sec" id="dostep">
+    <div class="wrap split">
+      <div class="copy rv">
+        <h2>Każdy ma swoje konto i&nbsp;swoją rolę</h2>
+        <p>Właściciel, menedżer, instruktor i&nbsp;kursant logują się na własne konta. Kursant dostaje kod ze szkoły. Gdy zapomni hasła, szkoła daje mu nowy kod dostępu.</p>
+      </div>
+      <div class="rv">
+        <table class="bz-roles">
+          <caption class="sr">Role w aplikacji i sposób logowania</caption>
+          <thead><tr><th scope="col">Rola</th><th scope="col">Logowanie</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Właściciel</th><td>Własne konto (login i hasło)</td></tr>
+            <tr><th scope="row">Menedżer</th><td>Własne konto (login i hasło)</td></tr>
+            <tr><th scope="row">Instruktor</th><td>Własne konto (login i hasło)</td></tr>
+            <tr><th scope="row">Kursant</th><td>Własne konto, dostęp kodem ze szkoły</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.5 RODO -->
+  <section class="sec sec-bg bz-rodo-sec" id="rodo">
+    <div class="wrap split">
+      <div class="copy rv">
+        <h2>Umowa powierzenia danych w&nbsp;aplikacji</h2>
+        <p>Twoja szkoła jest administratorem danych kursantów. My przetwarzamy je na Twoje zlecenie, na podstawie umowy powierzenia przetwarzania danych. Umowę masz w aplikacji.</p>
+      </div>
+      <div class="rv">
+        <div class="bz-doc" aria-hidden="true">
+          <span class="bz-doc-ic"><Icon name="file" size={26} /></span>
+          <div class="bz-doc-t">
+            <b>Umowa powierzenia przetwarzania danych</b>
+            <small>{SZKOLA.nazwa} · kursant24</small>
+          </div>
+          <span class="abtn">Otwórz</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.6 PYTANIA -->
+  <BlokCTA id="pytania" tytul="Masz pytania o dane?" glowny={{ etykieta: 'Przejdź do FAQ', href: `${base}faq/#dane` }} drugi={{ etykieta: 'Umów prezentację', href: `${base}kontakt/` }}>
+    Zapytaj na prezentacji albo napisz na <a href={`mailto:${MAIL}`}>{MAIL}</a>. Częste pytania zebraliśmy w FAQ.
+  </BlokCTA>
+</Layout>
+
+<style>
+  .eyebrow { font-size: 13px; font-weight: 650; color: var(--blue); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px; }
+  .bz-hero { overflow: hidden; }
+  .bz-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .bz-hero h1 { font-size: clamp(36px, 6vw, 64px); letter-spacing: -0.045em; line-height: 1.02; max-width: 12ch; }
+  .bz-lead { margin-top: 22px; font-size: 19px; max-width: 44ch; }
+  .bz-hero-win { min-width: 0; }
+  .bz-sech { max-width: 720px; margin-bottom: 48px; }
+  .bz-sech p { max-width: 720px; }
+  @media (max-width: 900px) {
+    .bz-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .bz-hero-win { max-height: 520px; overflow: hidden; border-radius: 16px; }
+  }
+
+  /* 3.3 pasek adresu */
+  .bz-addr { margin: 0; }
+  .bz-addr-bar {
+    display: flex; align-items: center; gap: 16px; height: 64px; padding: 0 24px; background: #fff;
+    border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow-l);
+  }
+  .bz-addr-bar :global(svg) { color: var(--green); flex: none; }
+  .bz-addr-t { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; min-width: 0; overflow-wrap: anywhere; line-height: 1.2; }
+  .bz-addr-t .g { color: var(--ink-3); }
+  .bz-addr-t b { color: var(--blue); font-weight: 800; }
+  .bz-addr figcaption { margin-top: 16px; padding-left: 24px; color: var(--ink-2); font-size: 15px; }
+  @media (max-width: 480px) { .bz-addr-bar { padding: 0 16px; gap: 10px; } .bz-addr-t { font-size: 15px; } }
+
+  /* 3.4 tabela ról */
+  .bz-roles { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: 16px; }
+  .bz-roles thead th { text-align: left; font-size: 13px; font-weight: 650; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; padding: 14px 22px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bz-roles tbody th { text-align: left; font-weight: 700; padding: 18px 22px; border-bottom: 1px solid var(--line-2); width: 34%; }
+  .bz-roles td { padding: 18px 22px; border-bottom: 1px solid var(--line-2); color: var(--ink-2); }
+  .bz-roles tbody tr:last-child th, .bz-roles tbody tr:last-child td { border-bottom: 0; }
+  @media (max-width: 560px) {
+    .bz-roles thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .bz-roles, .bz-roles tbody, .bz-roles tr, .bz-roles th, .bz-roles td { display: block; width: 100%; }
+    .bz-roles tbody tr { padding: 16px 18px; border-bottom: 1px solid var(--line-2); }
+    .bz-roles tbody tr:last-child { border-bottom: 0; }
+    .bz-roles tbody th, .bz-roles td { padding: 0; border: 0; width: 100%; }
+    .bz-roles td { margin-top: 2px; }
+  }
+
+  /* 3.5 dokument */
+  .bz-rodo-sec { padding: 88px 0; }
+  .bz-doc { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 22px 24px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow); max-width: 560px; }
+  .bz-doc-ic { width: 52px; height: 52px; border-radius: 12px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; }
+  .bz-doc-t b { display: block; font-size: 17px; letter-spacing: -0.02em; line-height: 1.3; }
+  .bz-doc-t small { color: var(--ink-2); font-size: 14px; }
+  @media (max-width: 560px) { .bz-rodo-sec { padding: 64px 0; } .bz-doc { grid-template-columns: auto minmax(0, 1fr); } .bz-doc .abtn { grid-column: 1 / -1; justify-content: center; } }
+</style>

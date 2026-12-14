@@ -1,0 +1,39 @@
+---
+// Granatowy blok CTA na końcu podstron s2. Treść akapitu przez slot (może zawierać linki).
+interface Link { etykieta: string; href: string; zewnetrzny?: boolean }
+interface Props { id?: string; tytul: string; glowny: Link; drugi: Link }
+const { id, tytul, glowny, drugi } = Astro.props;
+const ext = (l: Link) => (l.zewnetrzny ? { target: '_blank', rel: 'noopener' } : {});
+---
+<section class="sec cta-s2-sec" id={id} aria-labelledby={id ? `${id}-h` : undefined}>
+  <div class="wrap">
+    <div class="cta-s2 rv">
+      <div>
+        <h2 id={id ? `${id}-h` : undefined}>{tytul}</h2>
+        <p><slot /></p>
+      </div>
+      <div class="cta-s2-btns">
+        <a class="btn btn-white" href={glowny.href} {...ext(glowny)}>{glowny.etykieta}</a>
+        <a class="btn btn-line" href={drugi.href} {...ext(drugi)}>{drugi.etykieta}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-s2-sec { padding: 72px 0 112px; }
+  .cta-s2 {
+    background: var(--blue-700); color: #fff; border-radius: 28px; padding: 56px 56px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center;
+  }
+  .cta-s2 h2 { font-size: clamp(28px, 3.6vw, 44px); max-width: 20ch; }
+  .cta-s2 p { margin-top: 14px; color: #dbe6fd; font-size: 18px; max-width: 54ch; }
+  .cta-s2 p :global(a) { color: #fff; font-weight: 650; }
+  .cta-s2-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  @media (max-width: 860px) {
+    .cta-s2-sec { padding: 40px 0 80px; }
+    .cta-s2 { grid-template-columns: 1fr; padding: 36px 22px; border-radius: 22px; gap: 28px; }
+    .cta-s2-btns { justify-content: flex-start; }
+  }
+  @media (max-width: 480px) { .cta-s2-btns .btn { width: 100%; } }
+</style>

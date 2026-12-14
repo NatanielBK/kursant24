@@ -1,0 +1,95 @@
+---
+// Schemat: każda szkoła ma własny adres, osobną instancję i własną bazę danych.
+import Icon from '../wspolne/Icon.astro';
+const szkoly = [
+  { nazwa: 'OSK Elka Gliwice', adres: 'szkola-elka.kursant24.pl', main: true },
+  { nazwa: 'Inna szkoła', adres: 'szkola-…kursant24.pl', main: false },
+  { nazwa: 'Jeszcze inna szkoła', adres: 'szkola-…kursant24.pl', main: false },
+];
+---
+<div class="sch rv" role="img" aria-label="Schemat: każda szkoła ma własny adres i osobną instancję aplikacji z własną bazą danych">
+  <div class="sch-cols" aria-hidden="true">
+    {szkoly.map((s) => (
+      <div class:list={['sch-col', { main: s.main }]}>
+        <div class="sch-school"><Icon name="building" size={18} /><b>{s.nazwa}</b></div>
+        <i class="ln"></i>
+        <div class="sch-addr"><Icon name="lock" size={13} stroke={2.2} /><span>{s.adres}</span></div>
+        <i class="ln"></i>
+        <div class="sch-srv">
+          <span class="sch-srv-ic"><Icon name="server" size={22} /></span>
+          <b>Osobna instancja</b>
+        </div>
+        <i class="ln long"></i>
+        <div class="sch-db long"><Icon name="database" size={15} /><span>Baza danych: kursanci, płatności, grafik, dokumenty</span></div>
+      </div>
+    ))}
+  </div>
+  <p class="sch-cap" aria-hidden="true"><Icon name="x" size={16} stroke={2.4} />Brak wspólnej bazy. Każda szkoła działa na swojej instancji.</p>
+</div>
+
+<style>
+  .sch { margin-top: 8px; }
+  .sch-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+  .sch-col {
+    position: relative; display: flex; flex-direction: column; align-items: stretch; padding: 28px 24px;
+    border: 2px solid var(--line); border-radius: var(--r-l); background: var(--bg);
+  }
+  .sch-col + .sch-col::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: -25px; width: 2px;
+    background: repeating-linear-gradient(180deg, var(--line) 0 8px, transparent 8px 16px);
+  }
+  .sch-col.main { border-color: var(--blue); background: var(--blue-50); }
+
+  .sch-school {
+    display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #fff; border: 1px solid var(--line);
+    border-radius: var(--r); font-size: 17px; letter-spacing: -0.02em; color: var(--ink);
+  }
+  .sch-school :global(svg) { color: var(--ink-3); flex: none; }
+  .main .sch-school { border-color: var(--blue-100); }
+  .main .sch-school :global(svg) { color: var(--blue); }
+
+  .ln { display: block; width: 2px; height: 28px; margin: 0 auto; background: var(--ink-3); opacity: .55; transform-origin: top; }
+  .main .ln { background: var(--blue); opacity: 1; }
+
+  .sch-addr {
+    display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; background: #fff;
+    border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink-2); min-width: 0;
+  }
+  .sch-addr span { overflow-wrap: anywhere; }
+  .sch-addr :global(svg) { color: var(--green); flex: none; }
+  .main .sch-addr { color: var(--blue-700); border-color: var(--blue-100); font-weight: 700; }
+
+  .sch-srv {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #fff; border: 1px solid var(--line);
+    border-radius: var(--r); box-shadow: var(--shadow);
+  }
+  .sch-srv b { font-size: 16px; letter-spacing: -0.02em; }
+  .sch-srv-ic { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; flex: none; }
+  .main .sch-srv { border-color: var(--blue-100); }
+
+  .sch-db {
+    display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; padding: 12px 14px; background: #fff;
+    border: 1px solid var(--line); border-radius: var(--r-s); font-size: 14px; color: var(--ink-2);
+  }
+  .sch-db :global(svg) { color: var(--ink-3); margin-top: 3px; }
+  .main .sch-db { border-color: var(--blue-100); }
+  .main .sch-db :global(svg) { color: var(--blue); }
+
+  .sch-cap { margin-top: 24px; display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; color: var(--ink); }
+  .sch-cap :global(svg) { color: var(--red); flex: none; }
+
+  /* rysowanie linii przy wejściu w widok (tylko gdy ruch dozwolony) */
+  :global(.motion) .sch .ln { transform: scaleY(0); transition: transform .6s cubic-bezier(.3,.7,.2,1); }
+  :global(.motion) .sch.in .ln { transform: scaleY(1); }
+  :global(.motion) .sch.in .sch-col .ln:nth-of-type(2) { transition-delay: .25s; }
+  :global(.motion) .sch.in .sch-col .ln:nth-of-type(3) { transition-delay: .5s; }
+  @media (prefers-reduced-motion: reduce) { :global(.motion) .sch .ln { transform: none; transition: none; } }
+
+  @media (max-width: 960px) {
+    .sch-cols { grid-template-columns: 1fr; gap: 14px; }
+    .sch-col { padding: 20px 16px; }
+    .sch-col + .sch-col::before { display: none; }
+    .sch-col:not(.main) .long { display: none; }
+    .sch-col:not(.main) .ln { height: 18px; }
+  }
+</style>
