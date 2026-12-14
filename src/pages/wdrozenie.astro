@@ -1,0 +1,114 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NaglowekStrony from '../components/wspolne/NaglowekStrony.astro';
+import KontaktCTA from '../components/wspolne/KontaktCTA.astro';
+import Icon from '../components/wspolne/Icon.astro';
+import { DEMO } from '../components/wspolne/dane';
+import UstawieniaSzkoly from '../components/s1/UstawieniaSzkoly.astro';
+const base = import.meta.env.BASE_URL;
+
+const KROKI = [
+  { t: 'Rozmowa i prezentacja.', o: 'Pokazujemy panel na przykładowej szkole. Mówisz, ilu masz instruktorów i kursantów, jakie kategorie prowadzisz i jak dziś układasz grafik.' },
+  { t: 'Wycena pod Twoją szkołę.', o: 'Cena zależy od wielkości szkoły. Wycenę dostajesz po rozmowie, bez cennika z gwiazdkami.' },
+  { t: 'Twoja instancja i adres.', o: 'Uruchamiamy osobny serwer dla Twojej szkoły i adres szkola-twojanazwa.kursant24.pl. Na ekranie logowania jest Twoje logo i nazwa.', adres: true },
+  { t: 'Przeniesienie kursantów.', o: 'Razem ustalamy, jak przenieść obecnych kursantów, instruktorów i pojazdy do aplikacji.' },
+  { t: 'Start.', o: 'Kursanci dostają kody ze szkoły i logują się na Twoim adresie. Instruktorzy widzą swój grafik od pierwszego dnia.' },
+];
+const PRZYGOTUJ = [
+  'Liczba instruktorów i kategorie, które prowadzisz.',
+  'Lista pojazdów.',
+  'Jak dziś prowadzisz grafik: zeszyt, arkusz, inny program.',
+  'Logo szkoły w pliku.',
+];
+---
+<Layout title="Wdrożenie kursant24: jak zaczynamy współpracę" description="Rozmowa, wycena pod wielkość szkoły, osobny serwer i adres, przeniesienie kursantów, start. Zobacz, jak wygląda początek współpracy.">
+  <NaglowekStrony etykieta="Wdrożenie" tytul="Jak zaczynamy współpracę" opis="Cenę ustalamy po rozmowie, pod wielkość Twojej szkoły. Potem przygotowujemy Twoją instancję i adres, a Ty zaczynasz pracę na swoich danych.">
+    <a slot="cta" class="btn btn-primary" href={`${base}kontakt/`}>Umów prezentację</a>
+    <a slot="cta" class="btn btn-ghost" href={DEMO} rel="noopener">Zobacz demo</a>
+  </NaglowekStrony>
+
+  <section class="sec" id="kroki">
+    <div class="wrap wd-kroki">
+      <div class="wd-side rv">
+        <h2>Od rozmowy do pierwszej jazdy w aplikacji</h2>
+      </div>
+      <ol class="wd-ol">
+        {KROKI.map((k, i) => (
+          <li class="rv">
+            <span class="wd-num num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="wd-body">
+              <h3>{k.t}</h3>
+              <p>{k.o}</p>
+              {k.adres && (
+                <div class="wd-bar" role="img" aria-label="Pasek adresu przeglądarki z adresem szkola-elka.kursant24.pl">
+                  <Icon name="lock" size={14} /><span>szkola-elka.kursant24.pl</span>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec-bg" id="przygotuj">
+    <div class="wrap">
+      <h2 class="wd-h2 rv">Co warto mieć pod ręką przed rozmową</h2>
+      <ul class="wd-check rv">
+        {PRZYGOTUJ.map((p) => (
+          <li>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="4" fill="#fff" stroke="var(--blue)" stroke-width="1.75" /></svg>
+            <span>{p}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="ustawienia">
+    <div class="wrap split rev">
+      <div class="copy rv">
+        <h2>Zasady Twojej szkoły ustawiasz raz</h2>
+        <p>Nazwa, logo i zasady planowania, np. ile godzin jazdy dziennie może mieć kursant. Automatyczne układanie grafiku trzyma się tych zasad.</p>
+      </div>
+      <div class="rv"><UstawieniaSzkoly /></div>
+    </div>
+  </section>
+
+  <KontaktCTA tytul="Pierwszy krok to rozmowa" opis="Napisz, ile masz instruktorów i kursantów. Odezwiemy się, żeby ustalić termin prezentacji." />
+</Layout>
+
+<style>
+  .wd-kroki { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; }
+  .wd-side { position: sticky; top: 120px; }
+  .wd-side h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; }
+  .wd-ol { list-style: none; margin: 0; padding: 0; position: relative; }
+  .wd-ol::before { content: ''; position: absolute; left: 26px; top: 12px; bottom: 12px; width: 2px; background: var(--line); }
+  .wd-ol li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 28px; padding-bottom: 44px; }
+  .wd-ol li:last-child { padding-bottom: 0; }
+  .wd-num { position: relative; z-index: 1; align-self: start; width: 54px; padding: 4px 0; background: #fff; font-size: 40px; line-height: 1; font-weight: 800; color: var(--blue); letter-spacing: -0.03em; }
+  .wd-body h3 { font-size: 22px; letter-spacing: -0.025em; }
+  .wd-body p { margin-top: 8px; color: var(--ink-2); font-size: 17px; max-width: 56ch; }
+  .wd-bar { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 14px; font-weight: 650; color: var(--ink); max-width: 100%; }
+  .wd-bar :global(svg) { color: var(--green); flex: none; }
+  .wd-bar span { overflow-wrap: anywhere; }
+
+  .wd-h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; max-width: 18ch; }
+  .wd-check { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+  .wd-check li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 14px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); font-size: 18px; color: var(--ink); }
+  .wd-check svg { margin-top: 3px; }
+
+  @media (max-width: 959px) {
+    .wd-kroki { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .wd-side { position: static; }
+  }
+  @media (max-width: 640px) {
+    .wd-ol::before { left: 18px; }
+    .wd-ol li { grid-template-columns: 38px minmax(0, 1fr); gap: 16px; padding-bottom: 32px; }
+    .wd-num { width: 38px; font-size: 28px; }
+    .wd-body h3 { font-size: 20px; }
+    .wd-body p { font-size: 16px; }
+    .wd-check { grid-template-columns: minmax(0, 1fr); }
+    .wd-check li { font-size: 17px; }
+  }
+</style>
