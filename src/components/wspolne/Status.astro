@@ -1,0 +1,9 @@
+---
+// Pigułka statusu zajęć (7 statusów jak w aplikacji): <Status status="ok" />
+// status: wait | ok | mark | done | abs | stu | off
+import { STATUSY } from './dane';
+interface Props { status: keyof typeof STATUSY | string; class?: string }
+const { status, class: cls = '' } = Astro.props;
+const s = STATUSY[status] ?? STATUSY.ok;
+---
+<span class:list={['st-pill', cls]} style={`--c:${s.kolor}`}><i></i>{s.nazwa}</span>

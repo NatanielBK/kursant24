@@ -8,12 +8,12 @@ const START = 8;
 const HOURS = Array.from({ length: 10 }, (_, i) => START + i);
 type Ev = { d: number; s: number; e: number; i: string; who: string; t: string; st: string };
 const EV: Ev[] = [
-  { d: 0, s: 8, e: 10, i: 'kw', who: 'Anna Kowalska', t: 'Jazda · B', st: 'done' },
+  { d: 0, s: 8, e: 10, i: 'tn', who: 'Anna Kowalska', t: 'Jazda · B', st: 'done' },
   { d: 0, s: 10.5, e: 12, i: 'tn', who: 'Jakub Mazur', t: 'Jazda · B', st: 'mark' },
   { d: 0, s: 14, e: 16, i: 'kw', who: 'Oliwia Zielińska', t: 'Jazda · B', st: 'ok' },
   { d: 0, s: 16, e: 17.5, i: 'tn', who: 'Wykład: pierwsza pomoc', t: 'Wykład · sala', st: 'ok' },
   { d: 1, s: 8, e: 10, i: 'rk', who: 'Michał Wróbel', t: 'Jazda · A', st: 'ok' },
-  { d: 1, s: 10, e: 12, i: 'kw', who: 'Anna Kowalska', t: 'Jazda · B', st: 'ok' },
+  { d: 1, s: 10, e: 12, i: 'tn', who: 'Anna Kowalska', t: 'Jazda · B', st: 'ok' },
   { d: 1, s: 13, e: 14, i: 'tn', who: 'Zuzanna Krawczyk', t: 'Egzamin wewn.', st: 'ok' },
   { d: 1, s: 15, e: 17, i: 'tn', who: 'Paweł Dudek', t: 'Jazda · B', st: 'wait' },
   { d: 2, s: 9, e: 11, i: 'kw', who: 'Natalia Pawlak', t: 'Jazda · B', st: 'ok' },
@@ -22,7 +22,7 @@ const EV: Ev[] = [
   { d: 3, s: 8, e: 10, i: 'tn', who: 'Szymon Baran', t: 'Jazda · B', st: 'ok' },
   { d: 3, s: 10.5, e: 11.5, i: 'tn', who: 'Zuzanna Krawczyk', t: 'Egzamin państw.', st: 'ok' },
   { d: 3, s: 12, e: 14, i: 'kw', who: 'Maja Lis', t: 'Jazda · B', st: 'ok' },
-  { d: 3, s: 15, e: 17, i: 'kw', who: 'Anna Kowalska', t: 'Jazda · B', st: 'wait' },
+  { d: 3, s: 15, e: 17, i: 'tn', who: 'Anna Kowalska', t: 'Jazda · B', st: 'wait' },
   { d: 4, s: 8, e: 10, i: 'rk', who: 'Igor Wieczorek', t: 'Jazda · A', st: 'ok' },
   { d: 4, s: 10, e: 12, i: 'kw', who: 'Wiktoria Adamczyk', t: 'Jazda · B', st: 'ok' },
   { d: 4, s: 13, e: 15, i: 'tn', who: 'Filip Kubiak', t: 'Jazda · B', st: 'ok' },

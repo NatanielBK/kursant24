@@ -7,6 +7,7 @@ import GrafikTydzien from '../components/wspolne/GrafikTydzien.astro';
 import Telefon from '../components/wspolne/Telefon.astro';
 import LogowanieSzkoly from '../components/wspolne/LogowanieSzkoly.astro';
 import KontaktCTA from '../components/wspolne/KontaktCTA.astro';
+import Wiecej from '../components/wspolne/Wiecej.astro';
 import { DEMO, MAIL } from '../components/wspolne/dane';
 
 // mini-grafik w sekcji "Ułóż grafik": 0 pusto, 1 zajęte, 2 kursant ma czas (do ułożenia)
@@ -94,6 +95,7 @@ let ni = 0;
         <li><Icon name="clock" size={18} /><span><strong>Lista oczekujących.</strong> Kto chce jeździć częściej, gdy zwolni się termin.</span></li>
         <li><Icon name="calendar" size={18} /><span><strong>Jazdy, wykłady, egzaminy.</strong> Wewnętrzne i&nbsp;państwowe, w&nbsp;widoku tygodnia, dnia albo listy.</span></li>
       </ul>
+      <Wiecej do="funkcje" kotwica="grafik">Grafik i&nbsp;planowanie jazd</Wiecej>
     </div>
     <div class="plan rv" aria-label="Przykład: okno Kto ma czas i automatyczne układanie grafiku">
       <div class="ui">
@@ -155,6 +157,7 @@ let ni = 0;
         <li><Icon name="pen" size={18} /><span><strong>E-karta jazd</strong> z&nbsp;podpisem instruktora i&nbsp;kursanta.</span></li>
         <li><Icon name="file" size={18} /><span><strong>Dokumenty</strong> z&nbsp;terminami. Brakujące widzisz na pulpicie.</span></li>
       </ul>
+      <Wiecej do="funkcje" kotwica="kursanci">Kursanci i&nbsp;e-karta</Wiecej>
     </div>
     <div class="stu rv" aria-label="Przykładowa karta kursantki Anny Kowalskiej z e-kartą jazd">
       <div class="ui">
@@ -163,7 +166,7 @@ let ni = 0;
           <div>
             <div class="stu-name"><h3>Anna Kowalska</h3><span class="pill info">kat. B</span><span class="pill ok">Aktywna</span></div>
             <div class="kv">
-              <div><small>Instruktor</small><b>Katarzyna Wójcik</b></div>
+              <div><small>Instruktor</small><b>Tomasz Nowak</b></div>
               <div><small>Pojazd</small><b>Toyota Yaris · SG 4821K</b></div>
               <div><small>Następna jazda</small><b>czw 17.12, 15:00</b></div>
             </div>
@@ -173,10 +176,10 @@ let ni = 0;
         <table class="tbl">
           <thead><tr><th>Data</th><th>Godziny</th><th class="hide-s">Instruktor</th><th>Podpisy</th></tr></thead>
           <tbody>
-            <tr><td>15.12</td><td>10:00–12:00</td><td class="hide-s">K. Wójcik</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
-            <tr><td>14.12</td><td>8:00–10:00</td><td class="hide-s">K. Wójcik</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
-            <tr><td>10.12</td><td>14:00–16:00</td><td class="hide-s">K. Wójcik</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
-            <tr><td>8.12</td><td>8:00–10:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
+            <tr><td>15.12</td><td>10:00–12:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
+            <tr><td>14.12</td><td>8:00–10:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
+            <tr><td>10.12</td><td>14:00–16:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
+            <tr><td>8.12</td><td>8:00–10:00</td><td class="hide-s">K. Wójcik</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
           </tbody>
         </table>
         <div class="docs">
@@ -196,6 +199,7 @@ let ni = 0;
     <div class="sec-h rv">
       <h2>Wiesz, kto zalega. Zanim zapyta księgowa.</h2>
       <p>Płatności jednorazowe i&nbsp;raty. Kursant widzi swoje należności w&nbsp;aplikacji i&nbsp;zgłasza przelew, a&nbsp;Ty go potwierdzasz. Zaległości są na pulpicie.</p>
+      <Wiecej do="funkcje" kotwica="platnosci">Płatności i&nbsp;raty</Wiecej>
     </div>
     <div class="rv" aria-label="Przykładowy ekran Płatności z ratami i zaległościami">
       <div class="pay-tiles">
@@ -247,10 +251,10 @@ let ni = 0;
       <p class="muted" style="margin-top:20px;font-size:15px">Spróbuj: kliknij „Przyjmij” na ekranie telefonu.</p>
     </div>
     <div class="chat-wrap rv">
-      <Telefon zakladka="Czat" godzina="12:15" etykieta="Telefon kursantki: czat z instruktorką i propozycja terminu jazdy">
+      <Telefon zakladka="Czat" godzina="12:15" etykieta="Telefon kursantki: czat z instruktorem i propozycja terminu jazdy">
           <div class="ph-head">
-            <span class="av" style="background:color-mix(in srgb,var(--i-kw) 14%,#fff);color:var(--i-kw)">KW</span>
-            <div><h4 style="font-size:16px;letter-spacing:-0.02em">Katarzyna Wójcik</h4><p style="font-size:12px">Instruktorka · kat. B</p></div>
+            <span class="av" style="background:color-mix(in srgb,var(--i-tn) 14%,#fff);color:var(--i-tn)">TN</span>
+            <div><h4 style="font-size:16px;letter-spacing:-0.02em">Tomasz Nowak</h4><p style="font-size:12px">Instruktor · kat. B</p></div>
           </div>
           <div class="ph-body">
             <div class="msgs">
@@ -313,6 +317,7 @@ let ni = 0;
           <li><h3><Icon name="building" size={18} />Twoje logo i&nbsp;nazwa</h3><p>Ekran logowania pokazuje Twoją szkołę. Kursant wie, gdzie się loguje.</p></li>
           <li><h3><Icon name="shield" size={18} />RODO w&nbsp;aplikacji</h3><p>Umowę powierzenia przetwarzania danych zawierasz w&nbsp;aplikacji.</p></li>
         </ul>
+        <Wiecej do="bezpieczenstwo">Jak chronimy dane szkoły</Wiecej>
       </div>
       <div class="rv">
         <LogowanieSzkoly ciemne />
@@ -326,7 +331,8 @@ let ni = 0;
   <div class="wrap">
     <div class="sec-h rv">
       <h2>Jak zaczynamy współpracę</h2>
-      <p>Bez okresów próbnych i&nbsp;pakietów do wyboru. Przygotowujemy aplikację pod Twoją szkołę.</p>
+      <p>Przygotowujemy aplikację pod Twoją szkołę: od pierwszej rozmowy do dnia, w&nbsp;którym kursanci logują się pod Twoim adresem.</p>
+      <Wiecej do="wdrozenie">Wdrożenie krok po kroku</Wiecej>
     </div>
     <ol class="steps rv">
       <li><h3>Rozmowa</h3><p>Pokazujemy aplikację na żywo i&nbsp;pytamy, jak dziś pracuje Twoja szkoła.</p></li>
@@ -344,6 +350,7 @@ let ni = 0;
     <div class="sec-h rv" style="margin:0">
       <h2>Pytania właścicieli szkół</h2>
       <p>Nie ma tu Twojego pytania? Napisz na <a href={`mailto:${MAIL}`}>{MAIL}</a>.</p>
+      <Wiecej do="faq">Wszystkie pytania</Wiecej>
     </div>
     <div class="faq rv">
       <details><summary>Ile kosztuje kursant24?<Icon name="down" size={20} /></summary><p>Cenę ustalamy indywidualnie. Zależy od wielkości szkoły: liczby instruktorów, pojazdów i&nbsp;kursantów. Wycenę przygotujemy pod Twoją szkołę po krótkiej rozmowie.</p></details>
@@ -351,7 +358,6 @@ let ni = 0;
       <details><summary>Pod jakim adresem będzie działać aplikacja?<Icon name="down" size={20} /></summary><p>Pod własną subdomeną szkoły, np. szkola-xxx.kursant24.pl. Na ekranie logowania jest nazwa i&nbsp;logo Twojej szkoły, tak jak w&nbsp;demo pod adresem demo.kursant24.pl.</p></details>
       <details><summary>Czy kursanci muszą coś instalować?<Icon name="down" size={20} /></summary><p>Kursant może korzystać z&nbsp;aplikacji na telefonie albo w&nbsp;przeglądarce. Loguje się loginem i&nbsp;hasłem albo kodem, który dostaje od szkoły.</p></details>
       <details><summary>Kto w&nbsp;szkole do czego ma dostęp?<Icon name="down" size={20} /></summary><p>Aplikacja ma cztery role: właściciel, menedżer, instruktor i&nbsp;kursant. Instruktor widzi swoje jazdy i&nbsp;kursantów, kursant widzi swój grafik, postęp i&nbsp;płatności.</p></details>
-      <details><summary>Jak wygląda kwestia RODO?<Icon name="down" size={20} /></summary><p>Umowę powierzenia przetwarzania danych osobowych zawierasz w&nbsp;aplikacji.</p></details>
       <details><summary>Czy mogę zobaczyć aplikację przed rozmową?<Icon name="down" size={20} /></summary><p>Tak. Wejdź na <a href={DEMO} rel="noopener">demo.kursant24.pl</a> i&nbsp;na ekranie logowania wybierz rolę: Kursantka, Instruktor, Menedżer albo Właściciel. Nie trzeba wpisywać hasła.</p></details>
     </div>
   </div>

@@ -1,0 +1,12 @@
+---
+// Link „Więcej …” do podstrony. Renderuje się TYLKO, gdy podstrona już istnieje (bez martwych linków).
+// <Wiecej do="funkcje" kotwica="grafik">Wszystko o grafiku</Wiecej>
+import Icon from './Icon.astro';
+interface Props { do: string; kotwica?: string; class?: string }
+const { do: cel, kotwica, class: cls = '' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const strony = Object.keys(import.meta.glob('/src/pages/**/*.astro'));
+const jest = strony.some((p) => p === `/src/pages/${cel}.astro` || p === `/src/pages/${cel}/index.astro`);
+const href = `${base}${cel}/${kotwica ? `#${kotwica}` : ''}`;
+---
+{jest && <a class:list={['more', cls]} href={href}><slot /><Icon name="arrow" size={16} stroke={2.2} /></a>}
