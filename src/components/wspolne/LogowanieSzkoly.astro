@@ -1,0 +1,33 @@
+---
+// Ekran logowania szkoły pod jej własnym adresem (logo i nazwa szkoły po lewej, logowanie po prawej).
+// ciemne = wersja na granatowe tło sekcji.
+import Okno from './Okno.astro';
+import Icon from './Icon.astro';
+import { SZKOLA } from './dane';
+interface Props { ciemne?: boolean; tryb?: 'kod' | 'haslo' }
+const { ciemne = false, tryb = 'kod' } = Astro.props;
+---
+<Okno adres={SZKOLA.adres} ciemne={ciemne} etykieta={`Ekran logowania szkoły ${SZKOLA.nazwa} pod adresem ${SZKOLA.adres}`}>
+  <div class="login">
+    <div class="login-l">
+      <div>
+        <div class="k"><span class="sq"><svg width="11" height="14" viewBox="0 0 14 18"><path d="M1 0h4.2v13.6H13V18H1z" fill="#0B4FD8"/></svg></span>kursant<b>24</b></div>
+        <div class="x"><Icon name="x" size={16} /></div>
+        <div class="s"><svg width="13" height="17" viewBox="0 0 14 18"><path d="M1 0h4.2v13.6H13V18H1z" fill="#fff"/></svg></div>
+        <strong>{SZKOLA.nazwa}</strong>
+        <small>{SZKOLA.podpis}</small>
+      </div>
+    </div>
+    <div class="login-r">
+      <h4>Zaloguj się</h4>
+      <p>{SZKOLA.nazwa} · Zaloguj się na swoje konto.</p>
+      <div class="box">
+        <div class="sw"><span class={tryb === 'haslo' ? 'on' : ''}>Login i hasło</span><span class={tryb === 'kod' ? 'on' : ''}>Kod ze szkoły</span></div>
+        {tryb === 'kod'
+          ? <div class="inp">K7Q-4MZ-2PX</div>
+          : <><div class="inp" style="letter-spacing:0">anna.kowalska</div><div class="inp">••••••••</div></>}
+        <div class="go">Zaloguj się</div>
+      </div>
+    </div>
+  </div>
+</Okno>

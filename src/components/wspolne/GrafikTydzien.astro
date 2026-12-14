@@ -1,0 +1,81 @@
+---
+// Ekran „Grafik” (widok tygodnia) z realistycznymi jazdami OSK Elka. Wkładaj do <Panel aktywne="Grafik">.
+// animuj = zajęcia pojawiają się po kolei (tylko w .hero, klasa .go dodawana przez Layout).
+import Icon from './Icon.astro';
+import { STATUSY as ST, INSTRUKTORZY as I } from './dane';
+
+const START = 8;
+const HOURS = Array.from({ length: 10 }, (_, i) => START + i);
+type Ev = { d: number; s: number; e: number; i: string; who: string; t: string; st: string };
+const EV: Ev[] = [
+  { d: 0, s: 8, e: 10, i: 'kw', who: 'Anna Kowalska', t: 'Jazda · B', st: 'done' },
+  { d: 0, s: 10.5, e: 12, i: 'tn', who: 'Jakub Mazur', t: 'Jazda · B', st: 'mark' },
+  { d: 0, s: 14, e: 16, i: 'kw', who: 'Oliwia Zielińska', t: 'Jazda · B', st: 'ok' },
+  { d: 0, s: 16, e: 17.5, i: 'tn', who: 'Wykład: pierwsza pomoc', t: 'Wykład · sala', st: 'ok' },
+  { d: 1, s: 8, e: 10, i: 'rk', who: 'Michał Wróbel', t: 'Jazda · A', st: 'ok' },
+  { d: 1, s: 10, e: 12, i: 'kw', who: 'Anna Kowalska', t: 'Jazda · B', st: 'ok' },
+  { d: 1, s: 13, e: 14, i: 'tn', who: 'Zuzanna Krawczyk', t: 'Egzamin wewn.', st: 'ok' },
+  { d: 1, s: 15, e: 17, i: 'tn', who: 'Paweł Dudek', t: 'Jazda · B', st: 'wait' },
+  { d: 2, s: 9, e: 11, i: 'kw', who: 'Natalia Pawlak', t: 'Jazda · B', st: 'ok' },
+  { d: 2, s: 11, e: 13, i: 'rk', who: 'Kacper Sikora', t: 'Jazda · C', st: 'wait' },
+  { d: 2, s: 14, e: 16, i: 'tn', who: 'Julia Górska', t: 'Jazda · B', st: 'ok' },
+  { d: 3, s: 8, e: 10, i: 'tn', who: 'Szymon Baran', t: 'Jazda · B', st: 'ok' },
+  { d: 3, s: 10.5, e: 11.5, i: 'tn', who: 'Zuzanna Krawczyk', t: 'Egzamin państw.', st: 'ok' },
+  { d: 3, s: 12, e: 14, i: 'kw', who: 'Maja Lis', t: 'Jazda · B', st: 'ok' },
+  { d: 3, s: 15, e: 17, i: 'kw', who: 'Anna Kowalska', t: 'Jazda · B', st: 'wait' },
+  { d: 4, s: 8, e: 10, i: 'rk', who: 'Igor Wieczorek', t: 'Jazda · A', st: 'ok' },
+  { d: 4, s: 10, e: 12, i: 'kw', who: 'Wiktoria Adamczyk', t: 'Jazda · B', st: 'ok' },
+  { d: 4, s: 13, e: 15, i: 'tn', who: 'Filip Kubiak', t: 'Jazda · B', st: 'ok' },
+  { d: 4, s: 15, e: 17, i: 'kw', who: 'Oliwia Zielińska', t: 'Jazda · B', st: 'stu' },
+  { d: 5, s: 9, e: 11, i: 'tn', who: 'Jakub Mazur', t: 'Jazda · B', st: 'ok' },
+  { d: 5, s: 11, e: 13, i: 'rk', who: 'Michał Wróbel', t: 'Jazda · A', st: 'wait' },
+];
+const DAYS = [['PN', 14], ['WT', 15], ['ŚR', 16], ['CZW', 17], ['PT', 18], ['SOB', 19], ['ND', 20]];
+const fmt = (h: number) => `${Math.floor(h)}:${h % 1 ? '30' : '00'}`;
+const counts = Object.fromEntries(Object.keys(ST).map((k) => [k, EV.filter((e) => e.st === k).length]));
+const NOW = 13 + 20 / 60;
+---
+<div class="main-h">
+  <h3>Grafik</h3>
+  <span class="abtn"><Icon name="hand" size={16} />Kto ma czas</span>
+  <span class="abtn"><Icon name="sparkles" size={16} />Ułóż grafik</span>
+  <span class="abtn pri"><Icon name="plus" size={16} />Dodaj zajęcia</span>
+</div>
+<div class="cal-tools">
+  <span class="ic-btn"><Icon name="left" size={16} /></span>
+  <span class="today">Dziś</span>
+  <span class="ic-btn"><Icon name="right" size={16} /></span>
+  <span class="cal-range">14–20 grudnia 2026</span>
+  <span class="seg"><span class="on">Tydzień</span><span>Dzień</span><span>Lista</span></span>
+  <span class="cal-count num">{EV.length} zajęć</span>
+</div>
+<div class="chips">
+  <span class="chip on">Wszyscy instruktorzy</span>
+  {Object.values(I).map((x) => <span class="chip"><i class="dot" style={`background:${x.kolor}`}></i>{x.imie}</span>)}
+</div>
+<div class="cal-scroll">
+  <div class="cal">
+    <div class="cal-head">
+      <div></div>
+      {DAYS.map(([d, n], i) => <div class={i === 0 ? 'is-today' : ''}><small>{d}</small><b>{n}</b></div>)}
+    </div>
+    <div class="cal-body">
+      <div class="hours">{HOURS.slice(0, -1).map((h) => <span>{h}:00</span>)}</div>
+      {DAYS.map((_, d) => (
+        <div class="col" style={`height:calc(${HOURS.length - 1} * var(--h))`}>
+          {d === 0 && <div class="now" style={`--s:${NOW - START}`}></div>}
+          {EV.filter((e) => e.d === d).map((e, k) => (
+            <div class="ev" style={`--s:${e.s - START};--d:${e.e - e.s};--c:${ST[e.st].kolor};--n:${d * 3 + k}`}>
+              <time>{fmt(e.s)}–{fmt(e.e)}</time>
+              <b>{e.who}</b>
+              <span><i class="dot" style={`background:${I[e.i].kolor}`}></i>{e.t}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+<div class="legend">
+  {Object.entries(ST).map(([k, v]) => <span style={`--c:${v.kolor}`}><i></i>{v.nazwa} <em class="num">{counts[k]}</em></span>)}
+</div>

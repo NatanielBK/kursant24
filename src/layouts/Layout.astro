@@ -1,0 +1,63 @@
+---
+// Wspólny układ każdej strony: <head>, Header, <main id="tresc">, Footer, wspólne skrypty.
+// Użycie: <Layout title="… · kursant24" description="…"> …sekcje… </Layout>
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import Header from '../components/wspolne/Header.astro';
+import Footer from '../components/wspolne/Footer.astro';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#0B4FD8" />
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:site_name" content="kursant24" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary" />
+</head>
+<body>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <Header />
+  <main id="tresc">
+    <slot />
+  </main>
+  <Footer />
+  <script>
+    // Header: cień po przewinięciu + menu na telefonie
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav?.classList.toggle('is-stuck', scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const burger = nav?.querySelector<HTMLButtonElement>('.nav-burger');
+    const menu = document.getElementById('nav-menu');
+    burger?.addEventListener('click', () => {
+      const open = burger.getAttribute('aria-expanded') !== 'true';
+      burger.setAttribute('aria-expanded', String(open));
+      if (menu) menu.hidden = !open;
+    });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu && !menu.hidden) { menu.hidden = true; burger?.setAttribute('aria-expanded', 'false'); burger?.focus(); } });
+
+    // Wejście elementów z klasą .rv przy przewijaniu (wyłączone przy prefers-reduced-motion)
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('motion');
+      requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('.hero').forEach((h) => h.classList.add('go')), 60));
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+    }
+  </script>
+</body>
+</html>

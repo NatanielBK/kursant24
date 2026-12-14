@@ -1,0 +1,27 @@
+---
+// Nagłówek podstrony (zamiast hero strony głównej).
+// <NaglowekStrony etykieta="Bezpieczeństwo" tytul="Osobny serwer dla każdej szkoły" opis="…">
+//   <a class="btn btn-primary" slot="cta" href="…">…</a>   (opcjonalnie)
+//   …opcjonalna makieta pod tekstem (domyślny slot)…
+// </NaglowekStrony>
+interface Props { etykieta: string; tytul: string; opis?: string }
+const { etykieta, tytul, opis } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<section class="phero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Okruszki">
+      <a href={base}>kursant24</a><span aria-hidden="true">/</span><span aria-current="page">{etykieta}</span>
+    </nav>
+    <div class="phero-top">
+      <h1 set:html={tytul} />
+      {(opis || Astro.slots.has('cta')) && (
+        <div>
+          {opis && <p class="phero-lead" set:html={opis} />}
+          {Astro.slots.has('cta') && <div class="hero-cta"><slot name="cta" /></div>}
+        </div>
+      )}
+    </div>
+    {Astro.slots.has('default') && <div class="phero-stage"><slot /></div>}
+  </div>
+</section>

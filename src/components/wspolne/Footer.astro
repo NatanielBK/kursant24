@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+import { NAWIGACJA, DEMO, MAIL } from './dane';
+
+const base = import.meta.env.BASE_URL;
+const strony = Object.keys(import.meta.glob('/src/pages/**/*.astro'));
+const istnieje = (s: string) => strony.some((p) => p === `/src/pages/${s}.astro` || p === `/src/pages/${s}/index.astro`);
+const linki = NAWIGACJA.filter((l) => istnieje(l.sciezka));
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <Logo />
+        <p>Aplikacja do prowadzenia szkoły jazdy. Tworzy NBK Projects.</p>
+      </div>
+      <nav aria-label="Stopka">
+        <a href={base}>Strona główna</a>
+        {linki.map((l) => <a href={`${base}${l.sciezka}/`}>{l.tytul}</a>)}
+        {istnieje('kontakt') && <a href={`${base}kontakt/`}>Kontakt</a>}
+        <a href={DEMO} rel="noopener">Demo</a>
+        <a href={`mailto:${MAIL}`}>{MAIL}</a>
+      </nav>
+    </div>
+    <div class="foot-b"><span>© 2026 NBK Projects</span><span>kursant24.pl</span></div>
+  </div>
+</footer>

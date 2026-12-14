@@ -1,0 +1,27 @@
+---
+// Panel właściciela: boczne menu (jak w aplikacji) + treść ekranu w slocie.
+// <Okno adres="szkola-elka.kursant24.pl/platnosci"><Panel aktywne="Płatności"> …treść… </Panel></Okno>
+// Na ekranach < 900 px menu boczne się chowa, zostaje sama treść.
+import Icon from './Icon.astro';
+import { SZKOLA } from './dane';
+interface Props { aktywne?: string; czat?: number }
+const { aktywne = 'Grafik', czat = 3 } = Astro.props;
+const MENU: (string | [string, string])[] = [
+  ['grid', 'Pulpit'],
+  'JAZDY', ['calendar', 'Grafik'], ['hand', 'Planowanie jazd'],
+  'KURSANCI', ['users', 'Kursanci'], ['chat', 'Czat'], ['wallet', 'Płatności'], ['file', 'Dokumenty'],
+  'SZKOŁA', ['badge', 'Instruktorzy'], ['car', 'Pojazdy'], ['megaphone', 'Ogłoszenia'], ['settings', 'Ustawienia'],
+];
+---
+<div class="app">
+  <aside class="side">
+    <div class="side-brand">
+      <span class="sq"><svg viewBox="0 0 14 18"><path d="M1 0h4.2v13.6H13V18H1z" fill="#fff"/></svg></span>
+      <div><strong>{SZKOLA.nazwa}</strong><span>kursant<b>24</b></span></div>
+    </div>
+    {MENU.map((m) => typeof m === 'string'
+      ? <span class="side-h">{m}</span>
+      : <span class:list={['side-i', { on: m[1] === aktywne }]}><Icon name={m[0]} />{m[1]}{m[1] === 'Czat' && czat > 0 && <span class="cnt">{czat}</span>}</span>)}
+  </aside>
+  <div class="main"><slot /></div>
+</div>

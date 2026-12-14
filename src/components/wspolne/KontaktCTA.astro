@@ -1,0 +1,52 @@
+---
+// Niebieski blok CTA z formularzem (mailto). Wstawiaj na końcu podstrony:
+// <KontaktCTA /> albo z własnym nagłówkiem: <KontaktCTA tytul="…" opis="…" />
+import Icon from './Icon.astro';
+import { DEMO, MAIL } from './dane';
+interface Props { tytul?: string; opis?: string; id?: string }
+const {
+  tytul = 'Pokażemy kursant24 na przykładzie Twojej szkoły',
+  opis = 'Napisz, ilu masz instruktorów i kursantów. Umówimy prezentację i przygotujemy wycenę pod Twoją szkołę.',
+  id = 'kontakt',
+} = Astro.props;
+---
+<section class="sec" id={id}>
+  <div class="wrap">
+    <div class="cta rv">
+      <div>
+        <h2>{tytul}</h2>
+        <p>{opis}</p>
+        <a class="cta-mail" href={`mailto:${MAIL}`}><Icon name="mail" size={20} />{MAIL}</a>
+        <p class="cta-alt">Wolisz najpierw sam sprawdzić? <a href={DEMO} rel="noopener">Zobacz demo</a></p>
+      </div>
+      <form class="form" data-mailto={MAIL} action={`mailto:${MAIL}`} method="post" enctype="text/plain">
+        <div class="row2">
+          <label>Imię i nazwisko<input name="imie" autocomplete="name" required /></label>
+          <label>Nazwa szkoły<input name="szkola" autocomplete="organization" required /></label>
+        </div>
+        <div class="row2">
+          <label>E-mail lub telefon<input name="kontakt" autocomplete="email" required /></label>
+          <label>Liczba instruktorów
+            <select name="instruktorzy">
+              <option>1–2</option><option>3–5</option><option>6–10</option><option>Ponad 10</option>
+            </select>
+          </label>
+        </div>
+        <label>Wiadomość (opcjonalnie)<textarea name="wiadomosc" placeholder="Np. kategorie, z czego teraz korzystacie"></textarea></label>
+        <button class="btn btn-primary" type="submit">Umów prezentację</button>
+        <small>Formularz otworzy Twój program pocztowy z gotową wiadomością do {MAIL}.</small>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-mailto]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const d = new FormData(form);
+      const body = `Imię i nazwisko: ${d.get('imie')}\nSzkoła: ${d.get('szkola')}\nKontakt: ${d.get('kontakt')}\nLiczba instruktorów: ${d.get('instruktorzy')}\n\n${d.get('wiadomosc') || ''}`;
+      location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent('Prezentacja kursant24: ' + d.get('szkola'))}&body=${encodeURIComponent(body)}`;
+    });
+  });
+</script>

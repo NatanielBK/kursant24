@@ -1,0 +1,18 @@
+---
+// Ramka okna przeglądarki z adresem szkoły w pasku.
+// <Okno adres="szkola-elka.kursant24.pl/platnosci" etykieta="Opis dla czytników ekranu"> …makieta… </Okno>
+// zamkniete = zaokrąglony dół (makieta w środku sekcji); bez tego okno „wchodzi” w dół sekcji jak w hero.
+import Icon from './Icon.astro';
+import { SZKOLA } from './dane';
+interface Props { adres?: string; zamkniete?: boolean; etykieta?: string; class?: string; ciemne?: boolean }
+const { adres = SZKOLA.adres, zamkniete = true, etykieta, class: cls = '', ciemne = false } = Astro.props;
+const [sub, ...reszta] = adres.split('.');
+---
+<figure class:list={['win', { closed: zamkniete, 'win-dark': ciemne }, cls]} aria-label={etykieta} role={etykieta ? 'img' : undefined}>
+  <div class="win-bar" aria-hidden="true">
+    <div class="win-dots"><i></i><i></i><i></i></div>
+    <div class="win-url"><Icon name="lock" size={12} stroke={2.2} /><span><b>{sub}</b>.{reszta.join('.')}</span></div>
+    <div class="win-sp"></div>
+  </div>
+  <div aria-hidden={etykieta ? 'true' : undefined}><slot /></div>
+</figure>

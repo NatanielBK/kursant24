@@ -1,0 +1,384 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/wspolne/Icon.astro';
+import Okno from '../components/wspolne/Okno.astro';
+import Panel from '../components/wspolne/Panel.astro';
+import GrafikTydzien from '../components/wspolne/GrafikTydzien.astro';
+import Telefon from '../components/wspolne/Telefon.astro';
+import LogowanieSzkoly from '../components/wspolne/LogowanieSzkoly.astro';
+import KontaktCTA from '../components/wspolne/KontaktCTA.astro';
+import { DEMO, MAIL } from '../components/wspolne/dane';
+
+// mini-grafik w sekcji "Ułóż grafik": 0 pusto, 1 zajęte, 2 kursant ma czas (do ułożenia)
+const MINI = [
+  [1, 2, 0, 1, 2],
+  [1, 1, 2, 0, 1],
+  [0, 2, 1, 2, 0],
+  [2, 0, 1, 1, 2],
+  [1, 2, 0, 2, 1],
+];
+let ni = 0;
+---
+<Layout title="kursant24 · aplikacja do prowadzenia szkoły jazdy" description="Grafik jazd, kursanci, płatności i czat z kursantami w jednej aplikacji dla OSK. Każda szkoła dostaje osobny serwer i własny adres, np. szkola-elka.kursant24.pl.">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="addr"><Icon name="globe" size={16} /> Twoja szkoła pod adresem <code>szkola-elka.kursant24.pl</code></p>
+        <h1>Cała szkoła jazdy w&nbsp;jednym grafiku</h1>
+      </div>
+      <div>
+        <p class="hero-lead">Jazdy, kursanci, płatności i&nbsp;czat z&nbsp;kursantami w&nbsp;jednej aplikacji. <strong>Każda szkoła działa na osobnym serwerze, pod własnym adresem i&nbsp;z&nbsp;własnym logo.</strong></p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#kontakt">Umów prezentację</a>
+          <a class="btn btn-ghost" href={DEMO} rel="noopener">Zobacz demo <Icon name="arrow" size={16} /></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <Okno adres="szkola-elka.kursant24.pl/grafik" zamkniete={false} etykieta="Panel właściciela kursant24: grafik tygodnia szkoły OSK Elka Gliwice z jazdami trzech instruktorów.">
+        <Panel aktywne="Grafik"><GrafikTydzien /></Panel>
+      </Okno>
+    </div>
+  </div>
+</section>
+
+<!-- DZIEŃ W SZKOLE -->
+<section class="sec" id="jak-dziala">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2>Jeden czwartek w&nbsp;OSK Elka</h2>
+      <p>Cztery role, jedna aplikacja. Każdy widzi tylko to, czego potrzebuje do swojej pracy.</p>
+    </div>
+    <ol class="day rv">
+      <li>
+        <time>7:40</time>
+        <h3>Właściciel otwiera pulpit</h3>
+        <p>Widzi jazdy na dziś, zaległe płatności, brakujące dokumenty i&nbsp;nadchodzące egzaminy. Bez dzwonienia do instruktorów.</p>
+        <span class="who"><Icon name="building" size={15} />Właściciel, menedżer</span>
+      </li>
+      <li>
+        <time>8:00</time>
+        <h3>Instruktor ma plan w&nbsp;telefonie</h3>
+        <p>Lista jazd na dziś z&nbsp;kursantami i&nbsp;pojazdem. Po jeździe oznacza obecność, a&nbsp;kursant podpisuje e-kartę.</p>
+        <span class="who"><Icon name="badge" size={15} />Instruktor</span>
+      </li>
+      <li>
+        <time>12:15</time>
+        <h3>Kursant przyjmuje termin</h3>
+        <p>Instruktor wysyła w&nbsp;czacie propozycję jazdy. Kursant klika „Przyjmij” i&nbsp;jazda trafia do grafiku.</p>
+        <span class="who"><Icon name="phone" size={15} />Kursant</span>
+      </li>
+      <li>
+        <time>16:30</time>
+        <h3>Ktoś odwołał? Okienko się zapełnia</h3>
+        <p>Zwolniony termin widać od razu. Lista oczekujących podpowiada, komu go zaproponować.</p>
+        <span class="who"><Icon name="clock" size={15} />Menedżer</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- GRAFIK -->
+<section class="sec sec-bg" id="grafik">
+  <div class="wrap split">
+    <div class="copy rv">
+      <h2>Grafik, który układa się sam</h2>
+      <p>Kursanci zaznaczają w&nbsp;aplikacji godziny, w&nbsp;których mogą jeździć. Ty widzisz, kto ma czas, i&nbsp;jednym przyciskiem rozkładasz jazdy na wolne okienka instruktorów.</p>
+      <ul class="facts">
+        <li><Icon name="hand" size={18} /><span><strong>Kto ma czas.</strong> Wolne godziny instruktorów na wybrany dzień, z&nbsp;kategoriami, które prowadzą.</span></li>
+        <li><Icon name="sparkles" size={18} /><span><strong>Ułóż grafik.</strong> Jazdy trafiają w&nbsp;godziny wskazane przez kursantów.</span></li>
+        <li><Icon name="clock" size={18} /><span><strong>Lista oczekujących.</strong> Kto chce jeździć częściej, gdy zwolni się termin.</span></li>
+        <li><Icon name="calendar" size={18} /><span><strong>Jazdy, wykłady, egzaminy.</strong> Wewnętrzne i&nbsp;państwowe, w&nbsp;widoku tygodnia, dnia albo listy.</span></li>
+      </ul>
+    </div>
+    <div class="plan rv" aria-label="Przykład: okno Kto ma czas i automatyczne układanie grafiku">
+      <div class="ui">
+        <div class="ui-h"><h3>Kto ma czas</h3><span class="muted">czw, 17 grudnia</span></div>
+        <div class="who-row">
+          <span class="av" style="background:color-mix(in srgb,var(--i-tn) 14%,#fff);color:var(--i-tn)">TN</span>
+          <div><b>Tomasz Nowak</b><div class="slots"><span class="slot busy">8:00–11:30</span><span class="slot">12:00–15:00</span></div></div>
+          <span class="pill gray">B</span>
+        </div>
+        <div class="who-row">
+          <span class="av" style="background:color-mix(in srgb,var(--i-kw) 14%,#fff);color:var(--i-kw)">KW</span>
+          <div><b>Katarzyna Wójcik</b><div class="slots"><span class="slot">8:00–12:00</span><span class="slot busy">12:00–14:00</span></div></div>
+          <span class="pill gray">B</span>
+        </div>
+        <div class="who-row">
+          <span class="av" style="background:color-mix(in srgb,var(--i-rk) 14%,#fff);color:var(--i-rk)">RK</span>
+          <div><b>Robert Kaczmarek</b><div class="slots"><span class="slot">8:00–16:00</span></div></div>
+          <span class="pill gray">A, C</span>
+        </div>
+        <div class="ui-h" style="border-top:1px solid var(--line-2)"><h3>Lista oczekujących</h3><span class="pill info">3</span></div>
+        <div class="wait-row"><div><b>Paweł Dudek</b><small>kat. B · najchętniej po 15:00</small></div><span class="abtn sm">Zaproponuj</span></div>
+        <div class="wait-row"><div><b>Kacper Sikora</b><small>kat. C · rano</small></div><span class="abtn sm">Zaproponuj</span></div>
+      </div>
+      <div class="ui" id="arrange">
+        <div class="ui-h"><h3>Ułóż grafik</h3><span class="muted">Katarzyna Wójcik</span></div>
+        <div class="mini">
+          <div class="mini-grid" aria-hidden="true">
+            <span></span>{['Pn', 'Wt', 'Śr', 'Cz', 'Pt'].map((d) => <span class="hd">{d}</span>)}
+            {MINI.map((row, r) => (
+              <>
+                <span class="hr">{8 + r * 2}:00</span>
+                {row.map((c) => c === 0 ? <span class="cell"></span> : c === 1 ? <span class="cell taken"></span> : <span class="cell new" data-n="B" style={`--i:${ni++}`}></span>)}
+              </>
+            ))}
+          </div>
+          <div class="mini-key">
+            <span><i style="background:color-mix(in srgb,var(--st-ok) 22%,#fff);box-shadow:inset 2px 0 0 var(--st-ok)"></i>zaplanowane</span>
+            <span><i style="background:var(--green-50);box-shadow:inset 0 0 0 1px #bfe8cf"></i>kursant ma czas</span>
+            <span><i style="background:var(--blue)"></i>nowa jazda</span>
+          </div>
+          <div class="mini-foot">
+            <span id="arrange-msg" aria-live="polite">{ni} wolnych okienek</span>
+            <button class="abtn pri" type="button" id="arrange-btn"><Icon name="sparkles" size={16} />Ułóż grafik</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KURSANCI -->
+<section class="sec" id="kursanci">
+  <div class="wrap split rev">
+    <div class="copy rv">
+      <h2>Karta kursanta zamiast segregatora</h2>
+      <p>Godziny wyjeżdżone, płatności i&nbsp;dokumenty jednego kursanta na jednym ekranie. Każdą jazdę podpisują w&nbsp;aplikacji instruktor i&nbsp;kursant.</p>
+      <ul class="facts">
+        <li><Icon name="clock" size={18} /><span><strong>Postęp godzin</strong> liczony z&nbsp;odbytych jazd: kat. B 30&nbsp;h, A 20&nbsp;h, C 20&nbsp;h.</span></li>
+        <li><Icon name="pen" size={18} /><span><strong>E-karta jazd</strong> z&nbsp;podpisem instruktora i&nbsp;kursanta.</span></li>
+        <li><Icon name="file" size={18} /><span><strong>Dokumenty</strong> z&nbsp;terminami. Brakujące widzisz na pulpicie.</span></li>
+      </ul>
+    </div>
+    <div class="stu rv" aria-label="Przykładowa karta kursantki Anny Kowalskiej z e-kartą jazd">
+      <div class="ui">
+        <div class="stu-top">
+          <div class="ring" style="--p:60"><div><span><b class="num">18/30&nbsp;h</b><small>jazdy</small></span></div></div>
+          <div>
+            <div class="stu-name"><h3>Anna Kowalska</h3><span class="pill info">kat. B</span><span class="pill ok">Aktywna</span></div>
+            <div class="kv">
+              <div><small>Instruktor</small><b>Katarzyna Wójcik</b></div>
+              <div><small>Pojazd</small><b>Toyota Yaris · SG 4821K</b></div>
+              <div><small>Następna jazda</small><b>czw 17.12, 15:00</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="ui-h" style="border-top:1px solid var(--line-2)"><h3>E-karta jazd</h3><span class="muted num">9 jazd</span></div>
+        <table class="tbl">
+          <thead><tr><th>Data</th><th>Godziny</th><th class="hide-s">Instruktor</th><th>Podpisy</th></tr></thead>
+          <tbody>
+            <tr><td>15.12</td><td>10:00–12:00</td><td class="hide-s">K. Wójcik</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
+            <tr><td>14.12</td><td>8:00–10:00</td><td class="hide-s">K. Wójcik</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
+            <tr><td>10.12</td><td>14:00–16:00</td><td class="hide-s">K. Wójcik</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
+            <tr><td>8.12</td><td>8:00–10:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
+          </tbody>
+        </table>
+        <div class="docs">
+          <span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Umowa</span>
+          <span class="pill ok"><Icon name="check" size={13} stroke={2.4} />PKK</span>
+          <span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Badanie lekarskie</span>
+          <span class="pill warn"><Icon name="alert" size={13} stroke={2.2} />Zgoda RODO: do podpisu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PŁATNOŚCI -->
+<section class="sec sec-bg" id="platnosci">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2>Wiesz, kto zalega. Zanim zapyta księgowa.</h2>
+      <p>Płatności jednorazowe i&nbsp;raty. Kursant widzi swoje należności w&nbsp;aplikacji i&nbsp;zgłasza przelew, a&nbsp;Ty go potwierdzasz. Zaległości są na pulpicie.</p>
+    </div>
+    <div class="rv" aria-label="Przykładowy ekran Płatności z ratami i zaległościami">
+      <div class="pay-tiles">
+        <div class="tile"><small><Icon name="wallet" size={16} />Do zapłaty łącznie</small><b style="color:var(--blue)">14&nbsp;600&nbsp;zł</b><span>11 kursantów</span></div>
+        <div class="tile"><small><Icon name="alert" size={16} />Po terminie</small><b style="color:var(--red)">2&nbsp;200&nbsp;zł</b><span>2 kursantów do kontaktu</span></div>
+        <div class="tile"><small><Icon name="swap" size={16} />Zgłoszone przelewy</small><b>3</b><span>Czekają na potwierdzenie</span></div>
+        <div class="tile"><small><Icon name="trend" size={16} />Wpłacono (30 dni)</small><b style="color:var(--green)">21&nbsp;350&nbsp;zł</b><span>Potwierdzone wpłaty</span></div>
+      </div>
+      <div class="ui">
+        <div class="ui-h" style="flex-wrap:wrap">
+          <div class="tabs-s"><span>Do zapłaty<em>11</em></span><span class="on">Po terminie<em>2</em></span><span>Zgłoszone<em>3</em></span><span>Rozliczeni</span></div>
+        </div>
+        <div class="pay-row">
+          <span class="av" style="background:var(--red-50);color:#b91c1c">AK</span>
+          <div><b>Anna Kowalska</b><small>Rata 2 z 3 · termin 10.12</small></div>
+          <div class="c3"><small class="num">Wpłacono 2 200 z 3 300 zł</small><div class="bar"><i style="width:66%"></i></div></div>
+          <span class="amt">1&nbsp;100&nbsp;zł</span>
+          <span class="pill bad c5">Po terminie</span>
+        </div>
+        <div class="pay-row">
+          <span class="av" style="background:var(--red-50);color:#b91c1c">MW</span>
+          <div><b>Michał Wróbel</b><small>Rata 2 z 2 · termin 12.12</small></div>
+          <div class="c3"><small class="num">Wpłacono 1 400 z 2 500 zł</small><div class="bar"><i style="width:56%"></i></div></div>
+          <span class="amt">1&nbsp;100&nbsp;zł</span>
+          <span class="pill bad c5">Po terminie</span>
+        </div>
+        <div class="pay-row">
+          <span class="av">OZ</span>
+          <div><b>Oliwia Zielińska</b><small>Przelew zgłoszony 13.12</small></div>
+          <div class="c3"><small class="num">Wpłacono 1 650 z 3 300 zł</small><div class="bar"><i style="width:50%"></i></div></div>
+          <span class="amt">1&nbsp;650&nbsp;zł</span>
+          <span class="abtn sm pri c5">Potwierdź</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CZAT -->
+<section class="sec" id="czat">
+  <div class="wrap split">
+    <div class="copy rv">
+      <h2>Termin jazdy ustalasz w&nbsp;czacie, nie w&nbsp;SMS-ach</h2>
+      <p>Instruktor wysyła propozycję terminu. Kursant klika „Przyjmij” albo „Odrzuć”, a&nbsp;grafik aktualizuje się sam. Ważne zmiany przychodzą jako powiadomienia.</p>
+      <ul class="facts">
+        <li><Icon name="phone" size={18} /><span><strong>Aplikacja na telefon i&nbsp;w&nbsp;przeglądarce.</strong> Kursant loguje się kodem, który dostaje od szkoły.</span></li>
+        <li><Icon name="megaphone" size={18} /><span><strong>Ogłoszenia</strong> do wszystkich kursantów naraz, np. o&nbsp;zmianie godzin wykładu.</span></li>
+      </ul>
+      <p class="muted" style="margin-top:20px;font-size:15px">Spróbuj: kliknij „Przyjmij” na ekranie telefonu.</p>
+    </div>
+    <div class="chat-wrap rv">
+      <Telefon zakladka="Czat" godzina="12:15" etykieta="Telefon kursantki: czat z instruktorką i propozycja terminu jazdy">
+          <div class="ph-head">
+            <span class="av" style="background:color-mix(in srgb,var(--i-kw) 14%,#fff);color:var(--i-kw)">KW</span>
+            <div><h4 style="font-size:16px;letter-spacing:-0.02em">Katarzyna Wójcik</h4><p style="font-size:12px">Instruktorka · kat. B</p></div>
+          </div>
+          <div class="ph-body">
+            <div class="msgs">
+              <div class="msg them">Cześć Aniu, w&nbsp;czwartek zwolniło mi się popołudnie. Pasuje Ci?<small>12:02</small></div>
+              <div class="msg me">Tak, po 15 mogę<small>12:09</small></div>
+              <div class="prop" id="prop">
+                <div class="prop-h"><Icon name="calendar" size={14} stroke={2.2} />Propozycja terminu</div>
+                <div class="prop-t">czwartek, 17 grudnia</div>
+                <div class="prop-s">15:00–17:00 · Jazda · kat. B · plac i&nbsp;miasto</div>
+                <div class="prop-a">
+                  <button type="button" data-a="no"><Icon name="x" size={14} stroke={2.2} />Odrzuć</button>
+                  <button type="button" class="yes" data-a="ok"><Icon name="check" size={14} stroke={2.4} />Przyjmij</button>
+                </div>
+                <div class="prop-done" aria-live="polite"><Icon name="check" size={14} stroke={2.4} /><span>Przyjęte. Jazda jest w&nbsp;grafiku.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ph-input" aria-hidden="true">Napisz wiadomość<i><Icon name="send" size={14} /></i></div>
+      </Telefon>
+      <div class="ui notifs" aria-label="Przykładowe powiadomienia">
+        <div class="ui-h"><h3>Powiadomienia</h3><span class="pill info">3 nowe</span></div>
+        <div class="notif"><span class="ic"><Icon name="check" size={16} /></span><div><b>Anna Kowalska przyjęła termin</b><small>czw 17.12, 15:00 · przed chwilą</small></div></div>
+        <div class="notif"><span class="ic" style="background:var(--red-50);color:#b91c1c"><Icon name="x" size={16} /></span><div><b>Oliwia Zielińska odwołała jazdę</b><small>pt 18.12, 15:00 · 10 min temu</small></div></div>
+        <div class="notif"><span class="ic" style="background:var(--green-50);color:#15803d"><Icon name="swap" size={16} /></span><div><b>Nowy zgłoszony przelew</b><small>Oliwia Zielińska · 1 650 zł · wczoraj</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERWER -->
+<section class="sec srv" id="serwer">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2>Twoja szkoła. Twój serwer. Twój adres.</h2>
+      <p>Każda szkoła dostaje osobną instancję aplikacji na osobnym serwerze. Dane Twoich kursantów nie leżą w&nbsp;jednej bazie z&nbsp;danymi innych szkół.</p>
+    </div>
+    <div class="srv-grid">
+      <div class="rv">
+        <div class="dia" role="img" aria-label="Schemat: każda szkoła ma własny adres, który prowadzi do jej własnego serwera z osobną bazą danych.">
+          <div class="dia-row main-row">
+            <div class="dia-a"><b>OSK Elka Gliwice</b><code>szkola-elka.kursant24.pl</code></div>
+            <div class="dia-line"></div>
+            <div class="dia-s"><span class="ic"><Icon name="server" size={18} /></span><div><b>Serwer szkoły Elka</b><small>własna baza danych</small></div></div>
+          </div>
+          <div class="dia-row">
+            <div class="dia-a"><b>Twoja szkoła</b><code>szkola-twoja.kursant24.pl</code></div>
+            <div class="dia-line"></div>
+            <div class="dia-s"><span class="ic"><Icon name="server" size={18} /></span><div><b>Twój serwer</b><small>własna baza danych</small></div></div>
+          </div>
+          <div class="dia-row">
+            <div class="dia-a"><b>Kolejna szkoła</b><code>szkola-xyz.kursant24.pl</code></div>
+            <div class="dia-line"></div>
+            <div class="dia-s"><span class="ic"><Icon name="server" size={18} /></span><div><b>Jej serwer</b><small>własna baza danych</small></div></div>
+          </div>
+          <p class="dia-note"><Icon name="lock" size={14} />Żadna szkoła nie ma dostępu do serwera innej szkoły.</p>
+        </div>
+        <ul class="srv-list">
+          <li><h3><Icon name="server" size={18} />Osobny serwer</h3><p>Twoja instancja działa niezależnie od innych szkół. Dane są od siebie oddzielone.</p></li>
+          <li><h3><Icon name="globe" size={18} />Własny adres</h3><p>Kursanci i&nbsp;instruktorzy logują się pod adresem Twojej szkoły, np. szkola-xxx.kursant24.pl.</p></li>
+          <li><h3><Icon name="building" size={18} />Twoje logo i&nbsp;nazwa</h3><p>Ekran logowania pokazuje Twoją szkołę. Kursant wie, gdzie się loguje.</p></li>
+          <li><h3><Icon name="shield" size={18} />RODO w&nbsp;aplikacji</h3><p>Umowę powierzenia przetwarzania danych zawierasz w&nbsp;aplikacji.</p></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <LogowanieSzkoly ciemne />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- START -->
+<section class="sec" id="start">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2>Jak zaczynamy współpracę</h2>
+      <p>Bez okresów próbnych i&nbsp;pakietów do wyboru. Przygotowujemy aplikację pod Twoją szkołę.</p>
+    </div>
+    <ol class="steps rv">
+      <li><h3>Rozmowa</h3><p>Pokazujemy aplikację na żywo i&nbsp;pytamy, jak dziś pracuje Twoja szkoła.</p></li>
+      <li><h3>Wycena</h3><p>Cenę ustalamy indywidualnie, pod wielkość szkoły.</p></li>
+      <li><h3>Twoja instancja</h3><p>Stawiamy osobny serwer, adres szkola-xxx.kursant24.pl i&nbsp;ekran logowania z&nbsp;Twoim logo.</p></li>
+      <li><h3>Przeniesienie kursantów</h3><p>Instruktorzy, pojazdy i&nbsp;kursanci trafiają do aplikacji. Kursanci dostają kody do logowania.</p></li>
+      <li><h3>Start</h3><p>Szkoła pracuje w&nbsp;kursant24: grafik, płatności, czat i&nbsp;e-karty w&nbsp;jednym miejscu.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec-bg" id="faq">
+  <div class="wrap faq-grid">
+    <div class="sec-h rv" style="margin:0">
+      <h2>Pytania właścicieli szkół</h2>
+      <p>Nie ma tu Twojego pytania? Napisz na <a href={`mailto:${MAIL}`}>{MAIL}</a>.</p>
+    </div>
+    <div class="faq rv">
+      <details><summary>Ile kosztuje kursant24?<Icon name="down" size={20} /></summary><p>Cenę ustalamy indywidualnie. Zależy od wielkości szkoły: liczby instruktorów, pojazdów i&nbsp;kursantów. Wycenę przygotujemy pod Twoją szkołę po krótkiej rozmowie.</p></details>
+      <details><summary>Czy dane mojej szkoły są oddzielone od innych szkół?<Icon name="down" size={20} /></summary><p>Tak. Każda szkoła ma własną instancję aplikacji na osobnym serwerze. Dane Twoich kursantów nie są przechowywane razem z&nbsp;danymi innych szkół.</p></details>
+      <details><summary>Pod jakim adresem będzie działać aplikacja?<Icon name="down" size={20} /></summary><p>Pod własną subdomeną szkoły, np. szkola-xxx.kursant24.pl. Na ekranie logowania jest nazwa i&nbsp;logo Twojej szkoły, tak jak w&nbsp;demo pod adresem demo.kursant24.pl.</p></details>
+      <details><summary>Czy kursanci muszą coś instalować?<Icon name="down" size={20} /></summary><p>Kursant może korzystać z&nbsp;aplikacji na telefonie albo w&nbsp;przeglądarce. Loguje się loginem i&nbsp;hasłem albo kodem, który dostaje od szkoły.</p></details>
+      <details><summary>Kto w&nbsp;szkole do czego ma dostęp?<Icon name="down" size={20} /></summary><p>Aplikacja ma cztery role: właściciel, menedżer, instruktor i&nbsp;kursant. Instruktor widzi swoje jazdy i&nbsp;kursantów, kursant widzi swój grafik, postęp i&nbsp;płatności.</p></details>
+      <details><summary>Jak wygląda kwestia RODO?<Icon name="down" size={20} /></summary><p>Umowę powierzenia przetwarzania danych osobowych zawierasz w&nbsp;aplikacji.</p></details>
+      <details><summary>Czy mogę zobaczyć aplikację przed rozmową?<Icon name="down" size={20} /></summary><p>Tak. Wejdź na <a href={DEMO} rel="noopener">demo.kursant24.pl</a> i&nbsp;na ekranie logowania wybierz rolę: Kursantka, Instruktor, Menedżer albo Właściciel. Nie trzeba wpisywać hasła.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<KontaktCTA />
+
+<script>
+  // Ułóż grafik
+  const box = document.getElementById('arrange');
+  const btn = document.getElementById('arrange-btn');
+  const msg = document.getElementById('arrange-msg');
+  const n = box?.querySelectorAll('.cell.new').length ?? 0;
+  btn?.addEventListener('click', () => {
+    const on = box!.classList.toggle('is-arranged');
+    msg!.textContent = on ? `Ułożono ${n} jazd` : `${n} wolnych okienek`;
+    btn.lastChild!.textContent = on ? 'Cofnij' : 'Ułóż grafik';
+  });
+
+  // Propozycja terminu
+  const prop = document.getElementById('prop');
+  prop?.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    const ok = b.dataset.a === 'ok';
+    prop.classList.add(ok ? 'is-ok' : 'is-no');
+    prop.querySelector('.prop-done span')!.textContent = ok ? 'Przyjęte. Jazda jest w grafiku.' : 'Odrzucone. Instruktorka dostanie powiadomienie.';
+    setTimeout(() => prop.classList.remove('is-ok', 'is-no'), 4000);
+  }));
+</script>
+</Layout>
