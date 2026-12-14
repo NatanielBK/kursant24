@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import NaglowekStrony from '../components/wspolne/NaglowekStrony.astro';
 import KontaktCTA from '../components/wspolne/KontaktCTA.astro';
 import Icon from '../components/wspolne/Icon.astro';
-import { DEMO } from '../components/wspolne/dane';
 import UstawieniaSzkoly from '../components/s1/UstawieniaSzkoly.astro';
 const base = import.meta.env.BASE_URL;
 
@@ -24,7 +23,6 @@ const PRZYGOTUJ = [
 <Layout title="Wdrożenie kursant24: jak zaczynamy współpracę" description="Rozmowa, wycena pod wielkość szkoły, osobny serwer i adres, przeniesienie kursantów, start. Zobacz, jak wygląda początek współpracy.">
   <NaglowekStrony etykieta="Wdrożenie" tytul="Jak zaczynamy współpracę" opis="Cenę ustalamy po rozmowie, pod wielkość Twojej szkoły. Potem przygotowujemy Twoją instancję i adres, a Ty zaczynasz pracę na swoich danych.">
     <a slot="cta" class="btn btn-primary" href={`${base}kontakt/`}>Umów prezentację</a>
-    <a slot="cta" class="btn btn-ghost" href={DEMO} rel="noopener">Zobacz demo</a>
   </NaglowekStrony>
 
   <section class="sec" id="kroki">

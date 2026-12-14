@@ -1,8 +1,9 @@
 // Wspólne dane demonstracyjne (Szkoła ABC, szkoła wymyślona) i stałe strony.
 // Używaj ich na wszystkich podstronach, żeby makiety były spójne.
 
-export const DEMO = 'https://demo.kursant24.pl';
 export const MAIL = 'kontakt@kursant24.pl';
+/** Formularz kontaktowy: FormSubmit wysyła zgłoszenie na MAIL (bez backendu, bez klucza). */
+export const FORM_URL = `https://formsubmit.co/ajax/${MAIL}`;
 
 /** Twórcy kursant24 (dane jak na v7/v9). */
 export const TWORCY = [

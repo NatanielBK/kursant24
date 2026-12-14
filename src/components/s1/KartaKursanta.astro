@@ -1,21 +1,21 @@
 ---
-// Makieta: karta kursanta (Anna Kowalska): e-karta jazd i dokumenty.
+// Makieta: karta kursanta (Anna Kowalska): historia jazd i dokumenty.
 import Okno from '../wspolne/Okno.astro';
 import Panel from '../wspolne/Panel.astro';
 import Icon from '../wspolne/Icon.astro';
 import { INSTRUKTORZY, inicjaly } from '../wspolne/dane';
 
 const JAZDY = [
-  { d: '12.12', g: '08:00–09:30', h: '1,5 h', t: 'Jazda po mieście, pierwszeństwo' },
-  { d: '10.12', g: '14:00–16:00', h: '2 h', t: 'Plac manewrowy: łuk, parkowanie' },
-  { d: '08.12', g: '10:00–11:30', h: '1,5 h', t: 'Ronda i skrzyżowania' },
+  { d: '12.12', g: '08:00–09:30', h: '1,5 h', p: 'Toyota Yaris' },
+  { d: '10.12', g: '14:00–16:00', h: '2 h', p: 'Toyota Yaris' },
+  { d: '08.12', g: '10:00–11:30', h: '1,5 h', p: 'Skoda Fabia' },
 ];
 const R = 26;
 const C = 2 * Math.PI * R;
 const kol = INSTRUKTORZY.tn.kolor;
 ---
 <div class="fn-nosb">
-  <Okno adres="szkola-abc.kursant24.pl/kursanci" etykieta="Karta kursanta Anny Kowalskiej, kategoria B, instruktor Tomasz Nowak, wyjeżdżone 18 z 30 godzin. E-karta jazd z trzema podpisanymi jazdami i dokumenty: Umowa szkolenia i Zgoda RODO.">
+  <Okno adres="szkola-abc.kursant24.pl/kursanci" etykieta="Karta kursanta Anny Kowalskiej, kategoria B, instruktor Tomasz Nowak, wyjeżdżone 18 z 30 godzin. Historia jazd z trzema jazdami z potwierdzoną obecnością i dokumenty: Umowa szkolenia i Zgoda RODO.">
     <Panel aktywne="Kursanci">
       <div class="kk-head">
         <span class="av kk-av" style={`background:color-mix(in srgb,${kol} 14%,#fff);color:${kol}`}>{inicjaly('Anna Kowalska')}</span>
@@ -32,20 +32,20 @@ const kol = INSTRUKTORZY.tn.kolor;
         </div>
       </div>
 
-      <div class="tabs-s kk-tabs"><span class="on">E-karta jazd</span><span>Płatności</span><span>Dokumenty</span></div>
+      <div class="tabs-s kk-tabs"><span class="on">Jazdy</span><span>Płatności</span><span>Dokumenty</span></div>
 
       <div class="ui kk-card">
         <table class="tbl kk-tbl">
-          <thead><tr><th>Data</th><th>Godziny</th><th>Czas</th><th class="kk-top">Temat</th><th>Instruktor</th><th>Kursant</th></tr></thead>
+          <thead><tr><th>Data</th><th>Godziny</th><th>Czas</th><th class="kk-top">Pojazd</th><th>Instruktor</th><th>Status</th></tr></thead>
           <tbody>
             {JAZDY.map((j) => (
               <tr>
                 <td class="num"><b>{j.d}</b></td>
                 <td class="num">{j.g}</td>
                 <td class="num">{j.h}</td>
-                <td class="kk-top">{j.t}</td>
-                <td><span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Podpisano</span></td>
-                <td><span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Podpisano</span></td>
+                <td class="kk-top">{j.p}</td>
+                <td>T. Nowak</td>
+                <td><span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Obecność potwierdzona</span></td>
               </tr>
             ))}
           </tbody>
@@ -54,8 +54,8 @@ const kol = INSTRUKTORZY.tn.kolor;
           {JAZDY.map((j) => (
             <li>
               <div class="kk-l1"><b class="num">{j.d} · {j.g}</b><span class="num">{j.h}</span></div>
-              <p>{j.t}</p>
-              <div class="kk-sig"><span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Instruktor</span><span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Kursant</span></div>
+              <p>{j.p} · T. Nowak</p>
+              <div class="kk-sig"><span class="pill ok"><Icon name="check" size={13} stroke={2.4} />Obecność potwierdzona</span></div>
             </li>
           ))}
         </ul>
@@ -87,7 +87,7 @@ const kol = INSTRUKTORZY.tn.kolor;
   .kk-tabs { margin-bottom: 12px; display: inline-flex; }
   .kk-card { padding: 0; overflow: hidden; }
   .kk-tbl th, .kk-tbl td { padding: 11px 12px; }
-  .kk-tbl td.num { white-space: nowrap; }
+  .kk-tbl td.num, .kk-tbl td .pill { white-space: nowrap; }
   .kk-tbl .pill, .kk-sig .pill { padding: 0 9px 0 6px; }
   .kk-tbl .pill :global(svg), .kk-sig .pill :global(svg) { flex: none; width: 13px; height: 13px; }
   .kk-list { display: none; }

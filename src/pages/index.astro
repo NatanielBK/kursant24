@@ -8,7 +8,7 @@ import Telefon from '../components/wspolne/Telefon.astro';
 import LogowanieSzkoly from '../components/wspolne/LogowanieSzkoly.astro';
 import KontaktCTA from '../components/wspolne/KontaktCTA.astro';
 import Wiecej from '../components/wspolne/Wiecej.astro';
-import { DEMO, MAIL } from '../components/wspolne/dane';
+import { MAIL } from '../components/wspolne/dane';
 
 // mini-grafik w sekcji "Ułóż grafik": 0 pusto, 1 zajęte, 2 kursant ma czas (do ułożenia)
 const MINI = [
@@ -27,14 +27,14 @@ let ni = 0;
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <p class="addr"><Icon name="globe" size={16} /> Twoja szkoła pod adresem <code>szkola-abc.kursant24.pl</code></p>
+        <p class="addr"><Icon name="globe" size={16} /><span class="addr-l">Własny adres szkoły:</span><span class="addr-s">Twój adres:</span><code>szkola-abc.kursant24.pl</code></p>
         <h1>Cała szkoła jazdy w&nbsp;jednym grafiku</h1>
       </div>
       <div>
         <p class="hero-lead">Jazdy, kursanci, płatności i&nbsp;czat z&nbsp;kursantami w&nbsp;jednej aplikacji. <strong>Każda szkoła działa na osobnym serwerze, pod własnym adresem i&nbsp;z&nbsp;własnym logo.</strong></p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#kontakt">Umów prezentację</a>
-          <a class="btn btn-ghost" href={DEMO} rel="noopener">Zobacz demo <Icon name="arrow" size={16} /></a>
+          <a class="btn btn-ghost" href="#serwer">Jak to działa <Icon name="arrow" size={16} /></a>
         </div>
       </div>
     </div>
@@ -65,7 +65,7 @@ let ni = 0;
       <li>
         <time>8:00</time>
         <h3>Instruktor ma plan w&nbsp;telefonie</h3>
-        <p>Lista jazd na dziś z&nbsp;kursantami i&nbsp;pojazdem. Po jeździe oznacza obecność, a&nbsp;kursant podpisuje e-kartę.</p>
+        <p>Lista jazd na dziś z&nbsp;kursantami i&nbsp;pojazdem. Po jeździe jednym kliknięciem oznacza obecność kursanta.</p>
         <span class="who"><Icon name="badge" size={15} />Instruktor</span>
       </li>
       <li>
@@ -152,15 +152,15 @@ let ni = 0;
   <div class="wrap split rev">
     <div class="copy rv">
       <h2>Karta kursanta zamiast segregatora</h2>
-      <p>Godziny wyjeżdżone, płatności i&nbsp;dokumenty jednego kursanta na jednym ekranie. Każdą jazdę podpisują w&nbsp;aplikacji instruktor i&nbsp;kursant.</p>
+      <p>Godziny wyjeżdżone, historia jazd, płatności i&nbsp;dokumenty jednego kursanta na jednym ekranie.</p>
       <ul class="facts">
         <li><Icon name="clock" size={18} /><span><strong>Postęp godzin</strong> liczony z&nbsp;odbytych jazd: kat. B 30&nbsp;h, A 20&nbsp;h, C 20&nbsp;h.</span></li>
-        <li><Icon name="pen" size={18} /><span><strong>E-karta jazd</strong> z&nbsp;podpisem instruktora i&nbsp;kursanta.</span></li>
+        <li><Icon name="calendar" size={18} /><span><strong>Historia jazd</strong> z&nbsp;datą, instruktorem i&nbsp;potwierdzoną obecnością.</span></li>
         <li><Icon name="file" size={18} /><span><strong>Dokumenty kursanta</strong> w&nbsp;jednym miejscu, ze statusem.</span></li>
       </ul>
-      <Wiecej do="funkcje" kotwica="kursanci">Kursanci i&nbsp;e-karta</Wiecej>
+      <Wiecej do="funkcje" kotwica="kursanci">Karta kursanta</Wiecej>
     </div>
-    <div class="stu rv" aria-label="Przykładowa karta kursantki Anny Kowalskiej z e-kartą jazd">
+    <div class="stu rv" aria-label="Przykładowa karta kursantki Anny Kowalskiej z historią jazd">
       <div class="ui">
         <div class="stu-top">
           <div class="ring" style="--p:60"><div><span><b class="num">18/30&nbsp;h</b><small>jazdy</small></span></div></div>
@@ -173,14 +173,14 @@ let ni = 0;
             </div>
           </div>
         </div>
-        <div class="ui-h" style="border-top:1px solid var(--line-2)"><h3>E-karta jazd</h3><span class="muted num">9 jazd</span></div>
+        <div class="ui-h" style="border-top:1px solid var(--line-2)"><h3>Historia jazd</h3><span class="muted num">9 jazd</span></div>
         <table class="tbl">
-          <thead><tr><th>Data</th><th>Godziny</th><th class="hide-s">Instruktor</th><th>Podpisy</th></tr></thead>
+          <thead><tr><th>Data</th><th>Godziny</th><th class="hide-s">Instruktor</th><th>Obecność</th></tr></thead>
           <tbody>
-            <tr><td>15.12</td><td>10:00–12:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
-            <tr><td>14.12</td><td>8:00–10:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
-            <tr><td>10.12</td><td>14:00–16:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
-            <tr><td>8.12</td><td>8:00–10:00</td><td class="hide-s">K. Wójcik</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obaj</span></td></tr>
+            <tr><td>15.12</td><td>10:00–12:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obecny</span></td></tr>
+            <tr><td>14.12</td><td>8:00–10:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obecny</span></td></tr>
+            <tr><td>10.12</td><td>14:00–16:00</td><td class="hide-s">T. Nowak</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obecny</span></td></tr>
+            <tr><td>8.12</td><td>8:00–10:00</td><td class="hide-s">K. Wójcik</td><td><span class="sig"><Icon name="check" size={14} stroke={2.4} />obecny</span></td></tr>
           </tbody>
         </table>
         <div class="docs">
@@ -340,7 +340,7 @@ let ni = 0;
       <li><h3>Wycena</h3><p>Cenę ustalamy indywidualnie, pod wielkość szkoły.</p></li>
       <li><h3>Twoja instancja</h3><p>Stawiamy osobny serwer, adres szkola-xxx.kursant24.pl i&nbsp;ekran logowania z&nbsp;Twoim logo.</p></li>
       <li><h3>Dane szkoły</h3><p>Instruktorzy, pojazdy i&nbsp;kursanci trafiają do aplikacji. Kursanci dostają kody do logowania.</p></li>
-      <li><h3>Start</h3><p>Szkoła pracuje w&nbsp;kursant24: grafik, płatności, czat i&nbsp;e-karty w&nbsp;jednym miejscu.</p></li>
+      <li><h3>Start</h3><p>Szkoła pracuje w&nbsp;kursant24: grafik, kursanci, płatności i&nbsp;czat w&nbsp;jednym miejscu.</p></li>
     </ol>
   </div>
 </section>
@@ -356,10 +356,10 @@ let ni = 0;
     <div class="faq rv">
       <details><summary>Ile kosztuje kursant24?<Icon name="down" size={20} /></summary><p>Cenę ustalamy indywidualnie, pod wielkość szkoły. Wycenę przygotujemy pod Twoją szkołę po krótkiej rozmowie.</p></details>
       <details><summary>Czy dane mojej szkoły są oddzielone od innych szkół?<Icon name="down" size={20} /></summary><p>Tak. Każda szkoła ma własną instancję aplikacji na osobnym serwerze. Dane Twoich kursantów nie są przechowywane razem z&nbsp;danymi innych szkół.</p></details>
-      <details><summary>Pod jakim adresem będzie działać aplikacja?<Icon name="down" size={20} /></summary><p>Pod własną subdomeną szkoły, np. szkola-xxx.kursant24.pl. Na ekranie logowania jest nazwa i&nbsp;logo Twojej szkoły, tak jak w&nbsp;demo pod adresem demo.kursant24.pl.</p></details>
+      <details><summary>Pod jakim adresem będzie działać aplikacja?<Icon name="down" size={20} /></summary><p>Pod własną subdomeną szkoły, np. szkola-xxx.kursant24.pl. Na ekranie logowania jest nazwa i&nbsp;logo Twojej szkoły.</p></details>
       <details><summary>Czy kursanci muszą coś instalować?<Icon name="down" size={20} /></summary><p>Kursant może korzystać z&nbsp;aplikacji na telefonie albo w&nbsp;przeglądarce. Loguje się loginem i&nbsp;hasłem albo kodem, który dostaje od szkoły.</p></details>
       <details><summary>Kto w&nbsp;szkole do czego ma dostęp?<Icon name="down" size={20} /></summary><p>Aplikacja ma cztery role: właściciel, menedżer, instruktor i&nbsp;kursant. Instruktor widzi swoje jazdy i&nbsp;kursantów, kursant widzi swój grafik, postęp i&nbsp;płatności.</p></details>
-      <details><summary>Czy mogę zobaczyć aplikację przed rozmową?<Icon name="down" size={20} /></summary><p>Tak. Wejdź na <a href={DEMO} rel="noopener">demo.kursant24.pl</a> i&nbsp;na ekranie logowania wybierz rolę: Kursantka, Instruktor, Menedżer albo Właściciel. Nie trzeba wpisywać hasła.</p></details>
+      <details><summary>Czy mogę zobaczyć aplikację przed zakupem?<Icon name="down" size={20} /></summary><p>Tak. Na prezentacji pokazujemy aplikację na żywo, w&nbsp;każdej roli: właściciel, menedżer, instruktor i&nbsp;kursant. Na życzenie udostępniamy też wersję demonstracyjną do samodzielnego sprawdzenia. <a href="#kontakt">Umów prezentację</a>.</p></details>
     </div>
   </div>
 </section>

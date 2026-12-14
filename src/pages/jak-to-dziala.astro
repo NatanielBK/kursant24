@@ -3,10 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/wspolne/Icon.astro';
 import Pulpit from '../components/s2/Pulpit.astro';
 import InstruktorTelefon from '../components/s2/InstruktorTelefon.astro';
-import PodpisTelefon from '../components/s2/PodpisTelefon.astro';
 import KursantStart from '../components/s2/KursantStart.astro';
 import BlokCTA from '../components/s2/BlokCTA.astro';
-import { DEMO } from '../components/wspolne/dane';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 const role = [
@@ -22,7 +20,7 @@ const zakladki = [
   ['Profil', 'dane i ustawienia konta'],
 ];
 ---
-<Layout title="Jak działa kursant24: właściciel, instruktor, kursant" description="Właściciel prowadzi szkołę w panelu, instruktor ma grafik i e-kartę w telefonie, kursant zaznacza wolne godziny i przyjmuje terminy. Zobacz, jak to wygląda.">
+<Layout title="Jak działa kursant24: właściciel, instruktor, kursant" description="Właściciel prowadzi szkołę w panelu, instruktor ma grafik w telefonie, kursant zaznacza wolne godziny i przyjmuje terminy. Zobacz, jak to wygląda.">
 
   <!-- 2.1 HERO -->
   <section class="jd-hero">
@@ -71,8 +69,8 @@ const zakladki = [
     <div class="wrap split rev">
       <div class="copy rv">
         <p class="eyebrow">Instruktor</p>
-        <h2>Swój grafik w telefonie, e-karta po każdej jeździe</h2>
-        <p>Instruktor loguje się na adresie szkoły i widzi swoje jazdy na dziś. Po jeździe oznacza obecność i podpisuje e-kartę razem z kursantem. Z kursantami pisze w czacie aplikacji.</p>
+        <h2>Swój grafik w telefonie, obecność jednym dotknięciem</h2>
+        <p>Instruktor loguje się na adresie szkoły i widzi swoje jazdy na dziś. Po jeździe oznacza obecność kursanta. Z kursantami pisze w czacie aplikacji.</p>
         <ul class="facts">
           <li><Icon name="check" size={18} /><span>Każda jazda ma status, więc widać, co jeszcze trzeba oznaczyć.</span></li>
           <li><Icon name="check" size={18} /><span>Obecność albo nieobecność oznacza jednym dotknięciem.</span></li>
@@ -81,7 +79,6 @@ const zakladki = [
       </div>
       <div class="jd-phones rv">
         <InstruktorTelefon />
-        <div class="jd-phone2"><PodpisTelefon /></div>
       </div>
     </div>
   </section>
@@ -112,14 +109,14 @@ const zakladki = [
         <li><p><strong>Kursant</strong> zaznacza w aplikacji: czwartek, 14:00–18:00.</p></li>
         <li><p><strong>Ty</strong> klikasz „Ułóż automatycznie” i dotykasz propozycji: czwartek 14:00–15:30 z Tomaszem Nowakiem.</p></li>
         <li><p><strong>Instruktor</strong> widzi ją w swoim telefonie. Kursant dostaje termin w aplikacji.</p></li>
-        <li><p><strong>Po jeździe</strong> instruktor i Anna podpisują e-kartę jazd w aplikacji.</p></li>
+        <li><p><strong>Po jeździe</strong> instruktor oznacza obecność, a godziny Anny same się doliczają.</p></li>
       </ol>
     </div>
   </section>
 
   <!-- 2.6 CTA -->
-  <BlokCTA id="demo" tytul="Pokażemy to na żywo, w roli, która Cię interesuje" glowny={{ etykieta: 'Zobacz demo', href: DEMO, zewnetrzny: true }} drugi={{ etykieta: 'Umów prezentację', href: `${base}kontakt/` }}>
-    W demo zalogujesz się jako kursantka, instruktor, menedżer albo właściciel, bez hasła.
+  <BlokCTA id="demo" tytul="Pokażemy to na żywo, w roli, która Cię interesuje" glowny={{ etykieta: 'Umów prezentację', href: `${base}kontakt/` }} drugi={{ etykieta: 'Zobacz funkcje', href: `${base}funkcje/` }}>
+    Na prezentacji pokażemy aplikację w każdej roli: właściciela, menedżera, instruktora i kursanta.
   </BlokCTA>
 </Layout>
 

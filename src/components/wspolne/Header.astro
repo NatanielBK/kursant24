@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { NAWIGACJA, DEMO } from './dane';
+import { NAWIGACJA } from './dane';
 
 const base = import.meta.env.BASE_URL;
 // Pokazujemy tylko podstrony, które już istnieją (żadnych martwych linków w trakcie prac zespołu).
@@ -20,7 +20,6 @@ const sciezka = Astro.url.pathname.replace(base, '').replace(/\/$/, '');
       ))}
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-ghost" href={DEMO} rel="noopener">Zobacz demo</a>
       <a class="btn btn-primary" href={kontakt}>Umów prezentację</a>
       {linki.length > 0 && (
         <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
@@ -35,7 +34,7 @@ const sciezka = Astro.url.pathname.replace(base, '').replace(/\/$/, '');
         {linki.map((l) => (
           <a href={`${base}${l.sciezka}/`} aria-current={sciezka === l.sciezka ? 'page' : undefined}>{l.tytul}<Icon name="right" size={18} /></a>
         ))}
-        <a href={DEMO} rel="noopener">Zobacz demo<Icon name="right" size={18} /></a>
+        <a href={kontakt}>Kontakt<Icon name="right" size={18} /></a>
       </div>
     </div>
   )}

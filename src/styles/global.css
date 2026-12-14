@@ -123,7 +123,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 .addr { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--blue-50); color: var(--blue-700); font-size: 14px; font-weight: 560; }
 .addr svg { color: var(--blue); }
-.addr code { font-family: inherit; font-weight: 700; color: var(--blue); }
+.addr code { font-family: inherit; font-weight: 700; color: var(--blue); white-space: nowrap; }
+.addr-s { display: none; }
 .hero-stage { position: relative; margin-top: 56px; }
 @media (max-width: 900px) {
   .hero { padding-top: 40px; }
@@ -489,6 +490,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form small { color: var(--ink-3); font-size: 13px; }
 .form .btn { width: 100%; }
+.form-fields { display: grid; gap: 14px; }
+.form-fields[hidden], .form-ok[hidden], .form-err[hidden] { display: none; }
+.form-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form .btn:disabled { opacity: .7; cursor: progress; }
+.form-err { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--red-50); color: #b91c1c; font-size: 14px; font-weight: 550; }
+.form-err a { color: inherit; text-decoration: underline; }
+.form-ok { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 36px 12px; outline: none; }
+.form-ok-ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--green-50); color: #15803d; }
+.form-ok h3 { font-size: 22px; letter-spacing: -0.03em; }
+.form-ok p { color: var(--ink-2); }
 @media (max-width: 900px) { .cta { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; border-radius: 22px; } }
 @media (max-width: 480px) { .form .row2 { grid-template-columns: 1fr; } .form { padding: 18px; } }
 
@@ -551,8 +562,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero h1 { font-size: 40px; }
   .phero h1 { font-size: 34px; }
   .hero-lead { font-size: 16.5px; }
-  .addr { font-size: 13px; margin-bottom: 16px; padding: 5px 12px 5px 8px; flex-wrap: wrap; row-gap: 0; }
-  .addr code { white-space: nowrap; }
+  .addr { font-size: 13px; gap: 6px; margin-bottom: 16px; padding: 5px 12px 5px 8px; white-space: nowrap; max-width: 100%; }
+  .addr-l { display: none; }
+  .addr-s { display: inline; }
   .hero-cta .btn { flex: 1 1 100%; justify-content: center; }
   .hero-stage { margin-top: 28px; }
   /* grafik w makiecie: trzy pełne dni zamiast ucietego trzeciego */

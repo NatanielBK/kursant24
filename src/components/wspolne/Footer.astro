@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { NAWIGACJA, DEMO, MAIL, TWORCY, FIKCJA } from './dane';
+import { NAWIGACJA, MAIL, TWORCY, FIKCJA } from './dane';
 
 const base = import.meta.env.BASE_URL;
 const strony = Object.keys(import.meta.glob('/src/pages/**/*.astro'));
@@ -36,7 +36,6 @@ const telHref = (t: string) => `tel:+48${t.replace(/\s/g, '')}`;
         <a href={base}>Strona główna</a>
         {linki.map((l) => <a href={`${base}${l.sciezka}/`}>{l.tytul}</a>)}
         {istnieje('kontakt') && <a href={`${base}kontakt/`}>Kontakt</a>}
-        <a href={DEMO} rel="noopener">Demo aplikacji</a>
       </nav>
     </div>
 

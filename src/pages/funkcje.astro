@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import NaglowekStrony from '../components/wspolne/NaglowekStrony.astro';
 import KontaktCTA from '../components/wspolne/KontaktCTA.astro';
 import Icon from '../components/wspolne/Icon.astro';
-import { DEMO } from '../components/wspolne/dane';
 import ListaGrafik from '../components/s1/ListaGrafik.astro';
 import Planowanie from '../components/s1/Planowanie.astro';
 import KartaKursanta from '../components/s1/KartaKursanta.astro';
@@ -30,10 +29,9 @@ const WIERSZE = [
   { e: 'Umowa powierzenia danych (RODO)', o: 'dostępna w aplikacji.' },
 ];
 ---
-<Layout title="Funkcje kursant24: grafik, kursanci, płatności, czat" description="Grafik jazd z automatycznym układaniem, karta kursanta z e-kartą jazd, płatności i raty, czat z propozycjami terminów. Zobacz każdy ekran panelu.">
+<Layout title="Funkcje kursant24: grafik, kursanci, płatności, czat" description="Grafik jazd z automatycznym układaniem, karta kursanta z historią jazd, płatności i raty, czat z propozycjami terminów. Zobacz każdy ekran panelu.">
   <NaglowekStrony etykieta="Funkcje" tytul="Wszystko, czym zajmuje się biuro szkoły jazdy. W&nbsp;jednym panelu." opis="Grafik, kursanci, płatności, czat i dokumenty w jednym miejscu. Poniżej każdy moduł po kolei, z ekranami takimi, jakie zobaczysz po zalogowaniu.">
     <a slot="cta" class="btn btn-primary" href={`${base}kontakt/`}>Umów prezentację</a>
-    <a slot="cta" class="btn btn-ghost" href={DEMO} rel="noopener">Zobacz demo</a>
   </NaglowekStrony>
 
   <nav class="fn-sub" aria-label="Moduły na tej stronie">
@@ -77,11 +75,11 @@ const WIERSZE = [
     <div class="wrap split">
       <div class="copy rv">
         <p class="fn-eyebrow">Kursanci</p>
-        <h2>Karta kursanta: godziny, e-karta jazd, dokumenty</h2>
-        <p>Każdy kursant ma swoją kartę: kategoria, instruktor, wyjeżdżone godziny, płatności i dokumenty. Po jeździe instruktor i kursant podpisują e-kartę jazd w aplikacji.</p>
+        <h2>Karta kursanta: godziny, jazdy, dokumenty</h2>
+        <p>Każdy kursant ma swoją kartę: kategoria, instruktor, wyjeżdżone godziny, płatności i dokumenty. Każda odbyta jazda trafia do historii z potwierdzoną obecnością.</p>
         <ul class="facts">
           <li><Icon name="trend" size={18} /><span>Postęp godzin widać od razu, np. 18 z 30 h dla kategorii B.</span></li>
-          <li><Icon name="pen" size={18} /><span>Każda jazda w e-karcie ma datę, godziny, temat i dwa podpisy.</span></li>
+          <li><Icon name="calendar" size={18} /><span>Historia jazd: data, godziny, pojazd, instruktor i status obecności.</span></li>
           <li><Icon name="file" size={18} /><span>Umowy i pliki kursanta leżą w zakładce Dokumenty, nie w segregatorze.</span></li>
         </ul>
       </div>
