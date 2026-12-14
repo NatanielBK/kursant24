@@ -58,7 +58,7 @@ let ni = 0;
       <li>
         <time>7:40</time>
         <h3>Właściciel otwiera pulpit</h3>
-        <p>Widzi jazdy na dziś, zaległe płatności, brakujące dokumenty i&nbsp;nadchodzące egzaminy. Bez dzwonienia do instruktorów.</p>
+        <p>Widzi jazdy na dziś, zaległe płatności i&nbsp;nadchodzące egzaminy. Bez dzwonienia do instruktorów.</p>
         <span class="who"><Icon name="building" size={15} />Właściciel, menedżer</span>
       </li>
       <li>
@@ -70,13 +70,13 @@ let ni = 0;
       <li>
         <time>12:15</time>
         <h3>Kursant przyjmuje termin</h3>
-        <p>Instruktor wysyła w&nbsp;czacie propozycję jazdy. Kursant klika „Przyjmij” i&nbsp;jazda trafia do grafiku.</p>
+        <p>Instruktor wysyła w&nbsp;czacie propozycję jazdy. Kursant klika „Przyjmij” albo „Odrzuć”. Bez dzwonienia i&nbsp;SMS-ów.</p>
         <span class="who"><Icon name="phone" size={15} />Kursant</span>
       </li>
       <li>
         <time>16:30</time>
-        <h3>Ktoś odwołał? Okienko się zapełnia</h3>
-        <p>Zwolniony termin widać od razu. Lista oczekujących podpowiada, komu go zaproponować.</p>
+        <h3>Ktoś odwołał? Widać to od razu</h3>
+        <p>Zwolniony termin widać w&nbsp;grafiku. Kursanci z&nbsp;listy oczekujących czekają na wolne okienka.</p>
         <span class="who"><Icon name="clock" size={15} />Menedżer</span>
       </li>
     </ol>
@@ -87,11 +87,11 @@ let ni = 0;
 <section class="sec sec-bg" id="grafik">
   <div class="wrap split">
     <div class="copy rv">
-      <h2>Grafik, który układa się sam</h2>
-      <p>Kursanci zaznaczają w&nbsp;aplikacji godziny, w&nbsp;których mogą jeździć. Ty widzisz, kto ma czas, i&nbsp;jednym przyciskiem rozkładasz jazdy na wolne okienka instruktorów.</p>
+      <h2>Grafik całej szkoły na jednym ekranie</h2>
+      <p>Jazdy, wykłady i&nbsp;egzaminy wszystkich instruktorów w&nbsp;jednym miejscu. Sprawdzasz, kto ma czas, i&nbsp;planujesz jazdy na wolne okienka bez dzwonienia po instruktorach.</p>
       <ul class="facts">
-        <li><Icon name="hand" size={18} /><span><strong>Kto ma czas.</strong> Wolne godziny instruktorów na wybrany dzień, z&nbsp;kategoriami, które prowadzą.</span></li>
-        <li><Icon name="sparkles" size={18} /><span><strong>Ułóż grafik.</strong> Jazdy trafiają w&nbsp;godziny wskazane przez kursantów.</span></li>
+        <li><Icon name="hand" size={18} /><span><strong>Kto ma czas.</strong> Wolne okienka instruktorów na wybrany dzień.</span></li>
+        <li><Icon name="sparkles" size={18} /><span><strong>Ułóż grafik.</strong> Planowanie jazd na wolne okienka w&nbsp;jednym widoku.</span></li>
         <li><Icon name="clock" size={18} /><span><strong>Lista oczekujących.</strong> Kto chce jeździć częściej, gdy zwolni się termin.</span></li>
         <li><Icon name="calendar" size={18} /><span><strong>Jazdy, wykłady, egzaminy.</strong> Wewnętrzne i&nbsp;państwowe, w&nbsp;widoku tygodnia, dnia albo listy.</span></li>
       </ul>
@@ -133,7 +133,7 @@ let ni = 0;
           </div>
           <div class="mini-key">
             <span><i style="background:color-mix(in srgb,var(--st-ok) 22%,#fff);box-shadow:inset 2px 0 0 var(--st-ok)"></i>zaplanowane</span>
-            <span><i style="background:var(--green-50);box-shadow:inset 0 0 0 1px #bfe8cf"></i>kursant ma czas</span>
+            <span><i style="background:var(--green-50);box-shadow:inset 0 0 0 1px #bfe8cf"></i>wolne okienko</span>
             <span><i style="background:var(--blue)"></i>nowa jazda</span>
           </div>
           <div class="mini-foot">
@@ -155,7 +155,7 @@ let ni = 0;
       <ul class="facts">
         <li><Icon name="clock" size={18} /><span><strong>Postęp godzin</strong> liczony z&nbsp;odbytych jazd: kat. B 30&nbsp;h, A 20&nbsp;h, C 20&nbsp;h.</span></li>
         <li><Icon name="pen" size={18} /><span><strong>E-karta jazd</strong> z&nbsp;podpisem instruktora i&nbsp;kursanta.</span></li>
-        <li><Icon name="file" size={18} /><span><strong>Dokumenty</strong> z&nbsp;terminami. Brakujące widzisz na pulpicie.</span></li>
+        <li><Icon name="file" size={18} /><span><strong>Dokumenty kursanta</strong> w&nbsp;jednym miejscu, ze statusem.</span></li>
       </ul>
       <Wiecej do="funkcje" kotwica="kursanci">Kursanci i&nbsp;e-karta</Wiecej>
     </div>
@@ -243,7 +243,7 @@ let ni = 0;
   <div class="wrap split">
     <div class="copy rv">
       <h2>Termin jazdy ustalasz w&nbsp;czacie, nie w&nbsp;SMS-ach</h2>
-      <p>Instruktor wysyła propozycję terminu. Kursant klika „Przyjmij” albo „Odrzuć”, a&nbsp;grafik aktualizuje się sam. Ważne zmiany przychodzą jako powiadomienia.</p>
+      <p>Instruktor wysyła propozycję terminu. Kursant klika „Przyjmij” albo „Odrzuć”. Nie trzeba dzwonić ani pisać SMS-ów. Ważne zmiany widać w&nbsp;powiadomieniach.</p>
       <ul class="facts">
         <li><Icon name="phone" size={18} /><span><strong>Aplikacja na telefon i&nbsp;w&nbsp;przeglądarce.</strong> Kursant loguje się kodem, który dostaje od szkoły.</span></li>
         <li><Icon name="megaphone" size={18} /><span><strong>Ogłoszenia</strong> do wszystkich kursantów naraz, np. o&nbsp;zmianie godzin wykładu.</span></li>
@@ -254,7 +254,7 @@ let ni = 0;
       <Telefon zakladka="Czat" godzina="12:15" etykieta="Telefon kursantki: czat z instruktorem i propozycja terminu jazdy">
           <div class="ph-head">
             <span class="av" style="background:color-mix(in srgb,var(--i-tn) 14%,#fff);color:var(--i-tn)">TN</span>
-            <div><h4 style="font-size:16px;letter-spacing:-0.02em">Tomasz Nowak</h4><p style="font-size:12px">Instruktor · kat. B</p></div>
+            <div><b style="display:block;font-size:16px;font-weight:800;letter-spacing:-0.02em">Tomasz Nowak</b><p style="font-size:12px">Instruktor · kat. B</p></div>
           </div>
           <div class="ph-body">
             <div class="msgs">
@@ -268,7 +268,7 @@ let ni = 0;
                   <button type="button" data-a="no"><Icon name="x" size={14} stroke={2.2} />Odrzuć</button>
                   <button type="button" class="yes" data-a="ok"><Icon name="check" size={14} stroke={2.4} />Przyjmij</button>
                 </div>
-                <div class="prop-done" aria-live="polite"><Icon name="check" size={14} stroke={2.4} /><span>Przyjęte. Jazda jest w&nbsp;grafiku.</span></div>
+                <div class="prop-done" aria-live="polite"><Icon name="check" size={14} stroke={2.4} /><span>Przyjęte. Instruktor zobaczy odpowiedź.</span></div>
               </div>
             </div>
           </div>
@@ -338,7 +338,7 @@ let ni = 0;
       <li><h3>Rozmowa</h3><p>Pokazujemy aplikację na żywo i&nbsp;pytamy, jak dziś pracuje Twoja szkoła.</p></li>
       <li><h3>Wycena</h3><p>Cenę ustalamy indywidualnie, pod wielkość szkoły.</p></li>
       <li><h3>Twoja instancja</h3><p>Stawiamy osobny serwer, adres szkola-xxx.kursant24.pl i&nbsp;ekran logowania z&nbsp;Twoim logo.</p></li>
-      <li><h3>Przeniesienie kursantów</h3><p>Instruktorzy, pojazdy i&nbsp;kursanci trafiają do aplikacji. Kursanci dostają kody do logowania.</p></li>
+      <li><h3>Dane szkoły</h3><p>Instruktorzy, pojazdy i&nbsp;kursanci trafiają do aplikacji. Kursanci dostają kody do logowania.</p></li>
       <li><h3>Start</h3><p>Szkoła pracuje w&nbsp;kursant24: grafik, płatności, czat i&nbsp;e-karty w&nbsp;jednym miejscu.</p></li>
     </ol>
   </div>
@@ -353,7 +353,7 @@ let ni = 0;
       <Wiecej do="faq">Wszystkie pytania</Wiecej>
     </div>
     <div class="faq rv">
-      <details><summary>Ile kosztuje kursant24?<Icon name="down" size={20} /></summary><p>Cenę ustalamy indywidualnie. Zależy od wielkości szkoły: liczby instruktorów, pojazdów i&nbsp;kursantów. Wycenę przygotujemy pod Twoją szkołę po krótkiej rozmowie.</p></details>
+      <details><summary>Ile kosztuje kursant24?<Icon name="down" size={20} /></summary><p>Cenę ustalamy indywidualnie, pod wielkość szkoły. Wycenę przygotujemy pod Twoją szkołę po krótkiej rozmowie.</p></details>
       <details><summary>Czy dane mojej szkoły są oddzielone od innych szkół?<Icon name="down" size={20} /></summary><p>Tak. Każda szkoła ma własną instancję aplikacji na osobnym serwerze. Dane Twoich kursantów nie są przechowywane razem z&nbsp;danymi innych szkół.</p></details>
       <details><summary>Pod jakim adresem będzie działać aplikacja?<Icon name="down" size={20} /></summary><p>Pod własną subdomeną szkoły, np. szkola-xxx.kursant24.pl. Na ekranie logowania jest nazwa i&nbsp;logo Twojej szkoły, tak jak w&nbsp;demo pod adresem demo.kursant24.pl.</p></details>
       <details><summary>Czy kursanci muszą coś instalować?<Icon name="down" size={20} /></summary><p>Kursant może korzystać z&nbsp;aplikacji na telefonie albo w&nbsp;przeglądarce. Loguje się loginem i&nbsp;hasłem albo kodem, który dostaje od szkoły.</p></details>
@@ -383,7 +383,7 @@ let ni = 0;
   prop?.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
     const ok = b.dataset.a === 'ok';
     prop.classList.add(ok ? 'is-ok' : 'is-no');
-    prop.querySelector('.prop-done span')!.textContent = ok ? 'Przyjęte. Jazda jest w grafiku.' : 'Odrzucone. Instruktorka dostanie powiadomienie.';
+    prop.querySelector('.prop-done span')!.textContent = ok ? 'Przyjęte. Instruktor zobaczy odpowiedź.' : 'Odrzucone. Instruktor zobaczy odpowiedź.';
     setTimeout(() => prop.classList.remove('is-ok', 'is-no'), 4000);
   }));
 </script>

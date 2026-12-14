@@ -13,7 +13,7 @@
   --line-2: #eef2f8;
   --ink: #0f172a;
   --ink-2: #475569;
-  --ink-3: #64748b;
+  --ink-3: #586579;
   --green: #16a34a;
   --green-50: #e8f7ee;
   --red: #dc2626;
@@ -29,9 +29,9 @@
   --st-stu: #e0607e;
   --st-off: #b8c0cc;
   /* instruktorzy */
-  --i-tn: #6d5bd0;
-  --i-kw: #0f9f8f;
-  --i-rk: #d9730d;
+  --i-tn: #5b46c4;
+  --i-kw: #08695f;
+  --i-rk: #9a4508;
   --r-s: 10px;
   --r: 14px;
   --r-l: 20px;
@@ -376,7 +376,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .msg { max-width: 82%; padding: 9px 12px; border-radius: 16px; background: #fff; font-size: 13px; }
 .msg.me { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 5px; }
 .msg.them { border-bottom-left-radius: 5px; }
-.msg small { display: block; font-size: 10.5px; opacity: .65; margin-top: 3px; }
+.msg small { display: block; font-size: 10.5px; opacity: .8; margin-top: 3px; }
+.msg.me small { opacity: .9; }
 .prop { background: #fff; border-radius: 16px; border: 1px solid var(--blue-100); padding: 12px; max-width: 92%; }
 .prop-h { display: flex; align-items: center; gap: 7px; color: var(--blue); font-weight: 700; font-size: 12px; }
 .prop-t { font-size: 15px; font-weight: 750; letter-spacing: -0.02em; margin: 6px 0 2px; }
