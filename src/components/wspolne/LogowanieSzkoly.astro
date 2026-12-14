@@ -1,4 +1,5 @@
 ---
+import LogoZnak from './LogoZnak.astro';
 // Ekran logowania szkoły pod jej własnym adresem (logo i nazwa szkoły po lewej, logowanie po prawej).
 // ciemne = wersja na granatowe tło sekcji.
 import Okno from './Okno.astro';
@@ -11,7 +12,7 @@ const { ciemne = false, tryb = 'kod' } = Astro.props;
   <div class="login">
     <div class="login-l">
       <div>
-        <div class="k"><span class="sq"><svg width="11" height="14" viewBox="0 0 14 18"><path d="M1 0h4.2v13.6H13V18H1z" fill="#0B4FD8"/></svg></span>kursant<b>24</b></div>
+        <div class="k"><LogoZnak kolor="bialy" class="sq" /><span>kursant<b>24</b></span></div>
         <div class="x"><Icon name="x" size={16} /></div>
         <div class="s"><svg width="13" height="17" viewBox="0 0 14 18"><path d="M1 0h4.2v13.6H13V18H1z" fill="#fff"/></svg></div>
         <strong>{SZKOLA.nazwa}</strong>

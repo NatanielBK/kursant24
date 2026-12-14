@@ -1,0 +1,19 @@
+---
+// Znak kursant24: pochylone „L” ze smugami (logo „L-smugi”, w użyciu od 25.11.2026).
+// kolor: 'niebieski' (gradient, na jasne tło) albo 'bialy' (na niebieskie/ciemne tło).
+interface Props { kolor?: 'niebieski' | 'bialy'; class?: string }
+const { kolor = 'niebieski', class: cls = '' } = Astro.props;
+const id = 'lz' + Math.random().toString(36).slice(2, 8);
+const bialy = kolor === 'bialy';
+const smuga = bialy ? '#fff' : '#2F6BF0';
+---
+<svg class:list={['logo-znak', cls]} viewBox="32 88 392 336" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1="150" y1="100" x2="420" y2="410"><stop offset="0" stop-color="#3D7DFF" /><stop offset="1" stop-color="#0838A8" /></linearGradient>
+    <linearGradient id={`${id}s`} gradientUnits="userSpaceOnUse" x1="44" y1="0" x2="206" y2="0"><stop offset="0" stop-color={smuga} stop-opacity="0" /><stop offset="1" stop-color={smuga} stop-opacity={bialy ? '0.85' : '0.9'} /></linearGradient>
+  </defs>
+  <rect x="76" y="152" width="128" height="22" rx="11" fill={`url(#${id}s)`} />
+  <rect x="48" y="216" width="156" height="22" rx="11" fill={`url(#${id}s)`} />
+  <rect x="100" y="280" width="104" height="22" rx="11" fill={`url(#${id}s)`} />
+  <path transform="translate(306 256) skewX(-12) translate(-306 -256)" d="M212 104H284Q300 104 300 120V312H400Q416 312 416 328V392Q416 408 400 408H212Q196 408 196 392V120Q196 104 212 104Z" fill={bialy ? '#fff' : `url(#${id}g)`} />
+</svg>

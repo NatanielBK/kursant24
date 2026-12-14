@@ -1,4 +1,5 @@
 ---
+import LogoZnak from './LogoZnak.astro';
 // Panel właściciela: boczne menu (jak w aplikacji) + treść ekranu w slocie.
 // <Okno adres="szkola-elka.kursant24.pl/platnosci"><Panel aktywne="Płatności"> …treść… </Panel></Okno>
 // Na ekranach < 900 px menu boczne się chowa, zostaje sama treść.
@@ -16,7 +17,7 @@ const MENU: (string | [string, string])[] = [
 <div class="app">
   <aside class="side">
     <div class="side-brand">
-      <span class="sq"><svg viewBox="0 0 14 18"><path d="M1 0h4.2v13.6H13V18H1z" fill="#fff"/></svg></span>
+      <LogoZnak class="sq" />
       <div><strong>{SZKOLA.nazwa}</strong><span>kursant<b>24</b></span></div>
     </div>
     {MENU.map((m) => typeof m === 'string'

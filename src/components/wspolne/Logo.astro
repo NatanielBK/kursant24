@@ -1,9 +1,10 @@
 ---
-// Logo kursant24: niebieski kwadrat z białym „L” + „kursant24”.
+// Logo kursant24: pochylone „L” ze smugami + „kursant24”.
+import LogoZnak from './LogoZnak.astro';
 interface Props { href?: string; class?: string }
 const { href = import.meta.env.BASE_URL, class: cls = '' } = Astro.props;
 ---
 <a class:list={['logo', cls]} href={href} aria-label="kursant24, strona główna">
-  <span class="logo-mark"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M1 0h4.2v13.6H13V18H1z" fill="#fff"/></svg></span>
+  <LogoZnak class="logo-mark" />
   <span>kursant<b>24</b></span>
 </a>
