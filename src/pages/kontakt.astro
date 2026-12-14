@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NaglowekStrony from '../components/wspolne/NaglowekStrony.astro';
+import KontaktCTA from '../components/wspolne/KontaktCTA.astro';
+import { DEMO } from '../components/wspolne/dane';
+
+const KROKI = [
+  'Odpisujemy na Twój e-mail i ustalamy termin prezentacji.',
+  'Pokazujemy panel i odpowiadamy na pytania.',
+  'Przygotowujemy wycenę pod Twoją szkołę.',
+];
+---
+<Layout title="Umów prezentację kursant24" description="Pokażemy kursant24 na przykładowej szkole i przygotujemy wycenę pod Twoją. Napisz: kontakt@kursant24.pl.">
+  <NaglowekStrony etykieta="Kontakt" tytul="Umów prezentację" opis="Pokażemy kursant24 na przykładowej szkole i odpowiemy na pytania. Wycenę przygotujemy pod Twoją szkołę." />
+
+  <KontaktCTA id="formularz" tytul="Napisz do nas" opis="Odpowiemy e-mailem i ustalimy termin prezentacji." />
+
+  <section class="sec sec-bg kt-dalej" id="co-dalej">
+    <div class="wrap split">
+      <div class="copy rv">
+        <h2>Co dalej</h2>
+        <ol class="kt-steps">
+          {KROKI.map((k, i) => (
+            <li><span class="kt-n num" aria-hidden="true">{i + 1}</span><span class="kt-t">{k}</span></li>
+          ))}
+        </ol>
+      </div>
+      <div class="rv">
+        <div class="ui kt-demo">
+          <h3>Chcesz najpierw rozejrzeć się sam?</h3>
+          <p>W demo zalogujesz się jednym kliknięciem jako kursantka, instruktor, menedżer albo właściciel.</p>
+          <a class="btn btn-ghost" href={DEMO} rel="noopener">Zobacz demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .kt-dalej { padding-top: 96px; padding-bottom: 96px; }
+  .kt-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; }
+  .kt-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .kt-n { width: 28px; height: 28px; border-radius: 8px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; font-size: 14px; font-weight: 750; }
+  .kt-t { font-size: 17px; color: var(--ink); padding-top: 2px; }
+  .kt-demo { padding: 28px; }
+  .kt-demo h3 { font-size: 22px; letter-spacing: -0.03em; }
+  .kt-demo p { color: var(--ink-2); margin: 10px 0 20px; }
+  @media (max-width: 640px) { .kt-dalej { padding-top: 64px; padding-bottom: 64px; } .kt-demo { padding: 22px; } }
+</style>

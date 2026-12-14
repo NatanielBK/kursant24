@@ -64,10 +64,10 @@ const WIERSZE = [
     <div class="wrap split rev">
       <div class="copy rv">
         <p class="fn-eyebrow">Planowanie jazd</p>
-        <h2>Kursant zaznacza, kiedy może. Grafik układa się sam.</h2>
+        <h2>Kursant zaznacza, kiedy może. Ty dostajesz gotowe propozycje jazd.</h2>
         <p>Kursant w aplikacji zaznacza godziny, w których ma czas. W Planowaniu jazd widzisz je jako zielone pola przy każdym dniu tygodnia.</p>
         <p>„Ułóż automatycznie” proponuje jazdy w czasie pracy instruktorów i według zasad Twojej szkoły, na przykład: maks. 2 h dziennie do 8 h jazd, potem 3 h. Propozycję dotykasz, żeby ją zaplanować.</p>
-        <p>Kto nie zaznaczył czasu, trafia na osobną listę. Automat dobierze mu godziny w czasie pracy instruktora albo przypomnisz mu o zaznaczeniu.</p>
+        <p>Kto nie zaznaczył czasu, trafia na osobną listę. Automat dobierze mu godziny w czasie pracy instruktora.</p>
       </div>
       <div class="rv"><Planowanie /></div>
     </div>
@@ -191,5 +191,6 @@ const WIERSZE = [
   @media (max-width: 640px) {
     .fn-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 0; }
     .fn-sub a { padding: 13px 12px 11px; }
+    .fn-sub ul { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
   }
 </style>
