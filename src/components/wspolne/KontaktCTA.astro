@@ -1,8 +1,8 @@
 ---
-// Niebieski blok CTA z formularzem. Formularz wysyła zgłoszenie w tle (FormSubmit) na kontakt@kursant24.pl.
+// Niebieski blok CTA z formularzem. Formularz wysyła zgłoszenie w tle (Web3Forms, odbiorca ustawiony w panelu Web3Forms).
 // Wstawiaj na końcu podstrony: <KontaktCTA /> albo z własnym nagłówkiem: <KontaktCTA tytul="…" opis="…" />
 import Icon from './Icon.astro';
-import { MAIL, FORM_URL, TWORCY } from './dane';
+import { MAIL, FORM_URL, FORM_KEY, TWORCY } from './dane';
 interface Props { tytul?: string; opis?: string; id?: string }
 const {
   tytul = 'Pokażemy kursant24 na przykładzie Twojej szkoły',
@@ -20,7 +20,8 @@ const tel = TWORCY[0].tel;
         <a class="cta-mail" href={`mailto:${MAIL}`}><Icon name="mail" size={20} />{MAIL}</a>
         <p class="cta-alt">Wolisz zadzwonić? <a href={`tel:+48${tel.replace(/\s/g, '')}`}>{tel}</a></p>
       </div>
-      <form class="form" data-k24-form data-url={FORM_URL} action={FORM_URL.replace('/ajax/', '/')} method="post" novalidate>
+      <form class="form" data-k24-form data-url={FORM_URL} action={FORM_URL} method="post" novalidate>
+        <input type="hidden" name="access_key" value={FORM_KEY} />
         <div class="form-fields">
           <div class="row2">
             <label>Imię i nazwisko<input name="imie" autocomplete="name" required maxlength="120" /></label>
@@ -35,9 +36,8 @@ const tel = TWORCY[0].tel;
             </label>
           </div>
           <label>Wiadomość (opcjonalnie)<textarea name="wiadomosc" maxlength="3000" placeholder="Np. kategorie, z czego teraz korzystacie"></textarea></label>
-          <input type="hidden" name="_subject" value="Nowe zgłoszenie z kursant24.pl" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="subject" value="Nowe zgłoszenie z kursant24.pl" />
+          <input type="hidden" name="from_name" value="Strona kursant24.pl" />
           <div class="form-hp" aria-hidden="true"><label>Nie wypełniaj<input name="_honey" tabindex="-1" autocomplete="off" /></label></div>
           <button class="btn btn-primary" type="submit"><span class="form-btn-t">Umów prezentację</span></button>
           <p class="form-err" role="alert" hidden></p>
@@ -77,19 +77,23 @@ const tel = TWORCY[0].tel;
         'Liczba instruktorów': v('instruktorzy'),
         'Wiadomość': v('wiadomosc') || '(brak)',
         'Wysłano ze strony': location.href,
-        _subject: `Prezentacja kursant24: ${v('szkola')}`,
-        _template: 'table',
-        _captcha: 'false',
+        access_key: v('access_key'),
+        subject: `Prezentacja kursant24: ${v('szkola')}`,
+        from_name: 'Strona kursant24.pl',
       };
-      if (/\S+@\S+\.\S+/.test(kontakt)) dane._replyto = kontakt;
+      if (/\S+@\S+\.\S+/.test(kontakt)) dane.replyto = kontakt;
 
       btn.disabled = true;
       btnT.textContent = 'Wysyłam…';
+      const wolno = setTimeout(() => { btnT.textContent = 'Jeszcze chwila, nie zamykaj strony…'; }, 4000);
+      const stop = new AbortController();
+      const limit = setTimeout(() => stop.abort(), 25000);
       try {
         const r = await fetch(form.dataset.url!, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(dane),
+          signal: stop.signal,
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || String(r.status));
@@ -100,6 +104,8 @@ const tel = TWORCY[0].tel;
         err.innerHTML = `Nie udało się wysłać formularza. Napisz na <a href="mailto:${MAIL}">${MAIL}</a> albo zadzwoń.`;
         err.hidden = false;
       } finally {
+        clearTimeout(wolno);
+        clearTimeout(limit);
         btn.disabled = false;
         btnT.textContent = 'Umów prezentację';
       }

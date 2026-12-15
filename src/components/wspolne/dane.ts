@@ -2,9 +2,11 @@
 // Używaj ich na wszystkich podstronach, żeby makiety były spójne.
 
 export const MAIL = 'kontakt@kursant24.pl';
-/** Formularz kontaktowy: FormSubmit wysyła zgłoszenie na kontakt@kursant24.pl (bez backendu, bez klucza).
- *  Zamiast adresu kod aliasu z maila aktywacyjnego FormSubmit (aktywowany 15.12.2026). */
-export const FORM_URL = 'https://formsubmit.co/ajax/ebde310cbe605f2909a0269e40473e97';
+/** Formularz kontaktowy: Web3Forms (od 15.12.2026; FormSubmit odpowiadał 40–60 s i gubił zgłoszenia).
+ *  Klucz jest publiczny z założenia (Web3Forms przyjmuje go tylko z przeglądarki).
+ *  Adres odbiorcy ustawia się w panelu app.web3forms.com (konto Google Nataniela). */
+export const FORM_URL = 'https://api.web3forms.com/submit';
+export const FORM_KEY = '46429c0e-8a8e-4cf9-a641-db06c4689bf0';
 
 /** Twórcy kursant24 (dane jak na v7/v9). */
 export const TWORCY = [
