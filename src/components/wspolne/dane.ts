@@ -2,8 +2,9 @@
 // Używaj ich na wszystkich podstronach, żeby makiety były spójne.
 
 export const MAIL = 'kontakt@kursant24.pl';
-/** Formularz kontaktowy: FormSubmit wysyła zgłoszenie na MAIL (bez backendu, bez klucza). */
-export const FORM_URL = `https://formsubmit.co/ajax/${MAIL}`;
+/** Formularz kontaktowy: FormSubmit wysyła zgłoszenie na kontakt@kursant24.pl (bez backendu, bez klucza).
+ *  Zamiast adresu kod aliasu z maila aktywacyjnego FormSubmit (aktywowany 15.12.2026). */
+export const FORM_URL = 'https://formsubmit.co/ajax/ebde310cbe605f2909a0269e40473e97';
 
 /** Twórcy kursant24 (dane jak na v7/v9). */
 export const TWORCY = [
